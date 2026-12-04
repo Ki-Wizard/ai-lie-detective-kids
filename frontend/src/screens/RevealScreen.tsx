@@ -4,6 +4,7 @@ import type { RoundRecord } from '../App'
 import { Confetti } from '../components/Decor'
 import { ComboBadge, ConfidenceBar, HIT } from '../components/Game'
 import { Medal } from '../components/Medal'
+import { ReasonFeedback } from '../components/ReviewNotebook'
 import { Robot, SpeechBubble } from '../components/Robot'
 import { REVEAL_LINES } from '../lib/lines'
 import { sfx } from '../lib/sfx'
@@ -22,6 +23,7 @@ export function RevealScreen({ record, isLast, total, confidence, streak, onNext
 }) {
   const { round, input, result } = record
   const noLie = round.lie_index === null
+  const wrongReason = result.reason_correct === false
   const type = round.lie_type ? LIE_TYPES[round.lie_type] : null
   const boxRef = useRef<HTMLDivElement>(null)
   const pillRef = useRef<HTMLSpanElement>(null)
@@ -30,6 +32,7 @@ export function RevealScreen({ record, isLast, total, confidence, streak, onNext
   const headline =
     noLie && result.is_correct ? REVEAL_LINES.noLieCorrect
     : noLie ? REVEAL_LINES.noLieWrong
+    : wrongReason ? REVEAL_LINES.wrongReason
     : result.is_correct ? REVEAL_LINES.caught
     : REVEAL_LINES.fooled
 
@@ -61,7 +64,7 @@ export function RevealScreen({ record, isLast, total, confidence, streak, onNext
 
   return (
     <div className="flex h-full flex-col gap-6">
-      {result.is_correct && <Confetti />}
+      {result.is_correct && !wrongReason && <Confetti />}
       <div className="flex items-center gap-5">
         <Robot mood={result.is_correct ? 'caught' : 'happy'} size={110} />
         <SpeechBubble>
@@ -72,7 +75,7 @@ export function RevealScreen({ record, isLast, total, confidence, streak, onNext
         >
           {result.is_correct ? (
             <>
-              <CircleCheck size={26} /> 정답!
+              <CircleCheck size={26} /> {wrongReason ? '문장 정답' : '정답!'}
             </>
           ) : (
             '다음엔 잡자!'
@@ -91,6 +94,7 @@ export function RevealScreen({ record, isLast, total, confidence, streak, onNext
       <div className="flex min-h-0 flex-1 gap-6">
         {/* 문장 다시 보기 */}
         <section className="flex flex-1 flex-col gap-3 overflow-auto">
+          <ReasonFeedback record={record} />
           {round.sentences.map((s) => {
             const isLie = s.idx === round.lie_index
             const wasPicked = input.selected_index === s.idx

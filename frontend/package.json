@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test tests/session.test.mjs",
+    "test": "node --test",
     "preview": "vite preview",
     "tts": "node scripts/gen-tts.mjs"
   },
