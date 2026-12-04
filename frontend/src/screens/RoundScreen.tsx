@@ -2,6 +2,7 @@ import { BookOpen, Check, Paperclip, RotateCcw, Search, Star, Volume2, VolumeX, 
 import { sfx } from '../lib/sfx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MoonStage } from '../components/Decor'
+import { ConfidenceBar, PLANETS } from '../components/Game'
 import { EvidenceCard } from '../components/EvidenceCard'
 import { Flash } from '../components/Flash'
 import { Robot, SpeechBubble } from '../components/Robot'
@@ -18,18 +19,17 @@ type Pick = { kind: 'sentence'; idx: number } | { kind: 'none' } | null
 
 const DIFF_LABEL = { easy: '쉬움', normal: '보통', hard: '어려움' } as const
 const DIFF_STARS = { easy: 1, normal: 2, hard: 3 } as const
-// 진행 표시용 행성 색 (수성, 금성, 지구, 화성, 목성 순)
-const PLANETS = ['#a9a196', '#e9b44c', '#4f86e8', '#e0674f', '#d98c4a']
 
 interface Props {
   round: Round
   index: number
   count: number
   score: number
+  confidence: number
   onAnswer: (a: AnswerInput) => Promise<void>
 }
 
-export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
+export function RoundScreen({ round, index, count, score, confidence, onAnswer }: Props) {
   const [step, setStep] = useState<Step>('listen')
   const [shown, setShown] = useState(0)
   const [speaking, setSpeaking] = useState(-1)
@@ -168,7 +168,7 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
                 className={`flex items-center justify-center rounded-full text-base font-extrabold text-white transition-all ${
                   i === index ? 'planet-pulse h-11 w-11 ring-4 ring-brand/25' : 'h-9 w-9'
                 } ${i > index ? 'opacity-30' : ''}`}
-                style={{ background: PLANETS[i % PLANETS.length], boxShadow: 'inset -5px -5px 0 rgba(0,0,0,0.12)' }}
+                style={{ background: PLANETS[i % PLANETS.length].color, boxShadow: 'inset -5px -5px 0 rgba(0,0,0,0.12)' }}
                 aria-label={i < index ? `${i + 1}라운드 끝` : `${i + 1}라운드`}
               >
                 {i < index ? <Star size={17} className="fill-white" /> : i + 1}
@@ -212,6 +212,7 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
             <Robot mood={step === 'reason' || step === 'submitting' || objected ? 'caught' : 'smug'} talking={speaking >= 0} size={170} />
             <MoonStage width={200} />
           </div>
+          <ConfidenceBar value={confidence} size="sm" />
         </aside>
 
         {/* 가운데: 문장 카드 또는 증거 제출. 카드가 추가될 때 위 카드가 밀리지 않도록 위에서부터 쌓는다 */}

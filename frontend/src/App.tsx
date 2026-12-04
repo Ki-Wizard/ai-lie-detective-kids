@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { SkyBackdrop } from './components/Decor'
+import { TravelScreen, confidenceOf, streakOf } from './components/Game'
 import { api } from './lib/api'
 import { unlockTts } from './lib/tts'
 import { unlockSfx } from './lib/sfx'
@@ -13,7 +14,7 @@ import { UnitScreen } from './screens/UnitScreen'
 
 // URL 라우터 대신 상태 기반 화면 전환.
 // S3 → S4(정답 공개)를 건너뛸 수 있는 경로 자체가 없도록 하기 위함 (명세: S4는 절대 생략 불가).
-type Phase = 'start' | 'units' | 'loading' | 'round' | 'reveal' | 'result' | 'report'
+type Phase = 'start' | 'units' | 'loading' | 'travel' | 'round' | 'reveal' | 'result' | 'report'
 
 export interface RoundRecord {
   round: Round
@@ -52,7 +53,7 @@ export default function App() {
       setRounds(rs)
       setIdx(0)
       setRecords([])
-      setPhase('round')
+      setPhase('travel')
     } catch (e) {
       console.error(e)
       setError('라운드를 불러오지 못했어요. 다시 눌러 주세요.')
@@ -71,11 +72,12 @@ export default function App() {
     if (idx + 1 >= rounds.length) setPhase('result')
     else {
       setIdx(idx + 1)
-      setPhase('round')
+      setPhase('travel')
     }
   }
 
   const total = records.reduce((t, r) => t + r.result.round_score, 0)
+  const confidence = confidenceOf(records)
 
   return (
     <div className="relative h-full">
@@ -86,11 +88,12 @@ export default function App() {
         {phase === 'loading' && (
           <div className="m-auto text-xl font-semibold text-sub">척척박사가 준비하고 있어요...</div>
         )}
+        {phase === 'travel' && <TravelScreen key={idx} index={idx} confidence={confidence} onDone={() => setPhase('round')} />}
         {phase === 'round' && (
-          <RoundScreen key={rounds[idx].round_id} round={rounds[idx]} index={idx} count={rounds.length} score={total} onAnswer={answer} />
+          <RoundScreen key={rounds[idx].round_id} round={rounds[idx]} index={idx} count={rounds.length} score={total} confidence={confidence} onAnswer={answer} />
         )}
         {phase === 'reveal' && (
-          <RevealScreen record={records[records.length - 1]} isLast={idx + 1 >= rounds.length} total={total} onNext={next} />
+          <RevealScreen record={records[records.length - 1]} isLast={idx + 1 >= rounds.length} total={total} confidence={confidence} streak={streakOf(records)} onNext={next} />
         )}
         {phase === 'result' && (
           <ResultScreen nickname={nickname} records={records} onRestart={() => setPhase('units')} onHome={() => setPhase('start')} onReport={() => setPhase('report')} />
