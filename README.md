@@ -31,7 +31,7 @@ $rounds | Select-Object round_id, difficulty
 ```
 
 - 응답은 정적 `rounds.json`과 같은 형태의 라운드 객체 5개입니다. 정답 인덱스·유형·정정 문장·해설과 증거 카드의 `correct`까지 포함합니다. 프론트는 이 정보로 증거 카드 단계를 표시할지 결정하고 S4에서 해설을 공개합니다. 서버는 세션에 저장한 정답으로 점수를 계산합니다.
-- `unit`과 `count`를 생략하면 `solar`와 `5`를 사용합니다. 다른 값은 HTTP 422를 반환합니다. 세션 ID가 없는 조회는 미리보기입니다. 별도 개발 서버에서는 `/api` 요청을 `http://127.0.0.1:8000`으로 프록시할 수 있습니다.
+- `unit`과 `count`를 생략하면 `solar`와 `5`를 사용합니다. 다른 값은 HTTP 422를 반환합니다. 세션 쿠키와 명시적 ID가 모두 없으면 미리보기용 한 판을 뽑습니다.
 - 기본 데이터는 [연동용 샘플 5개](backend/data/rounds.sample.json)입니다. AI·콘텐츠 팀의 검수본은 같은 구조의 JSON 배열로 받습니다. 예를 들어 `backend/data/rounds.json`에 검수본을 놓고, `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.json'`을 설정한 뒤 서버를 재시작합니다. 파일에 중복 ID가 있거나 규칙에 맞는 한 판을 구성할 수 없으면 시작 단계에서 오류를 냅니다.
 - `backend`에서 `uv run pytest`를 실행하면 프론트 응답 형식, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
 
@@ -39,7 +39,7 @@ $rounds | Select-Object round_id, difficulty
 
 ## 세션 시작과 이어하기
 
-프론트는 게임 시작 시 닉네임으로 세션을 만들고, 응답의 `session_id`를 보관합니다. 같은 ID로 라운드를 조회하면 서버를 재시작하거나 콘텐츠 파일을 교체해도 처음 배정된 다섯 라운드를 같은 순서로 받습니다.
+프론트의 Vite 프록시는 `/api`를 `http://localhost:8000`에 연결합니다. `VITE_USE_API=true`에서 먼저 닉네임으로 세션을 만든 뒤 `GET /api/rounds?unit=solar&count=5`를 호출합니다. 같은 출처의 브라우저 요청은 서버가 설정한 `game_session` 쿠키로 방금 배정한 라운드를 받습니다. 응답의 `session_id`는 답변 URL에 사용합니다. 특정 탭의 게임을 다시 열거나 쿠키 없는 클라이언트로 조회할 때는 아래 예시처럼 `session_id`를 명시할 수 있습니다. 서버 재시작이나 콘텐츠 교체 후에도 배정된 순서는 유지됩니다.
 
 ```powershell
 $base = 'http://127.0.0.1:8000/api'

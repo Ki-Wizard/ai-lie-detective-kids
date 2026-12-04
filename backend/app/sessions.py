@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 from fastapi import HTTPException
 from pydantic import BaseModel, Json, TypeAdapter
 
-from app.models import AuthoredRound, Text
+from app.models import PlayRound, Text
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -35,7 +35,7 @@ class SessionState(BaseModel, frozen=True):
     """Snapshot of the content and its private key when a game begins."""
 
     nickname: Text
-    rounds: tuple[AuthoredRound, ...]
+    rounds: tuple[PlayRound, ...]
 
 
 _STATE_ROWS: Final = TypeAdapter(list[tuple[Json[SessionState]]])
