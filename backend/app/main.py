@@ -18,9 +18,9 @@ from app.models import PlayRound, Unit
 from app.reports import SessionReport
 from app.sessions import SessionCreated, SessionState, SessionStore, StartSession
 
-SAMPLE_FILE: Final = Path(__file__).resolve().parents[1] / "data" / "rounds.sample.json"
-REVIEWED_FILE: Final = SAMPLE_FILE.with_name("rounds.json")
-DEFAULT_DB: Final = SAMPLE_FILE.with_name("sessions.sqlite3")
+REVIEWED_FILE: Final = Path(__file__).resolve().parents[1] / "data" / "rounds.json"
+SAMPLE_FILE: Final = REVIEWED_FILE.with_name("rounds.sample.json")
+DEFAULT_DB: Final = REVIEWED_FILE.with_name("sessions.sqlite3")
 SESSION_COOKIE: Final = "game_session"
 
 
@@ -32,8 +32,10 @@ class RoundQuery(BaseModel, frozen=True):
     session_id: UUID | None = None
 
 
-def create_app(rounds_file: Path, session_db: Path = DEFAULT_DB) -> FastAPI:
+def create_app(rounds_file: Path | None = None, session_db: Path = DEFAULT_DB) -> FastAPI:
     """Build the API with the selected catalog and persistent session store."""
+    if rounds_file is None:
+        rounds_file = Path(os.environ.get("ROUNDS_FILE", REVIEWED_FILE))
     catalog = RoundCatalog.load(rounds_file, reviewed=rounds_file.resolve() == REVIEWED_FILE)
     sessions = SessionStore(session_db)
 
@@ -81,7 +83,4 @@ def create_app(rounds_file: Path, session_db: Path = DEFAULT_DB) -> FastAPI:
     return api
 
 
-app = create_app(
-    Path(os.environ.get("ROUNDS_FILE", SAMPLE_FILE)),
-    Path(os.environ.get("SESSIONS_DB", DEFAULT_DB)),
-)
+app = create_app(session_db=Path(os.environ.get("SESSIONS_DB", DEFAULT_DB)))

@@ -4,7 +4,7 @@ AI인재양성부트캠프 × 멋쟁이사자처럼대학 HACKATHON 2026 프로�
 
 초등 3~6학년 어린이가 ‘척척박사 로봇’의 설명을 듣고 교과서에서 근거를 찾아 사실을 판별하는 게임입니다. 목표는 아이가 AI의 말을 믿기 전에 스스로 확인하는 습관을 기르는 것입니다.
 
-공개 데모는 로그인 없이 5라운드를 플레이할 수 있습니다. 점수와 부모 리포트는 플레이한 브라우저에 저장된 답변으로 계산합니다. [태양계 데모 플레이](https://scnu-ai-lie-detective.thrivingcargo64.chatgpt.site/)
+공개 데모는 태양계 15문항 중 5문항을 뽑아 로그인 없이 플레이할 수 있습니다. 점수와 부모 리포트는 플레이한 브라우저에 저장된 답변으로 계산합니다. [태양계 데모 플레이](https://scnu-ai-lie-detective.thrivingcargo64.chatgpt.site/)
 
 ## 첫 데모 · 초등 5학년 태양계
 
@@ -34,10 +34,10 @@ $rounds | Select-Object round_id, difficulty
 
 - 응답은 정적 `rounds.json`과 같은 형태의 라운드 객체 5개입니다. 정답 인덱스·유형·정정 문장·해설과 증거 카드의 `correct`까지 포함합니다. 프론트는 이 정보로 증거 카드 단계를 표시할지 결정하고 S4에서 해설을 공개합니다. 서버는 세션에 저장한 정답으로 점수를 계산합니다.
 - `unit`과 `count`를 생략하면 `solar`와 `5`를 사용합니다. 다른 값은 HTTP 422를 반환합니다. 세션 쿠키와 명시적 ID가 모두 없으면 미리보기용 한 판을 뽑습니다.
-- 기본 데이터는 [연동용 샘플 5개](backend/data/rounds.sample.json)입니다. AI·콘텐츠 팀의 검수본은 같은 구조의 JSON 배열로 받습니다. 예를 들어 `backend/data/rounds.json`에 검수본을 놓고, `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.json'`을 설정한 뒤 서버를 재시작합니다. 파일에 중복 ID가 있거나 규칙에 맞는 한 판을 구성할 수 없으면 시작 단계에서 오류를 냅니다.
+- 서버는 시작할 때 콘텐츠팀의 태양계 15문항을 검증하고, 새 세션에 한 판을 배정합니다. 연동용 샘플 5개로 실행하려면 `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.sample.json'`을 설정하고 서버를 시작합니다. [기본 문항](backend/data/rounds.json) · [연동용 샘플](backend/data/rounds.sample.json)
 - `backend`에서 `uv run pytest`를 실행하면 프론트 응답 형식, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
 
-샘플의 교과서 패널에는 팀원 B의 태양계 원문 40문장에서 가져온 근거를 원문 순서로 표시합니다. [태양계 원문](backend/data/source.txt)
+15문항의 `source_refs`에는 팀원 B의 태양계 원문 40문장에서 가져온 근거를 원문 순서로 담았습니다. [태양계 원문](backend/data/source.txt)
 
 ## 세션 시작과 이어하기
 
@@ -123,10 +123,11 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 
 **검수본 15개의 배분은 거짓 라운드 쉬움 6개·보통 3개·어려움 3개와 ‘거짓말 없음’ 보통 3개로 확정했습니다.** 한 판은 이 중에서 쉬움 2개, 보통 2개(‘거짓말 없음’ 1개 포함), 어려움 1개를 무작위로 뽑습니다. 고정 세트 3개를 사용할지는 프론트·콘텐츠 담당과 결정합니다.
 
-검수본을 받으면 `backend`에서 아래 명령으로 전체 개수, 배분, 문항 형식을 확인합니다. 통과한 동일 파일을 프론트의 `public/rounds.json`과 백엔드의 `data/rounds.json`에 적용합니다. 서버가 `data/rounds.json`을 사용할 때는 시작할 때도 같은 검사를 합니다.
+문항을 수정할 때는 `backend/data/rounds.json`을 먼저 갱신합니다. `backend`에서 아래 명령으로 개수·난이도·원문 근거를 확인한 뒤 같은 파일을 정적 데모에 복사합니다. `uv run pytest`는 두 파일의 내용이 일치하는지도 검사합니다. 공개 데모에는 프론트엔드를 다시 빌드해 배포합니다.
 
 ```powershell
 uv run python -m app.check_release data/rounds.json
+Copy-Item -LiteralPath data/rounds.json -Destination ../frontend/public/rounds.json
 ```
 
 ## 기능별 브랜치
@@ -165,6 +166,5 @@ AI·콘텐츠 담당은 태양계 원문을 바탕으로 라운드를 생성·�
 ## 팀이 맞춰 볼 시점
 
 - **프론트 코드를 연결할 때** `VITE_USE_API=true`로 한 판을 플레이합니다. 4초 응답 제한에서 로컬 모드로 넘어가는 동작과, 정답 공개 후 S5 총점이 서버의 마지막 `total_score`와 일치하는지 함께 확인합니다.
-- **15개를 생성하기 전** 콘텐츠 담당은 확정한 6·3·3 배분으로 거짓 라운드 12개를 준비하고, 모두 사실인 보통 라운드 3개를 더합니다. 세 판에 걸쳐 문제가 겹치지 않게 고정 세트를 쓸지는 팀에서 결정합니다.
-- **검수본을 전달할 때** AI·콘텐츠 담당이 실제 교과서와 대조한 동일한 JSON을 프론트의 `public/rounds.json`과 백엔드의 `ROUNDS_FILE`에 적용합니다. 데모 노트북의 Edge에서 소수와 백분율 낭독을 확인합니다.
+- **발표 리허설에서** 콘텐츠 담당은 수치를 실제 교과서와 대조하고, 발표 담당은 데모 노트북의 Edge에서 소수와 백분율 낭독을 확인합니다. 세 판에 걸쳐 문제가 겹치지 않도록 고정 세트를 사용할지는 팀에서 결정합니다.
 - **부모 리포트를 붙일 때** 프론트가 `null`을 ‘아직 시도 없음’으로 표시하고 로컬 모드에서도 제출 수를 분모로 쓰는지 맞춰 봅니다. 리허설에서는 검수본 15개와 정적 `rounds.json`·`localStorage` 대체 경로로도 한 판을 점검합니다.
