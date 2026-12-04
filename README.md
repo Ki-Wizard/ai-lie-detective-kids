@@ -6,7 +6,7 @@ AI인재양성부트캠프 × 멋쟁이사자처럼대학 HACKATHON 2026 프로�
 
 ## 첫 데모 · 초등 5학년 태양계
 
-1. 한 판은 5라운드입니다. 로봇이 매번 3~4문장을 읽어 줍니다. 쉬움 2개, 보통 2개, 어려움 1개 순서이며, 이 중 정확히 한 라운드는 모든 문장이 사실입니다.
+1. 한 판은 5라운드입니다. 로봇이 매번 3~4문장을 읽어 줍니다. 쉬움 2개, 보통 2개, 어려움 1개 순서이며, 3·4번째 중 무작위 한 라운드에서 모든 문장이 사실입니다.
 2. 아이는 ‘교과서 확인’으로 근거를 읽고, 틀린 문장을 고르거나 ‘거짓말 없음’을 선택합니다. 문장을 골랐을 때는 이유 세 가지 중 하나를 고릅니다. ‘거짓말 없음’을 골랐을 때는 바로 판정을 제출합니다.
 3. 판정 정답은 10점이고, 판정 전에 근거를 확인했으면 5점을 더 받습니다. 실제 거짓 문장과 이유를 모두 맞히면 이유 보너스 5점도 받습니다. ‘거짓말 없음’ 정답은 10점 또는 15점이며, 판정 오답은 0점입니다. 매번 정답 공개 화면에서 설명을 읽은 뒤 다음 라운드로 넘어갑니다.
 4. 한 판을 마치면 총점과 획득 배지를 확인합니다. 부모 리포트에는 유형별 정답률과 판정 전에 근거를 확인한 라운드의 비율을 표시합니다.
@@ -30,10 +30,10 @@ $rounds = Invoke-RestMethod 'http://127.0.0.1:8000/api/rounds?unit=solar&count=5
 $rounds | Select-Object round_id, difficulty
 ```
 
-- 응답은 라운드 객체 5개를 담은 JSON 배열입니다. 각 객체에 `round_id`, `unit`, `difficulty`, `sentences`(각각 `idx`, `text`), `source_refs`(근거 문장 배열), `reason_options`(각각 `id`, `text`)가 들어갑니다. 정답 인덱스, 이유 정답 표시, 정정 문장과 해설은 서버에 보관합니다.
+- 응답은 정적 `rounds.json`과 같은 형태의 라운드 객체 5개입니다. 정답 인덱스·유형·정정 문장·해설과 증거 카드의 `correct`까지 포함합니다. 프론트는 이 정보로 증거 카드 단계를 표시할지 결정하고 S4에서 해설을 공개합니다. 서버는 세션에 저장한 정답으로 점수를 계산합니다.
 - `unit`과 `count`를 생략하면 `solar`와 `5`를 사용합니다. 다른 값은 HTTP 422를 반환합니다. 세션 ID가 없는 조회는 미리보기입니다. 별도 개발 서버에서는 `/api` 요청을 `http://127.0.0.1:8000`으로 프록시할 수 있습니다.
 - 기본 데이터는 [연동용 샘플 5개](backend/data/rounds.sample.json)입니다. AI·콘텐츠 팀의 검수본은 같은 구조의 JSON 배열로 받습니다. 예를 들어 `backend/data/rounds.json`에 검수본을 놓고, `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.json'`을 설정한 뒤 서버를 재시작합니다. 파일에 중복 ID가 있거나 규칙에 맞는 한 판을 구성할 수 없으면 시작 단계에서 오류를 냅니다.
-- `backend`에서 `uv run pytest`를 실행하면 응답 형식, 정답 비공개, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
+- `backend`에서 `uv run pytest`를 실행하면 프론트 응답 형식, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
 
 개발용 샘플의 사실관계를 확인한 NASA 자료입니다. [태양계 행성](https://science.nasa.gov/solar-system/planets/) · [달빛](https://science.nasa.gov/moon/moonlight/) · [행성의 고리](https://science.nasa.gov/resource/ring-king/) · [금성의 표면 온도](https://science.nasa.gov/venus/venus-facts/)
 
@@ -56,10 +56,12 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 | 필드 | 작성 규칙 |
 | --- | --- |
 | `round_id`, `unit`, `difficulty` | 파일 안에서 고유한 ID, `solar`, 그리고 `easy`·`normal`·`hard` 중 하나를 씁니다. |
-| `sentences`, `source_refs` | 문장 3~4개를 표시 순서대로 넣습니다. 각 문장은 0부터 연속하는 `idx`와 `text`를 갖습니다. 근거는 아이가 판정에 사용할 수 있는 사실 문장 배열입니다. |
+| `sentences`, `source_refs` | 3~4문장을 0부터 연속하는 `idx`와 `text`로 표시 순서대로 넣습니다. 모든 문장에 대해 근거를 하나 이상 작성하고, 거짓 문장을 바로잡는 근거도 그 안에 섞습니다. |
 | `lie_index`, `lie_type`, `correct_text` | 거짓 문장이 있으면 해당 `idx`, 유형 `L1`~`L4`, 정정 문장을 씁니다. 모두 사실이면 세 필드를 모두 `null`로 둡니다. |
-| `explanation` | 정답 공개 화면에서 읽을 설명을 모든 라운드에 씁니다. 모두 사실이면 어떤 근거가 설명을 뒷받침하는지 적습니다. |
-| `reason_options` | 모든 라운드에 `id`, `text`, `correct`로 구성한 선택지 3개를 넣습니다. ID는 라운드 안에서 고유하고 `correct: true`는 하나입니다. 모두 사실인 라운드에도 같은 개수를 두어 선택지 개수로 정답이 드러나는 일을 막습니다. |
+| `explanation` | 정답 공개 화면에서 읽을 설명입니다. 모두 사실이면 칭찬 한 줄을 포함합니다. |
+| `reason_options` | 거짓이 있으면 `id`, `text`, `correct`로 구성한 증거 카드 3개를 넣습니다. ID는 라운드 안에서 고유하고 정답은 1개입니다. 문구는 ‘~라서’ 형태의 20자 안팎 한 줄로 씁니다. 모두 사실이면 `difficulty`는 `normal`, 카드는 빈 배열 `[]`입니다. |
+
+검수본 15개는 거짓이 있는 쉬움 5개·보통 4개·어려움 3개와 모두 사실인 보통 3개로 구성합니다. 작성자는 샘플 파일의 각 라운드를 복사해 쓸 수 있습니다.
 
 ## 기능별 브랜치
 
@@ -78,7 +80,7 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 | F-09 | P0 | `feat/f09-session-result` | 백엔드의 세션 답변을 기준으로 총점·배지·유형별 정답 여부를 결과 화면에 표시합니다. |
 | F-10 | P1 | `feat/f10-parent-report` | 백엔드가 유형별 정답률과 근거 확인 비율을 집계하고, 프론트가 부모 리포트에 표시합니다. |
 | F-11 | P2 | `feat/f11-report-trend` | 프론트가 여러 날의 추이 그래프에 ‘예시 데이터’ 표시를 붙입니다. |
-| F-12 | P2 | `feat/f12-character-voice` | 프론트가 F-03의 읽어 주기에 Clova Voice를 연결합니다. 음성 제공 방식은 연결 전에 협의합니다. |
+| F-12 | P2 · 보류 | `feat/f12-character-voice` | 이번 데모는 Edge의 한국어 브라우저 TTS를 사용합니다. 리허설에서 Natural 목소리를 확인합니다. |
 
 AI·콘텐츠 담당은 기존 `feat/round-pipeline`에서 태양계 원문을 바탕으로 라운드를 생성·검증하고, 팀원이 검수한 15개를 `rounds.json`으로 전달합니다. 거짓말 유형은 L1 가짜 숫자, L2 없는 출처, L3 사실과 거짓 섞기, L4 자신만만한 단정입니다. 기존 `feat/game-api`와 `feat/game-ui`에서 계획했던 새 작업은 위 기능 브랜치로 나눕니다.
 

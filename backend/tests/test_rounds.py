@@ -17,7 +17,7 @@ def test_rounds_are_dealt_in_difficulty_order() -> None:
     assert len({str(item["round_id"]) for item in rounds}) == 5
 
 
-def test_play_response_hides_answer_keys_in_every_round() -> None:
+def test_play_response_carries_the_full_frontend_round_and_reveal_contract() -> None:
     with TestClient(app) as client:
         response = client.get("/api/rounds")
 
@@ -31,15 +31,27 @@ def test_play_response_hides_answer_keys_in_every_round() -> None:
             "sentences",
             "source_refs",
             "reason_options",
+            "lie_index",
+            "lie_type",
+            "correct_text",
+            "explanation",
         }
         options = TypeAdapter(list[dict[str, JsonValue]]).validate_python(item["reason_options"])
-        assert len(options) == 3
-        assert all(set(option) == {"id", "text"} for option in options)
+        if item["lie_index"] is None:
+            assert item["difficulty"] == "normal"
+            assert item["lie_type"] is None
+            assert item["correct_text"] is None
+            assert options == []
+        else:
+            assert len(options) == 3
+            assert all(set(option) == {"id", "text", "correct"} for option in options)
+            assert sum(option["correct"] is True for option in options) == 1
         sentences = TypeAdapter(list[dict[str, JsonValue]]).validate_python(item["sentences"])
         assert 3 <= len(sentences) <= 4
         assert [sentence["idx"] for sentence in sentences] == list(range(len(sentences)))
         assert all(set(sentence) == {"idx", "text"} for sentence in sentences)
         assert item["source_refs"]
+    assert sum(item["lie_index"] is None for item in rounds) == 1
 
 
 @pytest.mark.parametrize("query", ["unit=moon", "count=4", "count=6", "count=five"])
