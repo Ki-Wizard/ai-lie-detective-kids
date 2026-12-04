@@ -31,11 +31,23 @@ $rounds | Select-Object round_id, difficulty
 ```
 
 - 응답은 라운드 객체 5개를 담은 JSON 배열입니다. 각 객체에 `round_id`, `unit`, `difficulty`, `sentences`(각각 `idx`, `text`), `source_refs`(근거 문장 배열), `reason_options`(각각 `id`, `text`)가 들어갑니다. 정답 인덱스, 이유 정답 표시, 정정 문장과 해설은 서버에 보관합니다.
-- `unit`과 `count`를 생략하면 `solar`와 `5`를 사용합니다. 다른 값은 HTTP 422를 반환합니다. 프론트는 한 판을 시작할 때 한 번 조회해 다섯 라운드를 보관합니다. 별도 개발 서버에서는 `/api` 요청을 `http://127.0.0.1:8000`으로 프록시할 수 있습니다.
+- `unit`과 `count`를 생략하면 `solar`와 `5`를 사용합니다. 다른 값은 HTTP 422를 반환합니다. 세션 ID가 없는 조회는 미리보기입니다. 별도 개발 서버에서는 `/api` 요청을 `http://127.0.0.1:8000`으로 프록시할 수 있습니다.
 - 기본 데이터는 [연동용 샘플 5개](backend/data/rounds.sample.json)입니다. AI·콘텐츠 팀의 검수본은 같은 구조의 JSON 배열로 받습니다. 예를 들어 `backend/data/rounds.json`에 검수본을 놓고, `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.json'`을 설정한 뒤 서버를 재시작합니다. 파일에 중복 ID가 있거나 규칙에 맞는 한 판을 구성할 수 없으면 시작 단계에서 오류를 냅니다.
 - `backend`에서 `uv run pytest`를 실행하면 응답 형식, 정답 비공개, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
 
 개발용 샘플의 사실관계를 확인한 NASA 자료입니다. [태양계 행성](https://science.nasa.gov/solar-system/planets/) · [달빛](https://science.nasa.gov/moon/moonlight/) · [행성의 고리](https://science.nasa.gov/resource/ring-king/) · [금성의 표면 온도](https://science.nasa.gov/venus/venus-facts/)
+
+## 세션 시작과 이어하기
+
+프론트는 게임 시작 시 닉네임으로 세션을 만들고, 응답의 `session_id`를 보관합니다. 같은 ID로 라운드를 조회하면 서버를 재시작하거나 콘텐츠 파일을 교체해도 처음 배정된 다섯 라운드를 같은 순서로 받습니다.
+
+```powershell
+$base = 'http://127.0.0.1:8000/api'
+$session = Invoke-RestMethod "$base/sessions" -Method Post -ContentType 'application/json; charset=utf-8' -Body '{"nickname":"별이"}'
+$rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
+```
+
+세션과 배정된 라운드는 기본적으로 `backend/data/sessions.sqlite3`에 저장됩니다. 다른 저장 위치는 서버 시작 전에 `SESSIONS_DB` 환경 변수로 지정합니다.
 
 ## 콘텐츠팀 라운드 작성 양식
 
@@ -72,7 +84,7 @@ AI·콘텐츠 담당은 기존 `feat/round-pipeline`에서 태양계 원문을 �
 
 ## 백엔드 연동 순서
 
-현재 구현 범위는 F-03 라운드 조회입니다. 세션 발급부터는 아래 순서에 따라 해당 기능 브랜치에서 연결합니다.
+현재 백엔드는 F-03 라운드 조회와 F-01 세션 발급을 지원합니다.
 
 | 순서 | 기능 | API와 연동 시점 |
 | --- | --- | --- |
