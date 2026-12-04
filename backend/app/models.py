@@ -10,6 +10,8 @@ Difficulty = Literal["easy", "normal", "hard"]
 Unit = Literal["solar"]
 LieType = Literal["L1", "L2", "L3", "L4"]
 EVIDENCE_COUNT: Final = 3
+SourceId = Annotated[str, StringConstraints(pattern=r"^[A-E][0-9]{2}$")]
+SourceLine = Annotated[str, StringConstraints(min_length=1, pattern=r"\S")]
 
 
 class RoundDataError(ValueError):
@@ -21,6 +23,12 @@ class Sentence(BaseModel, frozen=True):
 
     idx: Index
     text: Text
+
+
+class AuthoredSentence(Sentence, frozen=True):
+    """Optional textbook references used when importing a round."""
+
+    source_ids: Annotated[tuple[SourceId, ...], Field(min_length=1)] | None = None
 
 
 class KeyedReason(BaseModel, frozen=True):
@@ -48,6 +56,10 @@ class PlayRound(BaseModel, frozen=True):
 
 class AuthoredRound(PlayRound, frozen=True):
     """Validate new content on import, separately from already assigned games."""
+
+    sentences: Annotated[tuple[AuthoredSentence, ...], Field(min_length=3, max_length=4)]
+    source_refs: Annotated[tuple[SourceLine, ...], Field(min_length=1)]
+    source_ref_ids: Annotated[tuple[SourceId, ...], Field(max_length=2)] = ()
 
     model_config: ClassVar[ConfigDict] = ConfigDict(
         json_schema_extra={

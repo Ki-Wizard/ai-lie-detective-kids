@@ -10,7 +10,7 @@ from pydantic import JsonValue, TypeAdapter, ValidationError
 
 from app.catalog import ROUND_FILE, RoundCatalog
 from app.main import SAMPLE_FILE, create_app
-from app.models import AuthoredRound, RoundDataError
+from app.models import AuthoredRound, PlayRound, RoundDataError
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -32,10 +32,10 @@ def test_draw_places_exactly_one_true_round_in_either_normal_slot(
     samples: list[AuthoredRound],
 ) -> None:
     truth = next(item for item in samples if item.lie_index is None)
-    lie = next(item for item in samples if item.lie_index is not None)
     bank = [
-        lie.model_copy(update={"difficulty": level, "round_id": f"{level}-{i}"})
-        for level in ("easy", "normal", "hard")
+        item.model_copy(update={"round_id": f"{item.round_id}-{i}"})
+        for item in samples
+        if item.lie_index is not None
         for i in range(3)
     ]
     bank.extend(truth.model_copy(update={"round_id": f"truth-{i}"}) for i in range(2))
@@ -63,8 +63,10 @@ def test_custom_catalog_serves_its_own_ids_and_reveal_keys(
         response = client.get("/api/rounds")
 
     assert response.status_code == HTTPStatus.OK
-    rounds = ROUND_FILE.validate_json(response.content)
-    assert {item.round_id: item for item in rounds} == {item.round_id: item for item in bank}
+    rounds = TypeAdapter(list[PlayRound]).validate_json(response.content)
+    assert {item.round_id: item.model_dump() for item in rounds} == {
+        item.round_id: PlayRound.model_validate(item.model_dump()).model_dump() for item in bank
+    }
 
 
 def test_duplicate_round_ids_fail_before_serving(
