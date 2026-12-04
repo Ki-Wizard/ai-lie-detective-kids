@@ -8,7 +8,7 @@ Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Index = Annotated[int, Field(strict=True, ge=0)]
 Difficulty = Literal["easy", "normal", "hard"]
 Unit = Literal["solar"]
-# 저학년(3~4학년)과 고학년(5~6학년). 같은 단원을 수준별 문제 묶음으로 나눈다.
+# 저학년(1~3학년)과 고학년(4~6학년). 같은 단원을 수준별 문제 묶음으로 나눈다.
 Level = Literal["low", "high"]
 LieType = Literal["L1", "L2", "L3", "L4"]
 EVIDENCE_COUNT: Final = 3

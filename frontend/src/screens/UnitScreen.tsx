@@ -3,8 +3,8 @@ import { Robot, SpeechBubble } from '../components/Robot'
 import type { Level } from '../lib/types'
 
 const LEVELS: { id: Level; name: string; grade: string }[] = [
-  { id: 'low', name: '저학년', grade: '3~4학년' },
-  { id: 'high', name: '고학년', grade: '5~6학년' },
+  { id: 'low', name: '저학년', grade: '1~3학년' },
+  { id: 'high', name: '고학년', grade: '4~6학년' },
 ]
 
 // F-02 S2 단원 선택: 태양계만 활성, 나머지는 잠금 (P1). 단원 목록은 P2에서 GET /api/units 로 교체.
