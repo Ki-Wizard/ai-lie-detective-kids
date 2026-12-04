@@ -1,9 +1,12 @@
-import type { AnswerInput, AnswerResult, LieType } from './types'
+import type { GradeBand } from './gradeBands'
+import type { AnswerInput, AnswerResult, LieType, Round } from './types'
 
 export type SavedAnswer = AnswerInput & AnswerResult & { readonly lie_type?: LieType | null }
 export interface SavedSession {
   readonly session_id: string
   readonly nickname: string
+  readonly grade_band?: GradeBand
+  readonly rounds?: Round[]
   readonly created_at: number
   readonly answers: readonly SavedAnswer[]
   readonly offline?: boolean

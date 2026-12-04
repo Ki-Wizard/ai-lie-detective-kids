@@ -49,9 +49,9 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
   ]
 
   return (
-    <div className="flex h-full flex-col gap-6">
+    <div className="flex h-full flex-col gap-4 overflow-y-auto pb-2 md:gap-6 md:overflow-visible md:pb-0">
       {result.is_correct && <Confetti />}
-      <div className="flex items-center gap-5">
+      <div className="flex flex-wrap items-center gap-3 md:flex-nowrap md:gap-5 max-md:[&>svg]:size-14">
         <Robot mood={result.is_correct ? 'caught' : 'happy'} size={110} />
         <SpeechBubble>
           <span className="text-2xl font-extrabold">{headline}</span>
@@ -69,7 +69,7 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
         </span>
       </div>
 
-      <div className="flex min-h-0 flex-1 gap-6">
+      <div className="flex flex-col gap-6 md:min-h-0 md:flex-1 md:flex-row">
         {/* 문장 다시 보기 */}
         <section className="flex flex-1 flex-col gap-3 overflow-auto">
           {round.sentences.map((s) => {
@@ -102,7 +102,7 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
         </section>
 
         {/* 유형 배지 + 점수: 카드 겹겹이 대신 한 줄기로 읽히게 */}
-        <aside className="flex w-80 shrink-0 flex-col">
+        <aside className="flex shrink-0 flex-col gap-1 md:w-80 md:gap-0">
           {type && (
             <div className="rise flex items-center gap-4 pb-5">
               <Medal icon={type.icon} earned={result.is_correct} size={72} animate />

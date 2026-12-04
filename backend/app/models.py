@@ -7,6 +7,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StringConstraints
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Index = Annotated[int, Field(strict=True, ge=0)]
 Difficulty = Literal["easy", "normal", "hard"]
+GradeBand = Literal["lower", "middle", "upper"]
+DEFAULT_GRADE_BAND: Final[GradeBand] = "middle"
 Unit = Literal["solar"]
 LieType = Literal["L1", "L2", "L3", "L4"]
 EVIDENCE_COUNT: Final = 3

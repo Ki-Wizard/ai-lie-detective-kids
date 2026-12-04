@@ -23,10 +23,10 @@ export function ResultScreen({ nickname, records, onRestart, onReport }: { nickn
   }, [])
 
   return (
-    <div className="m-auto flex w-full max-w-5xl flex-col gap-8">
+    <div className="m-auto flex max-h-full w-full max-w-5xl flex-col gap-5 overflow-y-auto px-1 pb-2 md:gap-8 md:overflow-visible md:p-0">
       {stars >= 2 && <Confetti count={50} />}
 
-      <div className="flex items-center gap-5">
+      <div className="flex items-center gap-3 md:gap-5 max-md:[&>svg]:size-16">
         <Robot mood="caught" size={110} />
         <SpeechBubble>
           <span className="text-2xl font-extrabold">
@@ -35,7 +35,7 @@ export function ResultScreen({ nickname, records, onRestart, onReport }: { nickn
         </SpeechBubble>
       </div>
 
-      <div className="grid grid-cols-[0.9fr_1.1fr] gap-10">
+      <div className="grid gap-6 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
         {/* 왼쪽: 점수와 배지 */}
         <section className="flex flex-col gap-8">
           <div>
@@ -61,7 +61,7 @@ export function ResultScreen({ nickname, records, onRestart, onReport }: { nickn
 
           <div>
             <div className="mb-3 text-base font-bold text-sub">모은 배지</div>
-            <div className="flex gap-5">
+            <div className="flex flex-wrap gap-2 md:gap-5">
               {(Object.keys(LIE_TYPES) as LieType[]).map((t) => {
                 const has = earned.has(t)
                 return (
@@ -97,7 +97,7 @@ export function ResultScreen({ nickname, records, onRestart, onReport }: { nickn
         </section>
       </div>
 
-      <div className="flex justify-end gap-3">
+      <div className="flex flex-wrap justify-end gap-3">
         <button className="btn btn-line" onClick={onReport}>
           부모님께 보여 주기
         </button>

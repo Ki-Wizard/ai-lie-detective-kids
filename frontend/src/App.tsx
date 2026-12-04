@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { api } from './lib/api'
+import { DEFAULT_GRADE_BAND, type GradeBand } from './lib/gradeBands'
 import { unlockTts } from './lib/tts'
 import { unlockSfx } from './lib/sfx'
 import type { AnswerInput, AnswerResult, Round } from './lib/types'
@@ -23,6 +24,7 @@ export interface RoundRecord {
 export default function App() {
   const [phase, setPhase] = useState<Phase>('start')
   const [nickname, setNickname] = useState('')
+  const [gradeBand, setGradeBand] = useState<GradeBand>(DEFAULT_GRADE_BAND)
   const [sessionId, setSessionId] = useState('')
   const [rounds, setRounds] = useState<Round[]>([])
   const [idx, setIdx] = useState(0)
@@ -41,7 +43,7 @@ export default function App() {
     unlockTts()
     setPhase('loading')
     try {
-      const { session_id } = await api.createSession(nickname)
+      const { session_id } = await api.createSession(nickname, gradeBand)
       const rs = await api.getRounds(session_id, unit, 5)
       setSessionId(session_id)
       setRounds(rs)
@@ -74,14 +76,16 @@ export default function App() {
 
   return (
     <div className="relative h-full">
-      <div className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col p-6">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col p-4 sm:p-6">
         {phase === 'start' && <StartScreen onStart={start} error={error} />}
-        {phase === 'units' && <UnitScreen nickname={nickname} onPick={pickUnit} />}
+        {phase === 'units' && (
+          <UnitScreen nickname={nickname} gradeBand={gradeBand} onGradeChange={setGradeBand} onPick={pickUnit} />
+        )}
         {phase === 'loading' && (
           <div className="m-auto text-xl font-semibold text-sub">척척박사가 준비하고 있어요...</div>
         )}
         {phase === 'round' && (
-          <RoundScreen key={rounds[idx].round_id} round={rounds[idx]} index={idx} count={rounds.length} score={total} onAnswer={answer} />
+          <RoundScreen key={rounds[idx].round_id} round={rounds[idx]} gradeBand={gradeBand} index={idx} count={rounds.length} score={total} onAnswer={answer} />
         )}
         {phase === 'reveal' && (
           <RevealScreen record={records[records.length - 1]} isLast={idx + 1 >= rounds.length} total={total} onNext={next} />

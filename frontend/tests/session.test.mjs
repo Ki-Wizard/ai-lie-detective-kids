@@ -3,6 +3,43 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { createServer } from 'vite'
 
+test('서버에서 라운드를 받지 못해도 선택한 학년으로 다섯 문제를 배정한다', async (t) => {
+  const vite = await createServer({
+    configFile: false,
+    server: { middlewareMode: true, hmr: false },
+    define: { 'import.meta.env.VITE_USE_API': JSON.stringify('true') },
+  })
+  t.after(() => vite.close())
+  const { api } = await vite.ssrLoadModule('/src/lib/api.ts')
+  const bank = JSON.parse(await readFile(new URL('../public/rounds.json', import.meta.url), 'utf8'))
+  const expected = {
+    lower: ['easy', 'easy', 'easy', 'normal', 'normal'],
+    middle: ['easy', 'easy', 'normal', 'normal', 'hard'],
+    upper: ['easy', 'normal', 'normal', 'hard', 'hard'],
+  }
+  const starts = []
+  t.mock.method(console, 'warn', () => {})
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    const path = new URL(url, 'http://localhost').pathname
+    if (path === '/api/sessions') {
+      starts.push(JSON.parse(init.body))
+      return Response.json({ session_id: crypto.randomUUID() })
+    }
+    if (path === '/rounds.json') return Response.json(bank)
+    if (path === '/api/rounds') return new Response(null, { status: 503 })
+    throw new Error('Unexpected path ' + path)
+  })
+  for (const [band, difficulty] of Object.entries(expected)) {
+    const { session_id } = await api.createSession('별이', band)
+    const rounds = await api.getRounds(session_id)
+    assert.equal(starts.at(-1).grade_band, band)
+    assert.deepEqual(rounds.map((round) => round.difficulty), difficulty)
+    assert.equal(new Set(rounds.map((round) => round.round_id)).size, 5)
+    assert.equal(rounds.filter((round) => round.lie_index === null).length, 1)
+    assert.deepEqual(await api.getRounds(session_id), rounds)
+  }
+})
+
 test('서버 영수증 이후 연결이 끊겨도 같은 세션에서 점수와 리포트를 이어간다', async (t) => {
   const vite = await createServer({
     configFile: false,

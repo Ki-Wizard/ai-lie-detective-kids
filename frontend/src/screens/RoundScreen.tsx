@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { EvidenceCard } from '../components/EvidenceCard'
 import { Flash } from '../components/Flash'
 import { Robot, SpeechBubble } from '../components/Robot'
+import { GRADE_PROFILES, type GradeBand } from '../lib/gradeBands'
 import { needsReason } from '../lib/scoring'
 import { buildTextbookPage } from '../lib/textbook'
 import { isMuted, setMuted, speak, stopSpeaking } from '../lib/tts'
@@ -20,13 +21,14 @@ const DIFF_STARS = { easy: 1, normal: 2, hard: 3 } as const
 
 interface Props {
   round: Round
+  gradeBand: GradeBand
   index: number
   count: number
   score: number
   onAnswer: (a: AnswerInput) => Promise<void>
 }
 
-export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
+export function RoundScreen({ round, gradeBand, index, count, score, onAnswer }: Props) {
   const [step, setStep] = useState<Step>('listen')
   const [shown, setShown] = useState(0)
   const [speaking, setSpeaking] = useState(-1)
@@ -43,7 +45,8 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
   const lieCardRef = useRef<HTMLDivElement>(null)
 
   const reasons = useMemo(() => [...round.reason_options].sort(() => Math.random() - 0.5), [round])
-  const textbook = useMemo(() => buildTextbookPage(round.source_refs), [round])
+  const profile = GRADE_PROFILES[gradeBand]
+  const textbook = useMemo(() => buildTextbookPage(round.source_refs, profile.extraFacts), [round, profile])
   const lieSentence = round.sentences.find((s) => s.idx === round.lie_index)
 
   // 문장을 하나씩 등장시키며 읽어준다
@@ -154,11 +157,11 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
     : '맞는 증거를 거짓말 문장 위로 끌어다 놔!'
 
   return (
-    <div className="flex h-full flex-col gap-5">
+    <div className="flex h-full flex-col gap-3 sm:gap-5">
       {/* 상단 바: 진행, 난이도, 점수 */}
-      <header className="flex items-center gap-5">
+      <header className="flex flex-wrap items-center gap-2 sm:gap-5">
         {/* 진행: 라운드마다 행성 하나. 끝낸 라운드는 별이 켜진다 */}
-        <div className="flex items-center gap-2">
+        <div className="flex w-full items-center gap-1 sm:w-auto sm:gap-2">
           {Array.from({ length: count }, (_, i) => (
             <span key={i} className="flex items-center gap-2">
               <span
@@ -170,12 +173,12 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
               >
                 {i < index ? <Star size={18} className="fill-white" /> : i + 1}
               </span>
-              {i < count - 1 && <span className={`h-1 w-5 rounded-full ${i < index ? 'bg-star' : 'bg-line'}`} />}
+              {i < count - 1 && <span className={`h-1 w-2 rounded-full sm:w-5 ${i < index ? 'bg-star' : 'bg-line'}`} />}
             </span>
           ))}
         </div>
-        <span className="ml-3 flex items-center gap-0.5 text-base font-bold text-sub" aria-label={`난이도 ${DIFF_LABEL[round.difficulty]}`}>
-          {DIFF_LABEL[round.difficulty]}
+        <span className="flex items-center gap-0.5 whitespace-nowrap text-base font-bold text-sub sm:ml-3">
+          {profile.label} · {DIFF_LABEL[round.difficulty]}
           <span className="ml-1" />
           {[0, 1, 2].map((n) => (
             <Star key={n} size={15} className={n < DIFF_STARS[round.difficulty] ? 'fill-star text-star' : 'text-line'} />
@@ -197,10 +200,10 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
         </button>
       </header>
 
-      <main className="flex min-h-0 flex-1 gap-8">
+      <main className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-1 pb-1 md:flex-row md:gap-8 md:px-0">
         {/* 왼쪽: 로봇 */}
-        <aside className="flex w-64 shrink-0 flex-col items-center justify-center gap-5">
-          <div className="min-h-[96px] w-full">
+        <aside className="flex shrink-0 flex-row-reverse items-center justify-end gap-3 md:w-64 md:flex-col md:justify-center md:gap-5 max-md:[&>svg]:size-12">
+          <div className="md:min-h-[96px] md:w-full">
             <SpeechBubble key={bubble} align="bottom">
               {bubble}
             </SpeechBubble>
@@ -209,7 +212,7 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
         </aside>
 
         {/* 가운데: 문장 카드 또는 증거 제출. 카드가 추가될 때 위 카드가 밀리지 않도록 위에서부터 쌓는다 */}
-        <section className="flex min-h-0 flex-1 flex-col justify-start gap-3 pt-2">
+        <section className="flex flex-col justify-start gap-3 pt-2 md:flex-1">
           <p className="mb-1 text-lg font-bold text-sub">{hint}</p>
 
           {step === 'listen' || step === 'judge' ? (
@@ -220,7 +223,7 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
                 <button
                   key={s.idx}
                   onClick={() => onCardTap(s.idx)}
-                  className={`rise card flex cursor-pointer items-center gap-4 px-6 py-6 text-left text-2xl leading-snug font-bold transition active:translate-y-0.5
+                  className={`rise card flex cursor-pointer items-center gap-3 px-4 py-3 text-left text-lg leading-snug font-bold transition active:translate-y-0.5 md:gap-4 md:px-6 md:py-6 md:text-2xl
                     ${selected ? 'border-lie bg-lie-soft shadow-[0_3px_0_var(--color-lie)]' : reading ? 'border-brand shadow-[0_3px_0_var(--color-brand)]' : 'shadow-[0_3px_0_var(--color-line)]'}`}
                 >
                   <span
@@ -277,7 +280,7 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
 
       {/* 하단 행동 바 */}
       {(step === 'listen' || step === 'judge') && (
-        <footer className="flex items-center justify-between gap-3">
+        <footer className="round-actions flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <button className={`btn btn-line ${checked ? 'is-on' : ''}`} onClick={openPanel}>
             <BookOpen size={22} />
             교과서 보기
@@ -288,7 +291,7 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
               바로 다 보기
             </button>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <button
                 className="btn btn-line"
                 onClick={() => {
@@ -322,7 +325,9 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
             </div>
             <div className="flex-1 overflow-auto px-8 pt-6">
               <h2 className="text-[26px] font-extrabold">태양계와 별</h2>
-              <p className="mt-1 text-base text-sub">척척박사가 한 말이 여기 있는지 찾아봐. 상관없는 내용도 섞여 있어!</p>
+              <p className="mt-1 text-base text-sub">
+                {profile.extraFacts === 0 ? '한 문장씩 읽고 척척박사의 말과 비교해 봐.' : '여러 문장 중에서 척척박사의 말을 확인할 단서를 찾아봐.'}
+              </p>
               <div className="mt-5 flex flex-col gap-4 text-xl leading-[1.9]">
                 {textbook.map((t) => (
                   <p key={t}>{t}</p>

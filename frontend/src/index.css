@@ -91,6 +91,14 @@ body {
 }
 .btn-star { --b: var(--color-star); --bd: var(--color-star-dark); color: var(--color-ink); }
 
+@media (width < 40rem) {
+  .round-actions .btn {
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+}
 
 /* 정답 축하 꽃가루 */
 .confetti { position: fixed; top: -20px; width: 10px; height: 14px; border-radius: 3px; z-index: 40; pointer-events: none; animation: confetti-fall linear forwards; }

@@ -10,6 +10,8 @@ from pydantic import JsonValue, TypeAdapter
 from app.catalog import ROUND_FILE
 from app.main import REVIEWED_FILE, SAMPLE_FILE, app, create_app
 from app.models import PlayRound
+from app.reports import SessionReport
+from app.sessions import SessionCreated
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -58,6 +60,63 @@ def test_rounds_are_dealt_in_difficulty_order() -> None:
     assert len({str(item["round_id"]) for item in rounds}) == 5
 
 
+@pytest.mark.parametrize(
+    ("band", "expected"),
+    [
+        ("lower", ["easy", "easy", "easy", "normal", "normal"]),
+        ("middle", ["easy", "easy", "normal", "normal", "hard"]),
+        ("upper", ["easy", "normal", "normal", "hard", "hard"]),
+    ],
+)
+def test_grade_band_determines_the_session_and_preview_draw(
+    tmp_path: Path, band: str, expected: list[str]
+) -> None:
+    with TestClient(create_app(REVIEWED_FILE, tmp_path / "sessions.sqlite3")) as client:
+        preview = client.get("/api/rounds", params={"grade_band": band})
+        start = client.post("/api/sessions", json={"nickname": "별이", "grade_band": band})
+        assert start.status_code == HTTPStatus.CREATED
+        sid = SessionCreated.model_validate_json(start.content).session_id
+        assigned = client.get("/api/rounds", params={"session_id": str(sid)})
+        replay = client.get("/api/rounds", params={"session_id": str(sid), "grade_band": "middle"})
+
+    assert replay.content == assigned.content
+    for response in (preview, assigned):
+        rounds = TypeAdapter(list[PlayRound]).validate_json(response.content)
+        assert [item.difficulty for item in rounds] == expected
+        assert len({item.round_id for item in rounds}) == len(expected)
+        assert sum(item.lie_index is None for item in rounds) == 1
+
+
+@pytest.mark.parametrize("band", ["lower", "upper"])
+def test_grade_bands_can_finish_a_game_with_the_five_round_sample(
+    game_client: TestClient, band: str
+) -> None:
+    start = game_client.post("/api/sessions", json={"nickname": "별이", "grade_band": band})
+    assert start.status_code == HTTPStatus.CREATED
+    sid = SessionCreated.model_validate_json(start.content).session_id
+    rounds = TypeAdapter(list[PlayRound]).validate_json(game_client.get("/api/rounds").content)
+    assert len({item.round_id for item in rounds}) == 5
+    for item in rounds:
+        response = game_client.post(
+            f"/api/sessions/{sid}/answers",
+            json={
+                "round_id": item.round_id,
+                "selected_index": None,
+                "reason_id": None,
+                "checked_source": False,
+                "elapsed_ms": 1000,
+            },
+        )
+        assert response.status_code == HTTPStatus.OK
+    report = game_client.get(f"/api/sessions/{sid}/report")
+    assert SessionReport.model_validate_json(report.content).answered_rounds == 5
+
+
+def test_unknown_grade_band_is_rejected(game_client: TestClient) -> None:
+    response = game_client.post("/api/sessions", json={"nickname": "별이", "grade_band": "other"})
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
+
+
 def test_play_response_carries_the_full_frontend_round_and_reveal_contract() -> None:
     with TestClient(app) as client:
         response = client.get("/api/rounds")
@@ -95,7 +154,7 @@ def test_play_response_carries_the_full_frontend_round_and_reveal_contract() -> 
     assert sum(item["lie_index"] is None for item in rounds) == 1
 
 
-@pytest.mark.parametrize("query", ["unit=moon", "count=4", "count=6", "count=five"])
+@pytest.mark.parametrize("query", ["unit=moon", "count=4", "count=6", "count=five", "grade_band=x"])
 def test_unsupported_requests_return_validation_error(query: str) -> None:
     with TestClient(app) as client:
         response = client.get(f"/api/rounds?{query}")

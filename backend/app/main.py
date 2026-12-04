@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from app.answers import AnswerInput, AnswerResult
 from app.catalog import SESSION_SIZE, RoundCatalog
-from app.models import PlayRound, Unit
+from app.models import DEFAULT_GRADE_BAND, GradeBand, PlayRound, Unit
 from app.reports import SessionReport
 from app.sessions import SessionCreated, SessionState, SessionStore, StartSession
 
@@ -31,6 +31,7 @@ class RoundQuery(BaseModel, frozen=True):
     unit: Unit = "solar"
     count: Annotated[int, Field(ge=SESSION_SIZE, le=SESSION_SIZE)] = SESSION_SIZE
     session_id: UUID | None = None
+    grade_band: GradeBand = DEFAULT_GRADE_BAND
 
 
 def create_app(rounds_file: Path | None = None, session_db: Path = DEFAULT_DB) -> FastAPI:
@@ -65,12 +66,16 @@ def create_app(rounds_file: Path | None = None, session_db: Path = DEFAULT_DB) -
         session_id = query.session_id or game_session
         if session_id is not None:
             return sessions.read(session_id).rounds
-        return catalog.draw(SystemRandom())
+        return catalog.draw(SystemRandom(), query.grade_band)
 
     @api.post("/api/sessions", status_code=HTTPStatus.CREATED, summary="게임 세션 시작")
     def start_session(body: StartSession, response: Response) -> SessionCreated:
         """다섯 라운드를 배정하고 같은 게임을 이어갈 세션 ID를 반환합니다."""
-        state = SessionState(nickname=body.nickname, rounds=tuple(catalog.draw(SystemRandom())))
+        state = SessionState(
+            nickname=body.nickname,
+            grade_band=body.grade_band,
+            rounds=tuple(catalog.draw(SystemRandom(), body.grade_band)),
+        )
         session_id = sessions.create(state)
         response.set_cookie(
             SESSION_COOKIE, str(session_id), path="/api", httponly=True, samesite="lax"

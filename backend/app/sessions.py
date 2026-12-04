@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Json, TypeAdapter
 
 from app.answers import AnswerInput, AnswerResult, Points, RecordedAnswer, grade_answer
-from app.models import PlayRound, Text
+from app.models import DEFAULT_GRADE_BAND, GradeBand, PlayRound, Text
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -24,6 +24,7 @@ class StartSession(BaseModel, frozen=True, extra="forbid"):
     """A nickname starts a game without an account."""
 
     nickname: Text
+    grade_band: GradeBand = DEFAULT_GRADE_BAND
 
 
 class SessionCreated(BaseModel, frozen=True):
@@ -36,6 +37,7 @@ class SessionState(BaseModel, frozen=True):
     """Keep the assigned answer keys and scores stable for this game."""
 
     nickname: Text
+    grade_band: GradeBand = DEFAULT_GRADE_BAND
     rounds: tuple[PlayRound, ...]
     answers: tuple[RecordedAnswer, ...] = ()
 

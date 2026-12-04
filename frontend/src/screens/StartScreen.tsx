@@ -23,10 +23,10 @@ export function StartScreen({ onStart, error }: { onStart: (name: string) => voi
   const ready = name.trim().length > 0
 
   return (
-    <div className="m-auto grid w-full max-w-5xl grid-cols-[1.1fr_1fr] items-center gap-12">
-      <div className="relative flex h-[440px] items-center justify-center">
+    <div className="m-auto grid max-h-full w-full max-w-5xl grid-cols-1 items-center gap-4 overflow-y-auto px-1 pb-16 md:grid-cols-[1.1fr_1fr] md:gap-12 md:overflow-visible md:p-0">
+      <div className="relative flex h-52 items-center justify-center md:h-[440px] max-md:[&>svg]:size-52">
         <OrbitArt size={420} />
-        <div className="relative flex flex-col items-center gap-5">
+        <div className="relative flex flex-col items-center gap-2 md:gap-5 max-md:[&>svg]:size-24">
           <div className="w-72">
             <SpeechBubble key={line} align="bottom">
               {LINES[line]}
@@ -37,9 +37,9 @@ export function StartScreen({ onStart, error }: { onStart: (name: string) => voi
       </div>
 
       <div className="flex flex-col">
-        <h1 className="text-[56px] leading-[1.1] font-extrabold tracking-tight">
+        <h1 className="text-4xl leading-[1.1] font-extrabold tracking-tight md:text-[56px]">
           AI 거짓말
-          <br />
+          <br className="hidden md:block" />{' '}
           <span className="text-brand">탐정</span>
         </h1>
         <p className="mt-5 text-xl leading-relaxed text-sub">
@@ -49,7 +49,7 @@ export function StartScreen({ onStart, error }: { onStart: (name: string) => voi
         </p>
 
         <form
-          className="mt-10 flex flex-col gap-3"
+          className="mt-5 flex flex-col gap-3 md:mt-10"
           onSubmit={(e) => {
             e.preventDefault()
             if (ready) onStart(name.trim())

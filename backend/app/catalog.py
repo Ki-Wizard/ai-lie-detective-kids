@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Final, Self
 
 from pydantic import TypeAdapter
 
-from app.models import AuthoredRound, Difficulty, RoundDataError
+from app.models import DEFAULT_GRADE_BAND, AuthoredRound, Difficulty, GradeBand, RoundDataError
 from app.sources import check_sources, read_sources
 
 if TYPE_CHECKING:
@@ -15,8 +15,9 @@ if TYPE_CHECKING:
     from pathlib import Path
     from random import Random
 
-SLOTS: Final[tuple[tuple[Difficulty, int], ...]] = (("easy", 2), ("normal", 2), ("hard", 1))
-SESSION_SIZE: Final = sum(count for _, count in SLOTS)
+MINIMUM_LIES: Final[Mapping[Difficulty, int]] = {"easy": 2, "normal": 1, "hard": 1}
+SESSION_SIZE: Final = sum(MINIMUM_LIES.values()) + 1
+HARD_ROUNDS_BY_GRADE: Final[Mapping[GradeBand, int]] = {"lower": 0, "middle": 1, "upper": 2}
 ROUND_FILE: Final = TypeAdapter(tuple[AuthoredRound, ...])
 REVIEWED_LIES: Final[Mapping[Difficulty, int]] = {"easy": 6, "normal": 3, "hard": 3}
 REVIEWED_TRUTHS: Final = 3
@@ -45,7 +46,7 @@ class RoundCatalog:
             level: tuple(
                 item for item in rounds if item.difficulty == level and item.lie_index is not None
             )
-            for level, _ in SLOTS
+            for level in MINIMUM_LIES
         }
         truths = tuple(item for item in rounds if item.lie_index is None)
         if reviewed or len(rounds) == REVIEWED_SIZE:
@@ -57,9 +58,7 @@ class RoundCatalog:
                     f"got {actual} and {len(truths)} all-true normal"
                 )
                 raise RoundDataError(msg)
-        if not truths or any(
-            len(lies[level]) < count - int(level == "normal") for level, count in SLOTS
-        ):
+        if not truths or any(len(lies[level]) < count for level, count in MINIMUM_LIES.items()):
             msg = (
                 f"{path.name}: need 2 easy, 2 normal and 1 hard round, "
                 "with exactly one all-true normal round"
@@ -67,15 +66,12 @@ class RoundCatalog:
             raise RoundDataError(msg)
         return cls(lies=lies, truths=truths)
 
-    def draw(self, rng: Random) -> list[AuthoredRound]:
-        """Choose the all-true round first, then fill each difficulty without replacement."""
-        truth = rng.choice(self.truths)
-        rounds: list[AuthoredRound] = []
-        for level, count in SLOTS:
-            if level == truth.difficulty:
-                group = rng.sample(self.lies[level], count - 1)
-                group.insert(rng.randrange(count), truth)
-            else:
-                group = rng.sample(self.lies[level], count)
-            rounds.extend(group)
-        return rounds
+    def draw(self, rng: Random, grade_band: GradeBand = DEFAULT_GRADE_BAND) -> list[AuthoredRound]:
+        """Keep one true and one false normal round, then fill the grade's easy/hard mix."""
+        normal = [rng.choice(self.lies["normal"]), rng.choice(self.truths)]
+        rng.shuffle(normal)
+        easy, hard = self.lies["easy"], self.lies["hard"]
+        remaining = SESSION_SIZE - len(normal)
+        # The five-round integration sample has fewer choices than the reviewed catalog.
+        hard_count = min(len(hard), max(HARD_ROUNDS_BY_GRADE[grade_band], remaining - len(easy)))
+        return [*rng.sample(easy, remaining - hard_count), *normal, *rng.sample(hard, hard_count)]

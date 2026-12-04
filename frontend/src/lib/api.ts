@@ -1,6 +1,8 @@
+import { DEFAULT_GRADE_BAND, GRADE_PROFILES, type GradeBand } from './gradeBands'
 import { displayReport, localReport } from './report'
 import { scoreAnswer } from './scoring'
 import { readSession, saveSession, type SavedSession } from './sessionHistory'
+import { shuffled } from './shuffle'
 import type { AnswerInput, AnswerResult, Round, SessionReport } from './types'
 
 // 서버(FastAPI)가 있으면 서버를 쓰고, 없거나 실패하면 rounds.json + localStorage 로 대체한다.
@@ -35,22 +37,26 @@ async function withFallback<T>(
 
 // ---------- 로컬 구현 ----------
 let roundCache: Round[] | null = null
-async function loadRounds() {
-  roundCache ??= await (await fetch('/rounds.json')).json()
-  return roundCache!
+async function loadRounds(): Promise<Round[]> {
+  if (roundCache) return roundCache
+  const response = await fetch('/rounds.json')
+  if (!response.ok) throw new Error('문제 파일을 불러올 수 없어요.')
+  const bank: Round[] = await response.json()
+  roundCache = bank
+  return bank
 }
 
-const pick = <T,>(arr: T[], n: number) => [...arr].sort(() => Math.random() - 0.5).slice(0, n)
-
-// 쉬움2 → 보통2 → 어려움1. 거짓말 없는 라운드 1개가 보통 슬롯 하나를 대신한다.
-async function localRounds(unit: string): Promise<Round[]> {
-  const all = (await loadRounds()).filter((r) => r.unit === unit)
-  const lie = all.filter((r) => r.lie_index !== null)
-  const noLie = all.filter((r) => r.lie_index === null)
-  const easy = pick(lie.filter((r) => r.difficulty === 'easy'), 2)
-  const normal = [...pick(lie.filter((r) => r.difficulty === 'normal'), 1), ...pick(noLie, 1)].sort(() => Math.random() - 0.5)
-  const hard = pick(lie.filter((r) => r.difficulty === 'hard'), 1)
-  return [...easy, ...normal, ...hard]
+async function localRounds(unit: string, gradeBand: GradeBand): Promise<Round[]> {
+  const pool = shuffled((await loadRounds()).filter((r) => r.unit === unit))
+  const easy = pool.filter((r) => r.difficulty === 'easy')
+  const hard = pool.filter((r) => r.difficulty === 'hard')
+  const normalLie = pool.find((r) => r.difficulty === 'normal' && r.lie_index !== null)
+  const truth = pool.find((r) => r.lie_index === null)
+  if (!normalLie || !truth || easy.length + hard.length < 3) {
+    throw new Error('이 단원의 다섯 문제를 구성할 수 없어요.')
+  }
+  const hardCount = Math.min(hard.length, Math.max(GRADE_PROFILES[gradeBand].hardRounds, 3 - easy.length))
+  return [...easy.slice(0, 3 - hardCount), ...shuffled([normalLie, truth]), ...hard.slice(0, hardCount)]
 }
 
 function sessionFor(id: string): SavedSession {
@@ -61,22 +67,30 @@ function sessionFor(id: string): SavedSession {
 
 // ---------- 공개 API ----------
 export const api = {
-  getRounds: (sessionId: string, unit = 'solar', count = 5) => {
+  getRounds: async (sessionId: string, unit = 'solar', count = 5) => {
+    const session = sessionFor(sessionId)
+    if (session.rounds) return session.rounds
     const query = new URLSearchParams({ unit, count: String(count), session_id: sessionId })
-    return withFallback(
-      sessionFor(sessionId),
+    const rounds = await withFallback(
+      session,
       () => http<Round[]>(`/api/rounds?${query}`),
-      () => localRounds(unit),
+      () => localRounds(unit, session.grade_band ?? DEFAULT_GRADE_BAND),
     )
+    const latest = sessionFor(sessionId)
+    if (latest.rounds) return latest.rounds
+    saveSession({ ...latest, rounds })
+    return rounds
   },
 
-  createSession: async (nickname: string) => {
+  createSession: async (nickname: string, gradeBand: GradeBand = DEFAULT_GRADE_BAND) => {
     const created = await withFallback(
       undefined,
-      () => http<{ session_id: string }>('/api/sessions', { method: 'POST', body: JSON.stringify({ nickname }) }),
+      () => http<{ session_id: string }>('/api/sessions', {
+        method: 'POST', body: JSON.stringify({ nickname, grade_band: gradeBand }),
+      }),
       () => ({ session_id: `local-${crypto.randomUUID()}` }),
     )
-    saveSession({ ...created, nickname, created_at: Date.now(), answers: [] })
+    saveSession({ ...created, nickname, grade_band: gradeBand, created_at: Date.now(), answers: [] })
     return created
   },
 
