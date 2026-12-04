@@ -22,7 +22,7 @@ class Game:
 
     def correct_answer(self, position: int) -> AnswerBody:
         item = self.rounds[position]
-        reason = next(option.id for option in item.reason_options if option.correct)
+        reason = next((option.id for option in item.reason_options if option.correct), None)
         return {
             "round_id": item.round_id,
             "selected_index": item.lie_index,

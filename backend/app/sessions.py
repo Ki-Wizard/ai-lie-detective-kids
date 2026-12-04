@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 from fastapi import HTTPException
 from pydantic import BaseModel, Json, TypeAdapter
 
-from app.answers import AnswerInput, AnswerResult, RecordedAnswer, grade_answer
+from app.answers import AnswerInput, AnswerResult, Points, RecordedAnswer, grade_answer
 from app.models import AuthoredRound, Text
 
 if TYPE_CHECKING:
@@ -55,7 +55,9 @@ class SessionState(BaseModel, frozen=True):
             updated = self.model_copy(update={"answers": answers})
         else:
             previous = self.answers[index]
-            if not previous.submission.same_decision(body):
+            if not previous.submission.same_decision(
+                body, reason_graded=previous.grade.reason_correct is not None
+            ):
                 raise HTTPException(HTTPStatus.CONFLICT, "이미 제출한 판정입니다.")
             grade = previous.grade
             updated = self
@@ -63,11 +65,15 @@ class SessionState(BaseModel, frozen=True):
         number = index + 1
         return updated, AnswerResult(
             round_id=body.round_id,
-            round_number=number,
-            grade=grade,
+            is_correct=grade.verdict_correct,
+            reason_correct=grade.reason_correct,
+            points=Points(
+                base=10 if grade.verdict_correct else 0,
+                check=grade.source_bonus,
+                reason=grade.reason_bonus,
+            ),
             round_score=grade.points,
             total_score=sum(result.grade.points for result in updated.answers[:number]),
-            session_complete=number == len(self.rounds),
         )
 
 

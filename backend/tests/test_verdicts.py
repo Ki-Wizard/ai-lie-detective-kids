@@ -19,7 +19,7 @@ def test_wrong_verdict_earns_zero_even_with_source_and_reason(
 ) -> None:
     item = game.rounds[0]
     wrong_index = next(s.idx for s in item.sentences if s.idx != item.lie_index)
-    correct_reason = next(o.id for o in item.reason_options if o.correct)
+    correct_reason = next((o.id for o in item.reason_options if o.correct), None)
     body = game.correct_answer(0) | {"selected_index": wrong_index, "reason_id": correct_reason}
 
     response = game_client.post(game.url, json=body)
