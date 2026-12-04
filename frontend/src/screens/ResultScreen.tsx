@@ -1,9 +1,10 @@
-import { BookOpen, Check, House, RotateCcw, Star, X } from 'lucide-react'
+import { BookOpen, Check, House, RotateCcw, Search, Star, X } from 'lucide-react'
 import { useEffect } from 'react'
 import type { RoundRecord } from '../App'
 import { Confetti } from '../components/Decor'
 import { ConfidenceBar, confidenceOf } from '../components/Game'
 import { Medal } from '../components/Medal'
+import { ReviewNotebook } from '../components/ReviewNotebook'
 import { Robot, SpeechBubble } from '../components/Robot'
 import { sfx } from '../lib/sfx'
 import { LIE_TYPES, type LieType } from '../lib/types'
@@ -85,22 +86,31 @@ export function ResultScreen({ nickname, records, onRestart, onHome, onReport }:
 
         {/* 오른쪽: 라운드 기록 */}
         <section>
-          <div className="mb-2 text-base font-bold text-sub">라운드 기록</div>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <h2 className="text-base font-bold text-sub">라운드 기록</h2>
+            <ReviewNotebook records={records} />
+          </div>
           <ol>
-            {records.map((r, i) => (
-              <li key={r.round.round_id} className="flex items-center gap-4 border-b-2 border-line py-3.5 last:border-0">
-                <span className="w-5 text-lg font-extrabold text-mute">{i + 1}</span>
-                <span
-                  className={`flex h-8 w-8 items-center justify-center rounded-full ${r.result.is_correct ? 'bg-truth text-white' : 'bg-line text-sub'}`}
-                  aria-label={r.result.is_correct ? '맞힘' : '놓침'}
-                >
-                  {r.result.is_correct ? <Check size={18} strokeWidth={3} /> : <X size={18} strokeWidth={3} />}
-                </span>
-                <span className="flex-1 text-lg font-bold">{r.round.lie_type ? LIE_TYPES[r.round.lie_type].name : '거짓말 없음'}</span>
-                {r.input.checked_source && <BookOpen size={20} className="text-brand" aria-label="교과서 확인" />}
-                <span className="w-14 text-right text-lg font-extrabold">+{r.result.round_score}</span>
-              </li>
-            ))}
+            {records.map((r, i) => {
+              const wrongReason = r.result.reason_correct === false
+              const StatusIcon = wrongReason ? Search : r.result.is_correct ? Check : X
+              const statusColor = wrongReason ? 'bg-star/25 text-ink' : r.result.is_correct ? 'bg-truth text-white' : 'bg-line text-sub'
+              return (
+                <li key={r.round.round_id} className="flex items-center gap-4 border-b-2 border-line py-3.5 last:border-0">
+                  <span className="w-5 text-lg font-extrabold text-mute">{i + 1}</span>
+                  <span className={`flex h-8 w-8 items-center justify-center rounded-full ${statusColor}`}>
+                    <StatusIcon size={18} strokeWidth={3} aria-hidden="true" />
+                    <span className="sr-only">{r.result.is_correct ? '문장 맞힘' : '판정 놓침'}</span>
+                  </span>
+                  <span className="flex-1 text-lg font-bold">
+                    {r.round.lie_type ? LIE_TYPES[r.round.lie_type].name : '거짓말 없음'}
+                    {wrongReason && <small className="ml-2 text-sm text-sub">이유 오답</small>}
+                  </span>
+                  {r.input.checked_source && <BookOpen size={20} className="text-brand" aria-label="교과서 확인" />}
+                  <span className="w-14 text-right text-lg font-extrabold">+{r.result.round_score}</span>
+                </li>
+              )
+            })}
           </ol>
         </section>
       </div>
