@@ -39,7 +39,16 @@ $rounds | Select-Object round_id, difficulty
 
 ## 세션 시작과 이어하기
 
-프론트의 Vite 프록시는 `/api`를 `http://localhost:8000`에 연결합니다. `VITE_USE_API=true`에서 먼저 닉네임으로 세션을 만든 뒤 `GET /api/rounds?unit=solar&count=5`를 호출합니다. 같은 출처의 브라우저 요청은 서버가 설정한 `game_session` 쿠키로 방금 배정한 라운드를 받습니다. 응답의 `session_id`는 답변 URL에 사용합니다. 특정 탭의 게임을 다시 열거나 쿠키 없는 클라이언트로 조회할 때는 아래 예시처럼 `session_id`를 명시할 수 있습니다. 서버 재시작이나 콘텐츠 교체 후에도 배정된 순서는 유지됩니다.
+프론트의 Vite 프록시는 `/api`를 `http://localhost:8000`에 연결합니다. 백엔드를 실행한 뒤 다른 PowerShell에서 다음 명령으로 서버 연동 모드를 시작합니다.
+
+```powershell
+cd frontend
+npm ci
+$env:VITE_USE_API = 'true'
+npm run dev
+```
+
+프론트는 세션 생성 응답을 받은 뒤 그 `session_id`로 라운드를 조회하고 답변을 제출합니다. 탭을 여러 개 열어도 각 탭에 배정된 라운드를 받습니다. ID를 생략한 조회에서는 `game_session` 쿠키를 사용합니다. 서버 재시작이나 콘텐츠 교체 후에도 배정된 순서는 유지됩니다.
 
 ```powershell
 $base = 'http://127.0.0.1:8000/api'
@@ -48,6 +57,8 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 ```
 
 세션과 배정된 라운드는 기본적으로 `backend/data/sessions.sqlite3`에 저장됩니다. 다른 저장 위치는 서버 시작 전에 `SESSIONS_DB` 환경 변수로 지정합니다.
+
+브라우저도 서버가 채점한 답변을 세션별로 기록합니다. 게임 도중 서버 연결이 끊기거나 4초 안에 응답이 오지 않으면 같은 문제와 이전 점수로 이어갑니다. 그 판의 남은 채점과 부모 리포트는 로컬 기록을 사용하고, 새 판은 서버 연결을 다시 시도합니다.
 
 답변은 배정 순서대로 `POST /api/sessions/{session_id}/answers`에 제출합니다. 문장 번호는 0부터 시작하고 ‘거짓말 없음’은 `selected_index: null`입니다. `checked_source`는 판정 전에 근거를 열었는지, `elapsed_ms`는 경과 시간입니다. 증거 카드를 사용하면 `reason_id`에 해당 ID를, 단계를 건너뛰면 `null`을 보냅니다. 거짓 문장을 맞혔는데 이유 ID가 빠졌거나 해당 라운드에 없으면 HTTP 422입니다.
 
@@ -72,9 +83,12 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 
 ```json
 {
+  "nickname": "별이",
   "total_rounds": 5,
   "answered_rounds": 5,
+  "correct_rounds": 4,
   "source_checked_rounds": 2,
+  "source_checked_correct_rounds": 1,
   "source_check_rate": 0.4,
   "by_type": {
     "L1": {"attempts": 2, "correct": 1, "accuracy": 0.5},
@@ -87,6 +101,7 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 
 - `source_check_rate`는 판정 전에 교과서를 열어 본 횟수를 제출한 라운드 수로 나눕니다. 오답과 ‘거짓말 없음’도 포함합니다. 위 예시의 `0.4`는 화면에서 40%입니다.
 - `accuracy`는 해당 유형에서 거짓 문장을 맞힌 횟수를 그 유형의 제출 횟수로 나눕니다. 증거 카드의 정오답은 판정 정답률에 영향을 주지 않습니다. ‘거짓말 없음’은 유형별 집계에서 제외합니다.
+- 화면은 `correct_rounds`와 `source_checked_correct_rounds`로 교과서를 확인했을 때와 확인하지 않았을 때의 정답률을 각각 계산합니다.
 - 시도 수가 0인 유형의 정답률과 첫 제출 전의 교과서 확인 비율은 `null`입니다. 같은 답변을 재전송해도 시도 횟수는 한 번만 집계합니다. 존재하지 않는 세션은 HTTP 404입니다.
 
 ## 콘텐츠팀 라운드 작성 양식

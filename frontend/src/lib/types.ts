@@ -26,7 +26,7 @@ export interface AnswerInput {
   elapsed_ms: number
 }
 
-// POST /api/sessions/{id}/answers 응답 (백엔드와 합의 필요)
+// POST /api/sessions/{id}/answers 응답
 export interface AnswerResult {
   round_id: string
   is_correct: boolean
@@ -43,7 +43,19 @@ export const LIE_TYPES: Record<LieType, { name: string; badge: string; icon: Luc
   L4: { name: '자신만만한 단정', badge: '확신 탐정', icon: Megaphone, tip: '"확실해"라는 말에 속지 않기' },
 }
 
-// GET /api/sessions/{id}/report 응답 (백엔드와 합의 필요). 비율은 0~1, 해당 라운드가 없으면 null.
+// GET /api/sessions/{id}/report 응답. 비율은 0~1, 시도 수가 0이면 null.
+export interface SessionReport {
+  readonly nickname: string
+  readonly total_rounds: number
+  readonly answered_rounds: number
+  readonly correct_rounds: number
+  readonly source_checked_rounds: number
+  readonly source_checked_correct_rounds: number
+  readonly source_check_rate: number | null
+  readonly by_type: Record<LieType, { attempts: number; correct: number; accuracy: number | null }>
+}
+
+// 부모 리포트 화면에 표시하는 통계
 export interface Report {
   nickname: string
   total_rounds: number
