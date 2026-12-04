@@ -75,7 +75,7 @@ export default function App() {
   return (
     <div className="relative h-full">
       <div className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col p-6">
-        {phase === 'start' && <StartScreen onStart={start} error={error} />}
+        {phase === 'start' && <StartScreen onStart={start} error={error} initialName={nickname} />}
         {phase === 'units' && <UnitScreen nickname={nickname} onPick={pickUnit} />}
         {phase === 'loading' && (
           <div className="m-auto text-xl font-semibold text-sub">척척박사가 준비하고 있어요...</div>
@@ -87,7 +87,7 @@ export default function App() {
           <RevealScreen record={records[records.length - 1]} isLast={idx + 1 >= rounds.length} total={total} onNext={next} />
         )}
         {phase === 'result' && (
-          <ResultScreen nickname={nickname} records={records} onRestart={() => setPhase('units')} onReport={() => setPhase('report')} />
+          <ResultScreen nickname={nickname} records={records} onRestart={() => setPhase('units')} onHome={() => setPhase('start')} onReport={() => setPhase('report')} />
         )}
         {phase === 'report' && <ReportScreen sessionId={sessionId} onBack={() => setPhase('result')} />}
       </div>

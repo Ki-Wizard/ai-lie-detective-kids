@@ -1,4 +1,4 @@
-import { BookOpen, Check, RotateCcw, Star, X } from 'lucide-react'
+import { BookOpen, Check, House, RotateCcw, Star, X } from 'lucide-react'
 import { useEffect } from 'react'
 import type { RoundRecord } from '../App'
 import { Confetti } from '../components/Decor'
@@ -8,7 +8,7 @@ import { sfx } from '../lib/sfx'
 import { LIE_TYPES, type LieType } from '../lib/types'
 
 // F-09 S5 세션 결과: 총점, 획득 배지, 유형별 정답 여부
-export function ResultScreen({ nickname, records, onRestart, onReport }: { nickname: string; records: RoundRecord[]; onRestart: () => void; onReport: () => void }) {
+export function ResultScreen({ nickname, records, onRestart, onHome, onReport }: { nickname: string; records: RoundRecord[]; onRestart: () => void; onHome: () => void; onReport: () => void }) {
   const total = records.reduce((t, r) => t + r.result.round_score, 0)
   const max = records.reduce((t, r) => t + (r.round.lie_index === null ? 15 : 20), 0)
   const earned = new Set(records.filter((r) => r.result.is_correct && r.round.lie_type).map((r) => r.round.lie_type as LieType))
@@ -101,8 +101,11 @@ export function ResultScreen({ nickname, records, onRestart, onReport }: { nickn
         <button className="btn btn-line" onClick={onReport}>
           부모님께 보여 주기
         </button>
+        <button className="btn btn-line" onClick={onHome}>
+          <House size={20} />처음으로
+        </button>
         <button className="btn" onClick={onRestart}>
-          <RotateCcw size={20} />한 판 더
+          <RotateCcw size={20} />단원 다시 고르기
         </button>
       </div>
     </div>

@@ -10,9 +10,9 @@ const LINES = [
   '그런데 가끔 나도 모르게 거짓말을 해. 찾아낼 수 있겠어?',
 ]
 
-export function StartScreen({ onStart, error }: { onStart: (name: string) => void; error: string }) {
+export function StartScreen({ onStart, error, initialName = '' }: { onStart: (name: string) => void; error: string; initialName?: string }) {
   const [line, setLine] = useState(0)
-  const [name, setName] = useState('')
+  const [name, setName] = useState(initialName) // 처음으로 돌아왔을 때 이름을 다시 적지 않게
 
   useEffect(() => {
     if (line >= LINES.length - 1) return
