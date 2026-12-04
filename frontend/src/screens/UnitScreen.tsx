@@ -15,7 +15,7 @@ export function UnitScreen({ nickname, onPick }: { nickname: string; onPick: (un
       {/* 열린 단원은 하나라 크게 */}
       <button
         onClick={() => onPick('solar')}
-        className="rise relative flex items-center overflow-hidden rounded-[28px] bg-ink px-10 py-9 text-left text-white shadow-[0_6px_0_#000] transition active:translate-y-1 active:shadow-[0_2px_0_#000]"
+        className="rise relative flex items-center overflow-hidden rounded-[28px] bg-[#25336a] px-10 py-9 text-left text-white shadow-[0_6px_0_#16204a] transition active:translate-y-1 active:shadow-[0_2px_0_#16204a]"
       >
         <div className="relative z-10">
           <div className="text-base font-bold text-white/60">5학년 과학</div>
@@ -29,6 +29,9 @@ export function UnitScreen({ nickname, onPick }: { nickname: string; onPick: (un
           <circle cx="232" cy="134" r="8" fill="#e08c3c" />
           <ellipse cx="210" cy="114" rx="122" ry="24" fill="none" stroke="#ffc43d" strokeWidth="7" transform="rotate(-14 210 114)" />
           <circle cx="62" cy="58" r="9" fill="#7ea6f2" />
+          {[[28, 30], [120, 24], [150, 190], [40, 140], [270, 30], [285, 190]].map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={i % 2 ? 2 : 3} fill="#ffffff" opacity="0.55" />
+          ))}
           <circle cx="92" cy="176" r="6" fill="#e8665f" />
         </svg>
       </button>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SkyBackdrop } from './components/Decor'
 import { api } from './lib/api'
 import { unlockTts } from './lib/tts'
 import { unlockSfx } from './lib/sfx'
@@ -74,6 +75,7 @@ export default function App() {
 
   return (
     <div className="relative h-full">
+      <SkyBackdrop />
       <div className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col p-6">
         {phase === 'start' && <StartScreen onStart={start} error={error} initialName={nickname} />}
         {phase === 'units' && <UnitScreen nickname={nickname} onPick={pickUnit} />}
