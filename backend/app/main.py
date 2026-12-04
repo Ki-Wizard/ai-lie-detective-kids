@@ -12,6 +12,7 @@ from uuid import UUID
 from fastapi import FastAPI, Query
 from pydantic import BaseModel, Field
 
+from app.answers import AnswerInput, AnswerResult
 from app.catalog import SESSION_SIZE, RoundCatalog
 from app.models import AuthoredRound, PlayRound, Unit
 from app.sessions import SessionCreated, SessionState, SessionStore, StartSession
@@ -52,6 +53,11 @@ def create_app(rounds_file: Path, session_db: Path = DEFAULT_DB) -> FastAPI:
         """다섯 라운드를 배정하고 같은 게임을 이어갈 세션 ID를 반환합니다."""
         state = SessionState(nickname=body.nickname, rounds=tuple(catalog.draw(SystemRandom())))
         return SessionCreated(session_id=sessions.create(state))
+
+    @api.post("/api/sessions/{session_id}/answers", summary="라운드 판정 제출")
+    def submit_answer(session_id: UUID, body: AnswerInput) -> AnswerResult:
+        """배정 순서대로 채점하고 재시도에는 원래 결과를 돌려줍니다."""
+        return sessions.submit(session_id, body)
 
     return api
 

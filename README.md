@@ -49,6 +49,8 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 
 세션과 배정된 라운드는 기본적으로 `backend/data/sessions.sqlite3`에 저장됩니다. 다른 저장 위치는 서버 시작 전에 `SESSIONS_DB` 환경 변수로 지정합니다.
 
+답변은 배정 순서대로 `POST /api/sessions/{session_id}/answers`에 제출합니다. 문장 번호는 0부터 시작하고, ‘거짓말 없음’은 `selected_index: null`입니다. 서버는 제출 당시의 라운드 번호, 이번 점수, 누적 점수를 반환합니다. 동일한 판정을 다시 보내면 첫 응답을 돌려줍니다. 재시도의 경과 시간 차이는 허용합니다. 이미 확정한 선택이나 근거 확인 여부를 바꾸거나 라운드를 건너뛰면 HTTP 409가 반환됩니다.
+
 ## 콘텐츠팀 라운드 작성 양식
 
 검수본은 UTF-8 JSON 배열입니다. 샘플의 첫 두 항목이 각각 거짓 문장이 있는 경우와 모든 문장이 사실인 경우의 작성 예입니다. [작성 예시](backend/data/rounds.sample.json) · [JSON Schema](backend/data/rounds.schema.json)
@@ -84,7 +86,7 @@ AI·콘텐츠 담당은 기존 `feat/round-pipeline`에서 태양계 원문을 �
 
 ## 백엔드 연동 순서
 
-현재 백엔드는 F-03 라운드 조회와 F-01 세션 발급을 지원합니다.
+현재 백엔드는 F-03 라운드 조회, F-01 세션 발급, F-05 판정 채점을 지원합니다.
 
 | 순서 | 기능 | API와 연동 시점 |
 | --- | --- | --- |

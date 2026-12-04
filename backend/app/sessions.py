@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 from fastapi import HTTPException
 from pydantic import BaseModel, Json, TypeAdapter
 
+from app.answers import AnswerInput, AnswerResult, RecordedAnswer, grade_answer
 from app.models import AuthoredRound, Text
 
 if TYPE_CHECKING:
@@ -36,6 +37,38 @@ class SessionState(BaseModel, frozen=True):
 
     nickname: Text
     rounds: tuple[AuthoredRound, ...]
+    answers: tuple[RecordedAnswer, ...] = ()
+
+    def submit(self, body: AnswerInput) -> tuple[SessionState, AnswerResult]:
+        """Accept only the next round, or replay the original receipt for a retry."""
+        index = next(
+            (i for i, item in enumerate(self.rounds) if item.round_id == body.round_id), None
+        )
+        if index is None:
+            raise HTTPException(HTTPStatus.NOT_FOUND, "이 세션에 배정되지 않은 라운드입니다.")
+        if index > len(self.answers):
+            raise HTTPException(HTTPStatus.CONFLICT, "앞 라운드의 판정을 먼저 제출하세요.")
+
+        if index == len(self.answers):
+            grade = grade_answer(self.rounds[index], body)
+            answers = (*self.answers, RecordedAnswer(submission=body, grade=grade))
+            updated = self.model_copy(update={"answers": answers})
+        else:
+            previous = self.answers[index]
+            if not previous.submission.same_decision(body):
+                raise HTTPException(HTTPStatus.CONFLICT, "이미 제출한 판정입니다.")
+            grade = previous.grade
+            updated = self
+
+        number = index + 1
+        return updated, AnswerResult(
+            round_id=body.round_id,
+            round_number=number,
+            grade=grade,
+            round_score=grade.points,
+            total_score=sum(result.grade.points for result in updated.answers[:number]),
+            session_complete=number == len(self.rounds),
+        )
 
 
 _STATE_ROWS: Final = TypeAdapter(list[tuple[Json[SessionState]]])
@@ -74,6 +107,19 @@ class SessionStore:
         """Retrieve the original content even after the catalog has changed."""
         with self._connection() as db:
             return self._read(db, session_id)
+
+    def submit(self, session_id: UUID, body: AnswerInput) -> AnswerResult:
+        """Serialize concurrent submissions across connections and server workers."""
+        with self._connection() as db:
+            _ = db.execute("BEGIN IMMEDIATE")
+            state = self._read(db, session_id)
+            updated, receipt = state.submit(body)
+            if updated is not state:
+                _ = db.execute(
+                    "UPDATE sessions SET state = ? WHERE id = ?",
+                    (updated.model_dump_json(), str(session_id)),
+                )
+        return receipt
 
     @staticmethod
     def _read(db: sqlite3.Connection, session_id: UUID) -> SessionState:
