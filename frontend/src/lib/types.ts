@@ -3,7 +3,7 @@ import { Hash, Megaphone, Puzzle, ScrollText, type LucideIcon } from 'lucide-rea
 // 명세서 "데이터 구조와 API" 기준. 프론트·백엔드·AI 파이프라인 공통 형식.
 export type LieType = 'L1' | 'L2' | 'L3' | 'L4'
 export type Difficulty = 'easy' | 'normal' | 'hard'
-// 저학년(3~4학년) / 고학년(5~6학년) 문제 묶음
+// 저학년(1~3학년) / 고학년(4~6학년) 문제 묶음
 export type Level = 'low' | 'high'
 
 export interface Round {
