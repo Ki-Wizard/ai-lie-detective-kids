@@ -15,12 +15,13 @@ from pydantic import BaseModel, Field
 
 from app.answers import AnswerInput, AnswerResult
 from app.catalog import SESSION_SIZE, RoundCatalog
-from app.models import PlayRound, Unit
+from app.models import Level, PlayRound, Unit
 from app.reports import SessionReport
 from app.sessions import SessionCreated, SessionState, SessionStore, StartSession
 
 REVIEWED_FILE: Final = Path(__file__).resolve().parents[1] / "data" / "rounds.json"
 SAMPLE_FILE: Final = REVIEWED_FILE.with_name("rounds.sample.json")
+LOW_FILE: Final = REVIEWED_FILE.with_name("rounds.low.json")
 DEFAULT_DB: Final = REVIEWED_FILE.with_name("sessions.sqlite3")
 SESSION_COOKIE: Final = "game_session"
 
@@ -29,15 +30,25 @@ class RoundQuery(BaseModel, frozen=True):
     """The unit and game length supported by the first demo."""
 
     unit: Unit = "solar"
+    level: Level = "high"
     count: Annotated[int, Field(ge=SESSION_SIZE, le=SESSION_SIZE)] = SESSION_SIZE
     session_id: UUID | None = None
 
 
-def create_app(rounds_file: Path | None = None, session_db: Path = DEFAULT_DB) -> FastAPI:
-    """Build the API with the selected catalog and persistent session store."""
+def create_app(
+    rounds_file: Path | None = None,
+    session_db: Path = DEFAULT_DB,
+    low_rounds_file: Path | None = None,
+) -> FastAPI:
+    """Build the API with the selected catalogs and persistent session store."""
     if rounds_file is None:
         rounds_file = Path(os.environ.get("ROUNDS_FILE", REVIEWED_FILE))
-    catalog = RoundCatalog.load(rounds_file, reviewed=rounds_file.resolve() == REVIEWED_FILE)
+    if low_rounds_file is None:
+        low_rounds_file = Path(os.environ.get("ROUNDS_LOW_FILE", LOW_FILE))
+    catalogs: dict[Level, RoundCatalog] = {
+        "high": RoundCatalog.load(rounds_file, reviewed=rounds_file.resolve() == REVIEWED_FILE),
+        "low": RoundCatalog.load(low_rounds_file, reviewed=low_rounds_file.resolve() == LOW_FILE),
+    }
     sessions = SessionStore(session_db)
 
     @asynccontextmanager
@@ -65,12 +76,13 @@ def create_app(rounds_file: Path | None = None, session_db: Path = DEFAULT_DB) -
         session_id = query.session_id or game_session
         if session_id is not None:
             return sessions.read(session_id).rounds
-        return catalog.draw(SystemRandom())
+        return catalogs[query.level].draw(SystemRandom())
 
     @api.post("/api/sessions", status_code=HTTPStatus.CREATED, summary="게임 세션 시작")
     def start_session(body: StartSession, response: Response) -> SessionCreated:
         """다섯 라운드를 배정하고 같은 게임을 이어갈 세션 ID를 반환합니다."""
-        state = SessionState(nickname=body.nickname, rounds=tuple(catalog.draw(SystemRandom())))
+        rounds = tuple(catalogs[body.level].draw(SystemRandom()))
+        state = SessionState(nickname=body.nickname, rounds=rounds)
         session_id = sessions.create(state)
         response.set_cookie(
             SESSION_COOKIE, str(session_id), path="/api", httponly=True, samesite="lax"

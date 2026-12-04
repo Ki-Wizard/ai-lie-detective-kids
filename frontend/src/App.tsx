@@ -3,7 +3,7 @@ import { SkyBackdrop } from './components/Decor'
 import { api } from './lib/api'
 import { unlockTts } from './lib/tts'
 import { unlockSfx } from './lib/sfx'
-import type { AnswerInput, AnswerResult, Round } from './lib/types'
+import type { AnswerInput, AnswerResult, Round, Level } from './lib/types'
 import { StartScreen } from './screens/StartScreen'
 import { RoundScreen } from './screens/RoundScreen'
 import { RevealScreen } from './screens/RevealScreen'
@@ -21,6 +21,8 @@ export interface RoundRecord {
   result: AnswerResult
 }
 
+const LEVEL_KEY = 'lie-detective:level'
+
 export default function App() {
   const [phase, setPhase] = useState<Phase>('start')
   const [nickname, setNickname] = useState('')
@@ -29,6 +31,7 @@ export default function App() {
   const [idx, setIdx] = useState(0)
   const [records, setRecords] = useState<RoundRecord[]>([])
   const [error, setError] = useState('')
+  const [level, setLevel] = useState<Level | null>(() => (localStorage.getItem(LEVEL_KEY) as Level | null) ?? null)
 
   function start(name: string) {
     unlockTts() // 탭 이벤트 안에서 호출해야 iPad에서 TTS가 풀린다
@@ -42,8 +45,9 @@ export default function App() {
     unlockTts()
     setPhase('loading')
     try {
-      const { session_id } = await api.createSession(nickname)
-      const rs = await api.getRounds(session_id, unit, 5)
+      const lv = level ?? 'high'
+      const { session_id } = await api.createSession(nickname, lv)
+      const rs = await api.getRounds(session_id, unit, 5, lv)
       setSessionId(session_id)
       setRounds(rs)
       setIdx(0)
@@ -78,7 +82,7 @@ export default function App() {
       <SkyBackdrop />
       <div className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col p-6">
         {phase === 'start' && <StartScreen onStart={start} error={error} initialName={nickname} />}
-        {phase === 'units' && <UnitScreen nickname={nickname} onPick={pickUnit} />}
+        {phase === 'units' && <UnitScreen nickname={nickname} level={level} onLevel={(lv) => { setLevel(lv); localStorage.setItem(LEVEL_KEY, lv) }} onPick={pickUnit} />}
         {phase === 'loading' && (
           <div className="m-auto text-xl font-semibold text-sub">척척박사가 준비하고 있어요...</div>
         )}

@@ -39,6 +39,7 @@ $rounds | Select-Object round_id, difficulty
 - 응답은 정적 `rounds.json`과 같은 형태의 라운드 객체 5개입니다. 정답 인덱스·유형·정정 문장·해설과 증거 카드의 `correct`까지 포함합니다. 프론트는 이 정보로 증거 카드 단계를 표시할지 결정하고 S4에서 해설을 공개합니다. 서버는 세션에 저장한 정답으로 점수를 계산합니다.
 - `unit`과 `count`를 생략하면 `solar`와 `5`를 사용합니다. 다른 값은 HTTP 422를 반환합니다. 세션 쿠키와 명시적 ID가 모두 없으면 미리보기용 한 판을 뽑습니다.
 - 서버는 시작할 때 콘텐츠팀의 태양계 15문항을 검증하고, 새 세션에 한 판을 배정합니다. 연동용 샘플 5개로 실행하려면 `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.sample.json'`을 설정하고 서버를 시작합니다. [기본 문항](backend/data/rounds.json) · [연동용 샘플](backend/data/rounds.sample.json)
+- 문항은 저학년(3~4학년)과 고학년(5~6학년)으로 나뉩니다. 기존 15문항이 고학년이고, 같은 `source.txt` 근거로 쓴 저학년 15문항은 [rounds.low.json](backend/data/rounds.low.json)에 있습니다. 세션을 만들 때 `{"nickname": "…", "level": "low"}`를 보내면 저학년 문항을 배정하고, `level`을 빼면 고학년입니다. 프론트 오프라인용 사본은 `frontend/public/rounds.low.json`입니다. 저학년 문항도 콘텐츠 담당의 교과서 대조가 필요합니다.
 - `backend`에서 `uv run pytest`를 실행하면 프론트 응답 형식, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
 
 15문항의 `source_refs`에는 팀원 B의 태양계 원문 40문장에서 가져온 근거를 원문 순서로 담았습니다. [태양계 원문](backend/data/source.txt)
