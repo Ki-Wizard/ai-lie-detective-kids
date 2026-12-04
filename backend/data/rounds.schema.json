@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AuthoredRound": {
+      "description": "Validate new content on import, separately from already assigned games.",
+      "else": {
+        "properties": {
+          "lie_type": {
+            "type": "string"
+          },
+          "correct_text": {
+            "type": "string"
+          },
+          "reason_options": {
+            "contains": {
+              "properties": {
+                "correct": {
+                  "const": true
+                }
+              }
+            },
+            "maxContains": 1,
+            "minContains": 1,
+            "minItems": 3
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "lie_index": {
+            "type": "null"
+          }
+        }
+      },
+      "properties": {
+        "round_id": {
+          "minLength": 1,
+          "title": "Round Id",
+          "type": "string"
+        },
+        "unit": {
+          "const": "solar",
+          "title": "Unit",
+          "type": "string"
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "normal",
+            "hard"
+          ],
+          "title": "Difficulty",
+          "type": "string"
+        },
+        "sentences": {
+          "items": {
+            "$ref": "#/$defs/Sentence"
+          },
+          "maxItems": 4,
+          "minItems": 3,
+          "title": "Sentences",
+          "type": "array"
+        },
+        "source_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Refs",
+          "type": "array"
+        },
+        "lie_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lie Index"
+        },
+        "lie_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "L1",
+                "L2",
+                "L3",
+                "L4"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lie Type"
+        },
+        "correct_text": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Correct Text"
+        },
+        "explanation": {
+          "minLength": 1,
+          "title": "Explanation",
+          "type": "string"
+        },
+        "reason_options": {
+          "items": {
+            "$ref": "#/$defs/KeyedReason"
+          },
+          "maxItems": 3,
+          "title": "Reason Options",
+          "type": "array"
+        }
+      },
+      "required": [
+        "round_id",
+        "unit",
+        "difficulty",
+        "sentences",
+        "source_refs",
+        "lie_index",
+        "lie_type",
+        "correct_text",
+        "explanation",
+        "reason_options"
+      ],
+      "then": {
+        "properties": {
+          "lie_type": {
+            "type": "null"
+          },
+          "correct_text": {
+            "type": "null"
+          },
+          "difficulty": {
+            "const": "normal"
+          },
+          "reason_options": {
+            "maxItems": 0
+          }
+        }
+      },
+      "title": "AuthoredRound",
+      "type": "object"
+    },
+    "KeyedReason": {
+      "description": "An evidence card used by the interactive and offline game.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "correct": {
+          "title": "Correct",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "correct"
+      ],
+      "title": "KeyedReason",
+      "type": "object"
+    },
+    "Sentence": {
+      "description": "A numbered statement spoken by the robot.",
+      "properties": {
+        "idx": {
+          "minimum": 0,
+          "title": "Idx",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "idx",
+        "text"
+      ],
+      "title": "Sentence",
+      "type": "object"
+    }
+  },
+  "items": {
+    "$ref": "#/$defs/AuthoredRound"
+  },
+  "type": "array"
+}
