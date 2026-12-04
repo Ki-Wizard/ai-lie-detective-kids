@@ -1,0 +1,436 @@
+[
+  {
+    "round_id": "water-low-001",
+    "unit": "water",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "물은 다섯 가지 상태로 있어.",
+        "source_ids": [
+          "A01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "빨래가 마르는 건 물이 증발하기 때문이야.",
+        "source_ids": [
+          "C02"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "얼음은 물에 떠.",
+        "source_ids": [
+          "B06"
+        ]
+      }
+    ],
+    "source_refs": [
+      "물은 고체인 얼음, 액체인 물, 기체인 수증기의 세 가지 상태로 있다.",
+      "얼음은 물에 뜬다.",
+      "빨래가 마르는 것은 물이 증발하기 때문이다."
+    ],
+    "lie_index": 0,
+    "lie_type": "L1",
+    "correct_text": "물은 얼음, 물, 수증기의 세 가지 상태로 있어.",
+    "explanation": "물은 얼음, 물, 수증기 세 가지 상태로 있어. 숫자가 나오면 직접 세어 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "물은 세 가지 상태라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "물은 한 가지 상태라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "수증기는 물이 아니라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "water-low-002",
+    "unit": "water",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 수증기는 눈에 보이지 않아.",
+        "source_ids": [
+          "A02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "TV에서 봤는데, 얼음은 물에 넣으면 가라앉는대.",
+        "source_ids": [
+          "B06"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "차가운 컵 바깥에 물방울이 맺혀.",
+        "source_ids": [
+          "D02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "수증기는 눈에 보이지 않는다.",
+      "얼음은 물에 뜬다.",
+      "차가운 컵 바깥에 물방울이 맺히는 것은 응결 때문이다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L2",
+    "correct_text": "얼음은 물에 떠.",
+    "explanation": "얼음은 물에 떠. TV에서 봤다는 말보다 내용이 맞는지 확인하는 게 중요해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "얼음은 물에 뜨는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "얼음은 돌처럼 무거운 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "얼음은 물이 아닌 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "water-low-003",
+    "unit": "water",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "얼음은 모양이 일정해.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "맑은 날 아침 풀잎에 이슬이 맺혀.",
+        "source_ids": [
+          "D03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "이건 100% 확실해. 수증기는 하얀 연기처럼 눈에 보여.",
+        "source_ids": [
+          "A02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "수증기는 눈에 보이지 않는다.",
+      "얼음은 일정한 모양이 있지만, 물은 담는 그릇에 따라 모양이 바뀐다.",
+      "맑은 날 아침 풀잎에 맺힌 이슬은 응결로 생긴다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L4",
+    "correct_text": "수증기는 눈에 보이지 않아.",
+    "explanation": "수증기는 눈에 보이지 않아. 주전자에서 보이는 하얀 김은 수증기가 식어서 생긴 작은 물방울이야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "수증기는 안 보이는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "수증기는 빨간색이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "수증기는 얼음인 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "water-low-004",
+    "unit": "water",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "빨래가 마르는 건 증발 때문이야.",
+        "source_ids": [
+          "C02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "물이 얼면 부피가 늘어나고, 무게도 늘어나.",
+        "source_ids": [
+          "B01",
+          "B02"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "에헴, 얼음은 물에 떠.",
+        "source_ids": [
+          "B06"
+        ]
+      }
+    ],
+    "source_refs": [
+      "물이 얼면 부피가 늘어난다.",
+      "물이 얼어도 무게는 변하지 않는다.",
+      "얼음은 물에 뜬다.",
+      "빨래가 마르는 것은 물이 증발하기 때문이다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L3",
+    "correct_text": "물이 얼면 부피는 늘어나지만, 무게는 변하지 않아.",
+    "explanation": "물이 얼면 부피가 늘어나는 건 맞아. 하지만 무게는 그대로야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "얼어도 무게는 그대로라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "얼면 부피가 줄어드는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "얼면 무게가 두 배라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "water-low-005",
+    "unit": "water",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "물은 그릇에 따라 모양이 바뀌어.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "차가운 컵 바깥에 맺힌 물방울은 응결로 생겨.",
+        "source_ids": [
+          "D02"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "과학관 선생님이 그러셨어. 빨래가 마르는 건 물이 얼어서래.",
+        "source_ids": [
+          "C02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "얼음은 일정한 모양이 있지만, 물은 담는 그릇에 따라 모양이 바뀐다.",
+      "빨래가 마르는 것은 물이 증발하기 때문이다.",
+      "차가운 컵 바깥에 물방울이 맺히는 것은 응결 때문이다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L2",
+    "correct_text": "빨래가 마르는 건 물이 증발하기 때문이야.",
+    "explanation": "빨래가 마르는 건 물이 증발해서야. 선생님이 말했다고 해도 교과서와 다르면 틀린 거야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "물이 증발하는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "물이 어는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "물이 땅에 숨는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "water-low-006",
+    "unit": "water",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "얼음은 물에 떠.",
+        "source_ids": [
+          "B06"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "수증기는 눈에 보이지 않아.",
+        "source_ids": [
+          "A02"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "이슬은 맑은 날 아침에 생기고, 하늘에서 내려온 비야.",
+        "source_ids": [
+          "D03"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "물은 그릇에 따라 모양이 바뀌어.",
+        "source_ids": [
+          "A03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "수증기는 눈에 보이지 않는다.",
+      "얼음은 일정한 모양이 있지만, 물은 담는 그릇에 따라 모양이 바뀐다.",
+      "얼음은 물에 뜬다.",
+      "맑은 날 아침 풀잎에 맺힌 이슬은 응결로 생긴다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L3",
+    "correct_text": "이슬은 맑은 날 아침에 생기고, 공기 속 수증기가 응결해서 생긴 거야.",
+    "explanation": "이슬이 아침에 생기는 건 맞지만, 비가 아니라 수증기가 풀잎에서 물로 변한 거야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "이슬은 응결로 생긴 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "이슬은 풀이 흘린 땀이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "이슬은 얼음이 녹은 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "water-low-007",
+    "unit": "water",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "빨래가 마르는 건 증발 때문이야.",
+        "source_ids": [
+          "C02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "얼음이 녹아도 무게는 그대로야.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "차가운 컵 바깥에 물방울이 맺혀.",
+        "source_ids": [
+          "D02"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "물은 끓어야만 수증기가 돼. 절대 틀림없어.",
+        "source_ids": [
+          "C01"
+        ]
+      }
+    ],
+    "source_refs": [
+      "얼음이 녹아 물이 되어도 무게는 변하지 않는다.",
+      "물이 표면에서 수증기로 변하는 현상을 증발이라고 한다.",
+      "빨래가 마르는 것은 물이 증발하기 때문이다.",
+      "차가운 컵 바깥에 물방울이 맺히는 것은 응결 때문이다."
+    ],
+    "lie_index": 3,
+    "lie_type": "L4",
+    "correct_text": "물은 끓지 않아도 표면에서 증발해 수증기가 돼.",
+    "explanation": "빨래가 마르는 것처럼 물은 끓지 않아도 증발해서 수증기가 돼. '절대'라는 말을 조심해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "끓지 않아도 증발하는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "물은 증발하지 않는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "빨래는 끓어서 마르는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "water-low-008",
+    "unit": "water",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "이건 100% 확실해. 물이 얼어도 무게는 그대로야.",
+        "source_ids": [
+          "B02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "과학관 선생님이 그러셨어. 이슬은 응결로 생긴대.",
+        "source_ids": [
+          "D03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "얼음은 모양이 일정해.",
+        "source_ids": [
+          "A03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "얼음은 일정한 모양이 있지만, 물은 담는 그릇에 따라 모양이 바뀐다.",
+      "물이 얼어도 무게는 변하지 않는다.",
+      "맑은 날 아침 풀잎에 맺힌 이슬은 응결로 생긴다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 선생님이나 확실하다는 말이 붙어도, 교과서와 같으면 믿어도 돼.",
+    "reason_options": []
+  }
+]
