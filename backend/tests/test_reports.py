@@ -25,9 +25,12 @@ def test_new_session_reports_unattempted_types_and_undefined_rates(
     assert response.status_code == HTTPStatus.OK
     assert "no-store" in response.headers["Cache-Control"]
     assert TypeAdapter(dict[str, JsonValue]).validate_json(response.content) == {
+        "nickname": "별이",
         "total_rounds": 5,
         "answered_rounds": 0,
+        "correct_rounds": 0,
         "source_checked_rounds": 0,
+        "source_checked_correct_rounds": 0,
         "source_check_rate": None,
         "by_type": {
             kind: {"attempts": 0, "correct": 0, "accuracy": None}
@@ -78,9 +81,12 @@ def test_report_uses_stored_verdicts_even_when_a_lie_type_repeats(tmp_path: Path
         restored = restarted.get(f"{url}/report")
     assert finished.content == restored.content
     assert TypeAdapter(dict[str, JsonValue]).validate_json(restored.content) == {
+        "nickname": "별이",
         "total_rounds": 5,
         "answered_rounds": 5,
+        "correct_rounds": 4,
         "source_checked_rounds": 2,
+        "source_checked_correct_rounds": 1,
         "source_check_rate": 0.4,
         "by_type": {
             "L1": {"attempts": 2, "correct": 1, "accuracy": 0.5},

@@ -41,7 +41,8 @@ export default function App() {
     unlockTts()
     setPhase('loading')
     try {
-      const [{ session_id }, rs] = await Promise.all([api.createSession(nickname), api.getRounds(unit, 5)])
+      const { session_id } = await api.createSession(nickname)
+      const rs = await api.getRounds(session_id, unit, 5)
       setSessionId(session_id)
       setRounds(rs)
       setIdx(0)
@@ -57,7 +58,7 @@ export default function App() {
   async function answer(input: AnswerInput) {
     const round = rounds[idx]
     const result = await api.submitAnswer(sessionId, round, input)
-    setRecords((rs) => [...rs, { round, input, result }])
+    setRecords((rs) => rs.some((r) => r.round.round_id === round.round_id) ? rs : [...rs, { round, input, result }])
     setPhase('reveal')
   }
 
