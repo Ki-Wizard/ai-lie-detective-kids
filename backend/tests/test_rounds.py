@@ -1,10 +1,51 @@
+from __future__ import annotations
+
 from http import HTTPStatus
+from typing import TYPE_CHECKING
 
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import JsonValue, TypeAdapter
 
-from app.main import app
+from app.catalog import ROUND_FILE
+from app.main import REVIEWED_FILE, SAMPLE_FILE, app, create_app
+from app.models import PlayRound
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def test_offline_demo_ships_the_same_content_as_the_api() -> None:
+    offline_file = REVIEWED_FILE.parents[2] / "frontend" / "public" / "rounds.json"
+    json_value = TypeAdapter(JsonValue)
+    assert json_value.validate_json(offline_file.read_bytes()) == json_value.validate_json(
+        REVIEWED_FILE.read_bytes()
+    )
+
+
+@pytest.mark.parametrize(
+    "override", [None, SAMPLE_FILE], ids=["default-delivery", "sample-override"]
+)
+def test_session_uses_the_configured_catalog(
+    override: Path | None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    if override is None:
+        monkeypatch.delenv("ROUNDS_FILE", raising=False)
+    else:
+        monkeypatch.setenv("ROUNDS_FILE", str(override))
+    expected = {
+        r.round_id for r in ROUND_FILE.validate_json((override or REVIEWED_FILE).read_bytes())
+    }
+
+    with TestClient(create_app(session_db=tmp_path / "sessions.sqlite3")) as client:
+        created = client.post("/api/sessions", json={"nickname": "별이"})
+        assert created.status_code == HTTPStatus.CREATED
+        response = client.get("/api/rounds")
+
+    assert response.status_code == HTTPStatus.OK
+    dealt = TypeAdapter(list[PlayRound]).validate_json(response.content)
+    assert len(dealt) == 5
+    assert all(r.round_id in expected for r in dealt)
 
 
 def test_rounds_are_dealt_in_difficulty_order() -> None:

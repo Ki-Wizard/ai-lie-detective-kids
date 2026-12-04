@@ -7,11 +7,12 @@ import type { AnswerInput, AnswerResult, Round, SessionReport } from './types'
 // 명세: "백엔드가 늦어지면 프론트가 rounds.json 을 정적 파일로 읽고, 답변 기록은 localStorage에 저장"
 // VITE_USE_API=true 일 때만 서버를 먼저 시도한다.
 const USE_API = import.meta.env.VITE_USE_API === 'true'
+const API_ORIGIN = (import.meta.env.VITE_API_ORIGIN ?? '').replace(/\/+$/, '')
 
 async function http<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
+  const res = await fetch(API_ORIGIN + path, {
     ...init,
-    headers: { 'Content-Type': 'application/json', ...init?.headers },
+    headers: init?.body ? { 'Content-Type': 'application/json', ...init.headers } : init?.headers,
     signal: AbortSignal.timeout(4000),
   })
   if (!res.ok) throw new Error(`${res.status} ${path}`)
