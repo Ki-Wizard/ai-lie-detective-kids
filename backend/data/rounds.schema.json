@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
     "AuthoredRound": {
-      "description": "A complete record supplied by the content pipeline.",
+      "description": "Validate new content on import, separately from already assigned games.",
       "else": {
         "properties": {
           "lie_type": {
@@ -10,6 +10,18 @@
           },
           "correct_text": {
             "type": "string"
+          },
+          "reason_options": {
+            "contains": {
+              "properties": {
+                "correct": {
+                  "const": true
+                }
+              }
+            },
+            "maxContains": 1,
+            "minContains": 1,
+            "minItems": 3
           }
         }
       },
@@ -109,7 +121,6 @@
             "$ref": "#/$defs/KeyedReason"
           },
           "maxItems": 3,
-          "minItems": 3,
           "title": "Reason Options",
           "type": "array"
         }
@@ -133,6 +144,12 @@
           },
           "correct_text": {
             "type": "null"
+          },
+          "difficulty": {
+            "const": "normal"
+          },
+          "reason_options": {
+            "maxItems": 0
           }
         }
       },
@@ -140,7 +157,7 @@
       "type": "object"
     },
     "KeyedReason": {
-      "description": "A reason option in the authored content file.",
+      "description": "An evidence card used by the interactive and offline game.",
       "properties": {
         "id": {
           "minLength": 1,

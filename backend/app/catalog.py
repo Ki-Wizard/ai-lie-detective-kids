@@ -40,18 +40,13 @@ class RoundCatalog:
             )
             for level, _ in SLOTS
         }
-        truths = tuple(
-            item
-            for item in rounds
-            if item.lie_index is None
-            and all(
-                len(lies[level]) >= count - int(item.difficulty == level) for level, count in SLOTS
-            )
-        )
-        if not truths:
+        truths = tuple(item for item in rounds if item.lie_index is None)
+        if not truths or any(
+            len(lies[level]) < count - int(level == "normal") for level, count in SLOTS
+        ):
             msg = (
                 f"{path.name}: need 2 easy, 2 normal and 1 hard round, "
-                "with exactly one all-true round"
+                "with exactly one all-true normal round"
             )
             raise RoundDataError(msg)
         return cls(lies=lies, truths=truths)

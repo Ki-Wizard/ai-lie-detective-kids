@@ -6,7 +6,7 @@ from typing import Annotated, Self
 from fastapi import HTTPException
 from pydantic import BaseModel, Field, StrictBool
 
-from app.models import AuthoredRound, Index, Text
+from app.models import Index, PlayRound, Text
 
 
 class AnswerInput(BaseModel, frozen=True, extra="forbid"):
@@ -67,7 +67,7 @@ class AnswerResult(BaseModel, frozen=True):
     total_score: int
 
 
-def grade_answer(item: AuthoredRound, answer: AnswerInput) -> Grade:
+def grade_answer(item: PlayRound, answer: AnswerInput) -> Grade:
     """Check the selected card against the session's stored key."""
     if answer.selected_index is not None and answer.selected_index >= len(item.sentences):
         raise HTTPException(HTTPStatus.UNPROCESSABLE_ENTITY, "라운드에 없는 문장 번호입니다.")

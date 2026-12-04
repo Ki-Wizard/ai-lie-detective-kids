@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Json, TypeAdapter
 
 from app.answers import AnswerInput, AnswerResult, Points, RecordedAnswer, grade_answer
-from app.models import AuthoredRound, Text
+from app.models import PlayRound, Text
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -33,10 +33,10 @@ class SessionCreated(BaseModel, frozen=True):
 
 
 class SessionState(BaseModel, frozen=True):
-    """Snapshot of the content and its private key when a game begins."""
+    """Keep the assigned answer keys and scores stable for this game."""
 
     nickname: Text
-    rounds: tuple[AuthoredRound, ...]
+    rounds: tuple[PlayRound, ...]
     answers: tuple[RecordedAnswer, ...] = ()
 
     def submit(self, body: AnswerInput) -> tuple[SessionState, AnswerResult]:

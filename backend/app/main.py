@@ -1,7 +1,7 @@
 """FastAPI entry point for the solar-system game."""
 
 import os
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Sequence
 from contextlib import asynccontextmanager
 from http import HTTPStatus
 from pathlib import Path
@@ -9,16 +9,17 @@ from random import SystemRandom
 from typing import Annotated, Final
 from uuid import UUID
 
-from fastapi import FastAPI, Query
+from fastapi import Cookie, FastAPI, Query, Response
 from pydantic import BaseModel, Field
 
 from app.answers import AnswerInput, AnswerResult
 from app.catalog import SESSION_SIZE, RoundCatalog
-from app.models import AuthoredRound, PlayRound, Unit
+from app.models import PlayRound, Unit
 from app.sessions import SessionCreated, SessionState, SessionStore, StartSession
 
 SAMPLE_FILE: Final = Path(__file__).resolve().parents[1] / "data" / "rounds.sample.json"
 DEFAULT_DB: Final = SAMPLE_FILE.with_name("sessions.sqlite3")
+SESSION_COOKIE: Final = "game_session"
 
 
 class RoundQuery(BaseModel, frozen=True):
@@ -42,17 +43,27 @@ def create_app(rounds_file: Path, session_db: Path = DEFAULT_DB) -> FastAPI:
     api = FastAPI(title="AI 거짓말 탐정", version="0.1.0", lifespan=lifespan)
 
     @api.get("/api/rounds", response_model=list[PlayRound], summary="태양계 한 판 조회")
-    def get_rounds(query: Annotated[RoundQuery, Query()]) -> list[AuthoredRound]:
+    def get_rounds(
+        query: Annotated[RoundQuery, Query()],
+        response: Response,
+        game_session: Annotated[UUID | None, Cookie(alias=SESSION_COOKIE)] = None,
+    ) -> Sequence[PlayRound]:
         """한 판의 문장, 근거, 이유 선택지를 난이도순으로 돌려줍니다."""
-        if query.session_id is not None:
-            return list(sessions.read(query.session_id).rounds)
+        response.headers["Cache-Control"] = "private, no-store"
+        session_id = query.session_id or game_session
+        if session_id is not None:
+            return sessions.read(session_id).rounds
         return catalog.draw(SystemRandom())
 
     @api.post("/api/sessions", status_code=HTTPStatus.CREATED, summary="게임 세션 시작")
-    def start_session(body: StartSession) -> SessionCreated:
+    def start_session(body: StartSession, response: Response) -> SessionCreated:
         """다섯 라운드를 배정하고 같은 게임을 이어갈 세션 ID를 반환합니다."""
         state = SessionState(nickname=body.nickname, rounds=tuple(catalog.draw(SystemRandom())))
-        return SessionCreated(session_id=sessions.create(state))
+        session_id = sessions.create(state)
+        response.set_cookie(
+            SESSION_COOKIE, str(session_id), path="/api", httponly=True, samesite="lax"
+        )
+        return SessionCreated(session_id=session_id)
 
     @api.post("/api/sessions/{session_id}/answers", summary="라운드 판정 제출")
     def submit_answer(session_id: UUID, body: AnswerInput) -> AnswerResult:

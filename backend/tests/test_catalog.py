@@ -10,7 +10,7 @@ from pydantic import JsonValue, TypeAdapter, ValidationError
 
 from app.catalog import ROUND_FILE, RoundCatalog
 from app.main import SAMPLE_FILE, create_app
-from app.models import AuthoredRound, Difficulty, RoundDataError
+from app.models import AuthoredRound, RoundDataError
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -27,11 +27,9 @@ def write_catalog(directory: Path, rounds: list[AuthoredRound]) -> Path:
     return path
 
 
-@pytest.mark.parametrize("truth_level", ["easy", "normal", "hard"])
-def test_draw_includes_exactly_one_true_round_at_any_difficulty(
+def test_draw_places_exactly_one_true_round_in_either_normal_slot(
     tmp_path: Path,
     samples: list[AuthoredRound],
-    truth_level: Difficulty,
 ) -> None:
     truth = next(item for item in samples if item.lie_index is None)
     lie = next(item for item in samples if item.lie_index is not None)
@@ -40,41 +38,33 @@ def test_draw_includes_exactly_one_true_round_at_any_difficulty(
         for level in ("easy", "normal", "hard")
         for i in range(3)
     ]
-    bank.extend(
-        truth.model_copy(update={"difficulty": truth_level, "round_id": f"truth-{i}"})
-        for i in range(2)
-    )
+    bank.extend(truth.model_copy(update={"round_id": f"truth-{i}"}) for i in range(2))
     catalog = RoundCatalog.load(write_catalog(tmp_path, bank))
 
+    observed_slots: set[int] = set()
     for seed in range(12):
         drawn = catalog.draw(Random(seed))
 
         assert [item.difficulty for item in drawn] == ["easy", "easy", "normal", "normal", "hard"]
         assert len({item.round_id for item in drawn}) == 5
         assert sum(item.lie_index is None for item in drawn) == 1
+        observed_slots.add(next(i for i, item in enumerate(drawn) if item.lie_index is None))
+    assert observed_slots == {2, 3}
 
 
-def test_custom_catalog_serves_only_truths_that_can_complete_a_game(
+def test_custom_catalog_serves_its_own_ids_and_reveal_keys(
     tmp_path: Path,
     samples: list[AuthoredRound],
 ) -> None:
-    truth = next(item for item in samples if item.lie_index is None)
-    easy_lie = next(
-        item for item in samples if item.difficulty == "easy" and item.lie_index is not None
-    )
-    bank = [item for item in samples if item.difficulty != "hard"]
-    bank.append(easy_lie.model_copy(update={"round_id": "extra-easy-lie"}))
-    bank.append(truth.model_copy(update={"difficulty": "hard", "round_id": "only-hard-round"}))
+    bank = [item.model_copy(update={"round_id": f"custom-{i}"}) for i, item in enumerate(samples)]
     api = create_app(write_catalog(tmp_path, bank))
 
     with TestClient(api) as client:
         response = client.get("/api/rounds")
 
     assert response.status_code == HTTPStatus.OK
-    rounds = TypeAdapter(list[dict[str, JsonValue]]).validate_json(response.content)
-    ids = [item["round_id"] for item in rounds]
-    assert ids[-1] == "only-hard-round"
-    assert truth.round_id not in ids
+    rounds = ROUND_FILE.validate_json(response.content)
+    assert {item.round_id: item for item in rounds} == {item.round_id: item for item in bank}
 
 
 def test_duplicate_round_ids_fail_before_serving(
@@ -122,6 +112,23 @@ def test_all_true_round_uses_explanation_and_null_correction(samples: list[Autho
 
     with pytest.raises(ValidationError, match="correct_text"):
         _ = AuthoredRound.model_validate(record)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"difficulty": "easy"},
+        {"difficulty": "hard"},
+        {"reason_options": [{"id": "a", "text": "x", "correct": True}]},
+    ],
+)
+def test_new_all_true_content_requires_normal_difficulty_and_empty_evidence(
+    samples: list[AuthoredRound],
+    change: dict[str, JsonValue],
+) -> None:
+    truth = next(item for item in samples if item.lie_index is None)
+    with pytest.raises(ValidationError, match="all-true"):
+        _ = AuthoredRound.model_validate(truth.model_dump() | change)
 
 
 def test_authoring_schema_matches_the_loader() -> None:
