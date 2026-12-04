@@ -35,7 +35,7 @@ $rounds | Select-Object round_id, difficulty
 - 기본 데이터는 [연동용 샘플 5개](backend/data/rounds.sample.json)입니다. AI·콘텐츠 팀의 검수본은 같은 구조의 JSON 배열로 받습니다. 예를 들어 `backend/data/rounds.json`에 검수본을 놓고, `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.json'`을 설정한 뒤 서버를 재시작합니다. 파일에 중복 ID가 있거나 규칙에 맞는 한 판을 구성할 수 없으면 시작 단계에서 오류를 냅니다.
 - `backend`에서 `uv run pytest`를 실행하면 프론트 응답 형식, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
 
-개발용 샘플의 사실관계를 확인한 NASA 자료입니다. [태양계 행성](https://science.nasa.gov/solar-system/planets/) · [달빛](https://science.nasa.gov/moon/moonlight/) · [행성의 고리](https://science.nasa.gov/resource/ring-king/) · [금성의 표면 온도](https://science.nasa.gov/venus/venus-facts/)
+샘플의 교과서 패널에는 팀원 B의 태양계 원문 40문장에서 가져온 근거를 원문 순서로 표시합니다. [태양계 원문](backend/data/source.txt)
 
 ## 세션 시작과 이어하기
 
@@ -55,7 +55,7 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 
 ```json
 {
-  "round_id": "sample-solar-003",
+  "round_id": "sample-solar-008",
   "is_correct": true,
   "reason_correct": true,
   "points": {"base": 10, "check": 5, "reason": 5},
@@ -73,12 +73,15 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 | 필드 | 작성 규칙 |
 | --- | --- |
 | `round_id`, `unit`, `difficulty` | 파일 안에서 고유한 ID, `solar`, 그리고 `easy`·`normal`·`hard` 중 하나를 씁니다. |
-| `sentences`, `source_refs` | 3~4문장을 0부터 연속하는 `idx`와 `text`로 표시 순서대로 넣습니다. 모든 문장에 대해 근거를 하나 이상 작성하고, 거짓 문장을 바로잡는 근거도 그 안에 섞습니다. |
+| `sentences` | 3~4문장을 0부터 연속하는 `idx`와 `text`로 넣습니다. 원문을 연결할 때는 문장마다 `source_ids`를 하나 이상 붙입니다. 예를 들어 달이 지구의 위성이라고 설명하는 문장의 근거는 `["A07"]`입니다. |
+| `source_refs`, `source_ref_ids` | 패널에는 모든 문장의 근거와 정정 근거를 원문 그대로 한 번씩 원문 순서로 넣습니다. 문장 근거와 별도로 정정에 쓰는 원문이 있으면 라운드의 `source_ref_ids`에 ID를 최대 2개 적을 수 있습니다. 샘플의 금성 라운드가 예시입니다. |
 | `lie_index`, `lie_type`, `correct_text` | 거짓 문장이 있으면 해당 `idx`, 유형 `L1`~`L4`, 정정 문장을 씁니다. 모두 사실이면 세 필드를 모두 `null`로 둡니다. |
-| `explanation` | 정답 공개 화면에서 읽을 설명입니다. 모두 사실이면 칭찬 한 줄을 포함합니다. |
+| `explanation` | 정답 공개 때 모든 아이에게 같은 사실 설명을 보여 줍니다. 모두 사실이면 “이번엔 전부 사실이었어.”로 시작합니다. 정오답에 따른 반응은 프론트 대사에서 처리합니다. |
 | `reason_options` | 거짓이 있으면 `id`, `text`, `correct`로 구성한 증거 카드 3개를 넣습니다. ID는 라운드 안에서 고유하고 정답은 1개입니다. 문구는 ‘~라서’ 형태의 20자 안팎 한 줄로 씁니다. 모두 사실이면 `difficulty`는 `normal`, 카드는 빈 배열 `[]`입니다. |
 
-검수본 15개는 거짓이 있는 쉬움 5개·보통 4개·어려움 3개와 모두 사실인 보통 3개로 구성합니다. 작성자는 샘플 파일의 각 라운드를 복사해 쓸 수 있습니다.
+서버는 원문 ID가 있는 라운드를 읽을 때 근거의 존재, 패널 문구와 순서, 문장당 45자를 검사합니다. 증거 카드는 ‘라서’로 끝나고 24자 이내이며, 같은 라운드의 카드끼리 길이 차이는 5자 이내입니다. 어려움의 거짓 문장은 세 번째 이후에 둡니다. 원문 ID는 작성용으로만 쓰며, 게임 API는 각 문장의 `idx`, `text`와 패널의 `source_refs`를 제공합니다. ID 없이 패널 문구를 제공하던 기존 파일도 읽을 수 있습니다.
+
+15개 검수본의 명세 기준은 거짓이 있는 쉬움 5개·보통 4개·어려움 3개와 모두 사실인 보통 3개입니다. 팀원 B는 세 판에 문제가 겹치지 않도록 쉬움 6개·보통 3개·어려움 3개와 고정 세트 3개를 제안했습니다. 양쪽 배분 모두 현재 API에서 한 판을 뽑을 수 있습니다. 세트 고정 여부는 프론트·콘텐츠 담당과 확정할 항목입니다.
 
 ## 기능별 브랜치
 
@@ -116,5 +119,6 @@ AI·콘텐츠 담당은 기존 `feat/round-pipeline`에서 태양계 원문을 �
 ## 팀이 맞춰 볼 시점
 
 - **프론트 코드를 연결할 때** `VITE_USE_API=true`로 한 판을 플레이합니다. 4초 응답 제한에서 로컬 모드로 넘어가는 동작과, 정답 공개 후 S5 총점이 서버의 마지막 `total_score`와 일치하는지 함께 확인합니다.
-- **검수본을 전달할 때** AI·콘텐츠 담당이 위 양식으로 만든 15개를 검수한 뒤 프론트의 `public/rounds.json`과 백엔드의 `ROUNDS_FILE`에 같은 파일을 적용합니다.
+- **15개를 생성하기 전** 프론트·콘텐츠·백엔드가 난이도 배분과 세트 추첨 방식을 확정합니다. 프론트에서는 작성용 `source_ids`가 포함된 정적 파일로도 한 판이 동작하는지 확인합니다.
+- **검수본을 전달할 때** AI·콘텐츠 담당이 실제 교과서와 대조한 동일한 JSON을 프론트의 `public/rounds.json`과 백엔드의 `ROUNDS_FILE`에 적용합니다. 데모 노트북의 Edge에서 소수와 백분율 낭독을 확인합니다.
 - **부모 리포트를 붙이기 전** 세 명이 유형별 시도 수가 0일 때의 표시와 근거 확인 비율의 분모를 맞춥니다. 리허설에서는 검수본 15개와 정적 `rounds.json`·`localStorage` 대체 경로로도 한 판을 점검합니다.

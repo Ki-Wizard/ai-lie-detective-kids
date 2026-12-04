@@ -54,7 +54,7 @@
         },
         "sentences": {
           "items": {
-            "$ref": "#/$defs/Sentence"
+            "$ref": "#/$defs/AuthoredSentence"
           },
           "maxItems": 4,
           "minItems": 3,
@@ -64,6 +64,7 @@
         "source_refs": {
           "items": {
             "minLength": 1,
+            "pattern": "\\S",
             "type": "string"
           },
           "minItems": 1,
@@ -123,6 +124,16 @@
           "maxItems": 3,
           "title": "Reason Options",
           "type": "array"
+        },
+        "source_ref_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[A-E][0-9]{2}$",
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Source Ref Ids",
+          "type": "array"
         }
       },
       "required": [
@@ -156,6 +167,44 @@
       "title": "AuthoredRound",
       "type": "object"
     },
+    "AuthoredSentence": {
+      "description": "Optional textbook references used when importing a round.",
+      "properties": {
+        "idx": {
+          "minimum": 0,
+          "title": "Idx",
+          "type": "integer"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[A-E][0-9]{2}$",
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Ids"
+        }
+      },
+      "required": [
+        "idx",
+        "text"
+      ],
+      "title": "AuthoredSentence",
+      "type": "object"
+    },
     "KeyedReason": {
       "description": "An evidence card used by the interactive and offline game.",
       "properties": {
@@ -180,27 +229,6 @@
         "correct"
       ],
       "title": "KeyedReason",
-      "type": "object"
-    },
-    "Sentence": {
-      "description": "A numbered statement spoken by the robot.",
-      "properties": {
-        "idx": {
-          "minimum": 0,
-          "title": "Idx",
-          "type": "integer"
-        },
-        "text": {
-          "minLength": 1,
-          "title": "Text",
-          "type": "string"
-        }
-      },
-      "required": [
-        "idx",
-        "text"
-      ],
-      "title": "Sentence",
       "type": "object"
     }
   },

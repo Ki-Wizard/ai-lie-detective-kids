@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Final, Self
 from pydantic import TypeAdapter
 
 from app.models import AuthoredRound, Difficulty, RoundDataError
+from app.sources import check_sources, read_sources
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -33,6 +34,9 @@ class RoundCatalog:
         if len({item.round_id for item in rounds}) != len(rounds):
             msg = f"{path.name}: round_id values must be unique"
             raise RoundDataError(msg)
+        facts = read_sources()
+        for item in rounds:
+            check_sources(item, facts)
 
         lies: dict[Difficulty, tuple[AuthoredRound, ...]] = {
             level: tuple(
