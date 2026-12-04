@@ -7,7 +7,10 @@ test('서버 영수증 이후 연결이 끊겨도 같은 세션에서 점수와 
   const vite = await createServer({
     configFile: false,
     server: { middlewareMode: true, hmr: false },
-    define: { 'import.meta.env.VITE_USE_API': JSON.stringify('true') },
+    define: {
+      'import.meta.env.VITE_USE_API': JSON.stringify('true'),
+      'import.meta.env.VITE_API_ORIGIN': JSON.stringify('https://api.example.test/'),
+    },
   })
   t.after(() => vite.close())
   const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
@@ -68,4 +71,5 @@ test('서버 영수증 이후 연결이 끊겨도 같은 세션에서 점수와 
   assert.equal(fallbackWarning.mock.callCount(), 1)
   await api.createSession('새 탐정')
   assert.equal(requests.at(-1).pathname, '/api/sessions')
+  assert.ok(requests.every((request) => request.origin === 'https://api.example.test'))
 })

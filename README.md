@@ -4,7 +4,7 @@ AI인재양성부트캠프 × 멋쟁이사자처럼대학 HACKATHON 2026 프로�
 
 초등 3~6학년 어린이가 ‘척척박사 로봇’의 설명을 듣고 교과서에서 근거를 찾아 사실을 판별하는 게임입니다. 목표는 아이가 AI의 말을 믿기 전에 스스로 확인하는 습관을 기르는 것입니다.
 
-공개 데모는 태양계 15문항 중 5문항을 뽑아 로그인 없이 플레이할 수 있습니다. 점수와 부모 리포트는 플레이한 브라우저에 저장된 답변으로 계산합니다. [태양계 데모 플레이](https://scnu-ai-lie-detective.thrivingcargo64.chatgpt.site/)
+태양계 15문항 중 5문항을 뽑아 로그인 없이 플레이할 수 있습니다. 서버 연결 시 FastAPI가 답변을 채점하고 SQLite에 저장합니다. 오프라인에서는 브라우저에 점수와 리포트를 기록합니다. [태양계 데모 플레이](https://scnu-ai-lie-detective.thrivingcargo64.chatgpt.site/)
 
 ## 첫 데모 · 초등 5학년 태양계
 
@@ -59,6 +59,8 @@ $rounds = Invoke-RestMethod "$base/rounds?session_id=$($session.session_id)"
 ```
 
 세션과 배정된 라운드는 기본적으로 `backend/data/sessions.sqlite3`에 저장됩니다. 다른 저장 위치는 서버 시작 전에 `SESSIONS_DB` 환경 변수로 지정합니다.
+
+프론트와 API를 서로 다른 주소에 배포할 때는 `backend/Dockerfile`을 `backend` 디렉터리에서 빌드합니다. 호스트가 제공하는 `PORT`에서 서버를 실행하고, `/data`에 영구 볼륨을 연결해 배포 후에도 `sessions.sqlite3`를 유지합니다. 서버의 `FRONTEND_ORIGIN`에는 `https://scnu-ai-lie-detective.thrivingcargo64.chatgpt.site`를 설정합니다. 프론트는 `VITE_USE_API=true`와 `VITE_API_ORIGIN`에 설정한 API의 HTTPS 주소로 빌드합니다. 로컬 Vite 프록시를 쓸 때는 `VITE_API_ORIGIN`을 비워 둡니다.
 
 브라우저도 서버가 채점한 답변을 세션별로 기록합니다. 게임 도중 서버 연결이 끊기거나 4초 안에 응답이 오지 않으면 같은 문제와 이전 점수로 이어갑니다. 그 판의 남은 채점과 부모 리포트는 로컬 기록을 사용하고, 새 판은 서버 연결을 다시 시도합니다.
 

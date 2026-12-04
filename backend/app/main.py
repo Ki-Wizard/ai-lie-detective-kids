@@ -10,6 +10,7 @@ from typing import Annotated, Final
 from uuid import UUID
 
 from fastapi import Cookie, FastAPI, Query, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.answers import AnswerInput, AnswerResult
@@ -45,6 +46,13 @@ def create_app(rounds_file: Path | None = None, session_db: Path = DEFAULT_DB) -
         yield
 
     api = FastAPI(title="AI 거짓말 탐정", version="0.1.0", lifespan=lifespan)
+    if frontend_origin := os.getenv("FRONTEND_ORIGIN", "").rstrip("/"):
+        api.add_middleware(
+            CORSMiddleware,
+            allow_origins=[frontend_origin],
+            allow_methods=["GET", "POST"],
+            allow_headers=["Content-Type"],
+        )
 
     @api.get("/api/rounds", response_model=list[PlayRound], summary="태양계 한 판 조회")
     def get_rounds(
