@@ -2,6 +2,7 @@ import { BookOpen, Check, House, RotateCcw, Star, X } from 'lucide-react'
 import { useEffect } from 'react'
 import type { RoundRecord } from '../App'
 import { Confetti } from '../components/Decor'
+import { ConfidenceBar, confidenceOf } from '../components/Game'
 import { Medal } from '../components/Medal'
 import { Robot, SpeechBubble } from '../components/Robot'
 import { sfx } from '../lib/sfx'
@@ -16,6 +17,7 @@ export function ResultScreen({ nickname, records, onRestart, onHome, onReport }:
   const correctCount = records.filter((r) => r.result.is_correct).length
   // 별점은 최소 1개 (감점 없는 게임이라 아이가 빈손으로 끝나지 않게)
   const stars = total / max >= 0.8 ? 3 : total / max >= 0.5 ? 2 : 1
+  const confidence = confidenceOf(records)
   const cheer = stars === 3 ? '최고의 탐정이야!' : stars === 2 ? '꽤 날카로운걸?' : '다음엔 더 잘 잡을 수 있어!'
 
   useEffect(() => {
@@ -30,9 +32,12 @@ export function ResultScreen({ nickname, records, onRestart, onHome, onReport }:
         <Robot mood="caught" size={110} />
         <SpeechBubble>
           <span className="text-2xl font-extrabold">
-            {nickname} 탐정, 내 거짓말을 {correctCount}번이나 잡았어! {cheer}
+            {confidence === 0 ? `항복이야, ${nickname} 탐정! 내 거짓말을 전부 잡았어.` : `${nickname} 탐정, 내 거짓말을 ${correctCount}번이나 잡았어! ${cheer}`}
           </span>
         </SpeechBubble>
+        <div className="ml-auto w-56 shrink-0">
+          <ConfidenceBar value={confidence} size="sm" />
+        </div>
       </div>
 
       <div className="grid grid-cols-[0.9fr_1.1fr] gap-10">

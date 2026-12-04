@@ -1,7 +1,8 @@
 import { ArrowRight, CircleCheck, Star, Trophy } from 'lucide-react'
-import { useEffect } from 'react'
+import { type RefObject, useEffect, useRef, useState } from 'react'
 import type { RoundRecord } from '../App'
 import { Confetti } from '../components/Decor'
+import { ComboBadge, ConfidenceBar, HIT } from '../components/Game'
 import { Medal } from '../components/Medal'
 import { Robot, SpeechBubble } from '../components/Robot'
 import { REVEAL_LINES } from '../lib/lines'
@@ -11,10 +12,20 @@ import { LIE_TYPES } from '../lib/types'
 
 // F-08 S4 정답 공개: 거짓말 하이라이트, 올바른 문장, 설명, 유형 배지, 라운드 점수.
 // 이 화면은 어떤 경우에도 건너뛸 수 없다 (오개념이 남지 않게 하는 핵심 장치).
-export function RevealScreen({ record, isLast, total, onNext }: { record: RoundRecord; isLast: boolean; total: number; onNext: () => void }) {
+export function RevealScreen({ record, isLast, total, confidence, streak, onNext }: {
+  record: RoundRecord
+  isLast: boolean
+  total: number
+  confidence: number
+  streak: number
+  onNext: () => void
+}) {
   const { round, input, result } = record
   const noLie = round.lie_index === null
   const type = round.lie_type ? LIE_TYPES[round.lie_type] : null
+  const boxRef = useRef<HTMLDivElement>(null)
+  const pillRef = useRef<HTMLSpanElement>(null)
+  const [banked, setBanked] = useState(result.round_score === 0)
 
   const headline =
     noLie && result.is_correct ? REVEAL_LINES.noLieCorrect
@@ -67,7 +78,15 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
             '다음엔 잡자!'
           )}
         </span>
+        <ComboBadge streak={result.is_correct ? streak : 0} />
+        <span ref={pillRef} className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xl font-extrabold shadow-[0_3px_0_var(--color-line)]">
+          <Star size={22} className="fill-star text-star" />
+          <span key={String(banked)} className={banked && result.round_score > 0 ? 'score-pop' : ''}>
+            {banked ? total : total - result.round_score}
+          </span>
+        </span>
       </div>
+      {result.round_score > 0 && <StarFly from={boxRef} to={pillRef} count={Math.min(5, Math.ceil(result.round_score / 4))} onLand={() => setBanked(true)} />}
 
       <div className="flex min-h-0 flex-1 gap-6">
         {/* 문장 다시 보기 */}
@@ -104,6 +123,10 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
 
         {/* 유형 배지 + 점수: 카드 겹겹이 대신 한 줄기로 읽히게 */}
         <aside className="flex w-80 shrink-0 flex-col">
+          <div className="pb-5">
+            <ConfidenceBar value={confidence} from={result.is_correct ? confidence + HIT : confidence} />
+            {result.is_correct && confidence === 0 && <div className="mt-2 text-base font-extrabold text-lie">척척박사 항복! 자신감이 바닥났어</div>}
+          </div>
           {type && (
             <div className="rise flex items-center gap-4 pb-5">
               <Medal icon={type.icon} earned={result.is_correct} size={72} animate />
@@ -128,13 +151,12 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex items-center justify-between rounded-2xl bg-star/25 px-4 py-3 text-xl font-extrabold">
+          <div ref={boxRef} className="mt-2 flex items-center justify-between rounded-2xl bg-star/25 px-4 py-3 text-xl font-extrabold">
             <span>받은 별</span>
             <span className="score-pop flex items-center gap-1" style={{ animationDelay: '400ms' }}>
               <Star size={22} className="fill-star text-star-dark" />+{result.round_score}
             </span>
           </div>
-          <div className="mt-2 text-right text-sm font-semibold text-sub">지금까지 {total}점</div>
           <button className="btn mt-auto py-5 text-xl" onClick={onNext}>
             {isLast ? (
               <>
@@ -149,5 +171,50 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
         </aside>
       </div>
     </div>
+  )
+}
+
+// 받은 별이 오른쪽 위 점수판으로 날아간다. 다 도착하면 점수가 올라간다.
+function StarFly({ from, to, count, onLand }: { from: RefObject<HTMLElement | null>; to: RefObject<HTMLElement | null>; count: number; onLand: () => void }) {
+  const [stars, setStars] = useState<{ x: number; y: number; dx: number; dy: number }[]>([])
+  const [go, setGo] = useState(false)
+  const landRef = useRef(onLand)
+  landRef.current = onLand
+
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = []
+    timers.push(
+      setTimeout(() => {
+        const a = from.current?.getBoundingClientRect()
+        const b = to.current?.getBoundingClientRect()
+        if (!a || !b) return landRef.current()
+        const sx = a.right - 50
+        const sy = a.top + a.height / 2 - 14
+        setStars(Array.from({ length: count }, (_, i) => ({ x: sx - i * 10, y: sy, dx: b.left + 30 - (sx - i * 10), dy: b.top + b.height / 2 - 14 - sy })))
+        timers.push(setTimeout(() => setGo(true), 30))
+        for (let i = 0; i < count; i++) timers.push(setTimeout(() => sfx.coin(), 700 + i * 90))
+        timers.push(setTimeout(() => landRef.current(), 760 + count * 90))
+      }, 1200),
+    )
+    return () => timers.forEach(clearTimeout)
+  }, [from, to, count])
+
+  return (
+    <>
+      {stars.map((s, i) => (
+        <Star
+          key={i}
+          size={28}
+          className="fly-star fill-star text-star-dark"
+          style={{
+            left: s.x,
+            top: s.y,
+            transform: go ? `translate(${s.dx}px, ${s.dy}px) scale(0.7)` : 'none',
+            opacity: go ? 0 : 1,
+            transitionDelay: `${i * 90}ms, ${650 + i * 90}ms`,
+          }}
+        />
+      ))}
+    </>
   )
 }
