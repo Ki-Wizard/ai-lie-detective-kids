@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from app.answers import AnswerInput, AnswerResult
 from app.catalog import SESSION_SIZE, RoundCatalog
 from app.models import PlayRound, Unit
+from app.reports import SessionReport
 from app.sessions import SessionCreated, SessionState, SessionStore, StartSession
 
 SAMPLE_FILE: Final = Path(__file__).resolve().parents[1] / "data" / "rounds.sample.json"
@@ -69,6 +70,12 @@ def create_app(rounds_file: Path, session_db: Path = DEFAULT_DB) -> FastAPI:
     def submit_answer(session_id: UUID, body: AnswerInput) -> AnswerResult:
         """배정 순서대로 채점하고 재시도에는 원래 결과를 돌려줍니다."""
         return sessions.submit(session_id, body)
+
+    @api.get("/api/sessions/{session_id}/report", summary="부모 리포트 조회")
+    def get_report(session_id: UUID, response: Response) -> SessionReport:
+        """제출한 판정의 유형별 정답률과 판정 전 교과서 확인 비율을 반환합니다."""
+        response.headers["Cache-Control"] = "private, no-store"
+        return SessionReport.from_session(sessions.read(session_id))
 
     return api
 
