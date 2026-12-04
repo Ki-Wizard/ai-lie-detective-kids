@@ -35,6 +35,8 @@ $rounds | Select-Object round_id, difficulty
 - 기본 데이터는 [연동용 샘플 5개](backend/data/rounds.sample.json)입니다. AI·콘텐츠 팀의 검수본은 같은 구조의 JSON 배열로 받습니다. 예를 들어 `backend/data/rounds.json`에 검수본을 놓고, `backend`에서 `$env:ROUNDS_FILE = 'data/rounds.json'`을 설정한 뒤 서버를 재시작합니다. 파일에 중복 ID가 있거나 규칙에 맞는 한 판을 구성할 수 없으면 시작 단계에서 오류를 냅니다.
 - `backend`에서 `uv run pytest`를 실행하면 응답 형식, 정답 비공개, 라운드 구성 규칙과 데이터 검증을 확인할 수 있습니다.
 
+개발용 샘플의 사실관계를 확인한 NASA 자료입니다. [태양계 행성](https://science.nasa.gov/solar-system/planets/) · [달빛](https://science.nasa.gov/moon/moonlight/) · [행성의 고리](https://science.nasa.gov/resource/ring-king/) · [금성의 표면 온도](https://science.nasa.gov/venus/venus-facts/)
+
 ## 기능별 브랜치
 
 명세의 기능 ID 하나를 브랜치 하나에 대응시킵니다. 프론트엔드와 백엔드가 함께 맡는 기능은 같은 행의 계약을 기준으로 작업합니다. 기능 PR은 `develop`으로 보내고, 리허설을 통과한 데모를 `main`에 반영합니다. 대기 중이던 브랜치는 작업을 시작할 때 필요한 선행 기능이 병합된 `develop`을 반영합니다.
@@ -58,6 +60,8 @@ AI·콘텐츠 담당은 기존 `feat/round-pipeline`에서 태양계 원문을 �
 
 ## 백엔드 연동 순서
 
+현재 구현 범위는 F-03 라운드 조회입니다. 세션 발급부터는 아래 순서에 따라 해당 기능 브랜치에서 연결합니다.
+
 | 순서 | 기능 | API와 연동 시점 |
 | --- | --- | --- |
 | 1 | F-03 라운드 조회 | `GET /api/rounds?unit=solar&count=5`로 한 판의 문장, 근거, 이유 선택지를 받습니다. |
@@ -68,6 +72,6 @@ AI·콘텐츠 담당은 기존 `feat/round-pipeline`에서 태양계 원문을 �
 
 ## 팀이 맞춰 볼 시점
 
-- **라운드 샘플을 주고받을 때** AI·콘텐츠와 백엔드가 `round_id`, 0부터 시작하는 문장 `idx`, 난이도 값을 맞춥니다. 거짓말 없는 라운드도 난이도를 가지며 `lie_index`와 `lie_type`은 `null`로 둡니다. 프론트는 조회 응답으로 카드와 근거 패널을 열어 봅니다.
+- **라운드 샘플을 주고받을 때** AI·콘텐츠와 백엔드가 `round_id`, 0부터 시작하는 문장 `idx`, 난이도 값을 맞춥니다. 현재 샘플은 ‘거짓말 없음’에도 난이도와 이유 선택지 3개를 넣고 `lie_index`와 `lie_type`을 `null`로 둡니다. 프론트는 조회 응답으로 카드와 근거 패널을 열어 봅니다.
 - **답변 제출을 연결하기 전** 기획·프론트와 백엔드가 한 세션과 조회한 5라운드를 연결하는 방법, ‘거짓말 없음’에서 이유를 묻고 가점을 줄지, 같은 답변을 다시 보낼 때의 처리를 확정합니다.
 - **부모 리포트를 붙이기 전** 세 명이 유형별 시도 수가 0일 때의 표시와 근거 확인 비율의 분모를 맞춥니다. 리허설에서는 검수본 15개와 정적 `rounds.json`·`localStorage` 대체 경로로도 한 판을 점검합니다.
