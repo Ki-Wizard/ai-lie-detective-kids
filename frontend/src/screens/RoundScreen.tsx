@@ -1,6 +1,7 @@
 import { BookOpen, Check, Paperclip, RotateCcw, Search, Star, Volume2, VolumeX, X } from 'lucide-react'
 import { sfx } from '../lib/sfx'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { MoonStage } from '../components/Decor'
 import { EvidenceCard } from '../components/EvidenceCard'
 import { Flash } from '../components/Flash'
 import { Robot, SpeechBubble } from '../components/Robot'
@@ -17,6 +18,8 @@ type Pick = { kind: 'sentence'; idx: number } | { kind: 'none' } | null
 
 const DIFF_LABEL = { easy: '쉬움', normal: '보통', hard: '어려움' } as const
 const DIFF_STARS = { easy: 1, normal: 2, hard: 3 } as const
+// 진행 표시용 행성 색 (수성, 금성, 지구, 화성, 목성 순)
+const PLANETS = ['#a9a196', '#e9b44c', '#4f86e8', '#e0674f', '#d98c4a']
 
 interface Props {
   round: Round
@@ -162,15 +165,15 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
           {Array.from({ length: count }, (_, i) => (
             <span key={i} className="flex items-center gap-2">
               <span
-                className={`flex h-10 w-10 items-center justify-center rounded-full text-base font-extrabold ${
-                  i < index ? 'bg-star text-white shadow-[0_3px_0_var(--color-star-dark)]'
-                  : i === index ? 'planet-pulse border-[3px] border-brand bg-white text-brand'
-                  : 'border-2 border-line bg-white text-mute'
-                }`}
+                className={`flex items-center justify-center rounded-full text-base font-extrabold text-white transition-all ${
+                  i === index ? 'planet-pulse h-11 w-11 ring-4 ring-brand/25' : 'h-9 w-9'
+                } ${i > index ? 'opacity-30' : ''}`}
+                style={{ background: PLANETS[i % PLANETS.length], boxShadow: 'inset -5px -5px 0 rgba(0,0,0,0.12)' }}
+                aria-label={i < index ? `${i + 1}라운드 끝` : `${i + 1}라운드`}
               >
-                {i < index ? <Star size={18} className="fill-white" /> : i + 1}
+                {i < index ? <Star size={17} className="fill-white" /> : i + 1}
               </span>
-              {i < count - 1 && <span className={`h-1 w-5 rounded-full ${i < index ? 'bg-star' : 'bg-line'}`} />}
+              {i < count - 1 && <span className={`h-1 w-4 rounded-full ${i < index ? 'bg-star' : 'bg-line'}`} />}
             </span>
           ))}
         </div>
@@ -205,7 +208,10 @@ export function RoundScreen({ round, index, count, score, onAnswer }: Props) {
               {bubble}
             </SpeechBubble>
           </div>
-          <Robot mood={step === 'reason' || step === 'submitting' || objected ? 'caught' : 'smug'} talking={speaking >= 0} size={170} />
+          <div className="flex flex-col items-center">
+            <Robot mood={step === 'reason' || step === 'submitting' || objected ? 'caught' : 'smug'} talking={speaking >= 0} size={170} />
+            <MoonStage width={200} />
+          </div>
         </aside>
 
         {/* 가운데: 문장 카드 또는 증거 제출. 카드가 추가될 때 위 카드가 밀리지 않도록 위에서부터 쌓는다 */}

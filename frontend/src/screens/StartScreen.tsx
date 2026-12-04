@@ -40,7 +40,10 @@ export function StartScreen({ onStart, error, initialName = '' }: { onStart: (na
         <h1 className="text-[56px] leading-[1.1] font-extrabold tracking-tight">
           AI 거짓말
           <br />
-          <span className="text-brand">탐정</span>
+          <span className="relative inline-block text-brand">
+            <span className="absolute right-[-6px] bottom-1 left-[-6px] h-4 -rotate-2 rounded-full bg-star/60" aria-hidden />
+            <span className="relative">탐정</span>
+          </span>
         </h1>
         <p className="mt-5 text-xl leading-relaxed text-sub">
           척척박사가 하는 말 중에 거짓말이 숨어 있어.

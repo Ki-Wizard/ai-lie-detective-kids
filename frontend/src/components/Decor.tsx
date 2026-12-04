@@ -49,3 +49,39 @@ export function Confetti({ count = 40 }: { count?: number }) {
     </>
   )
 }
+
+// 화면 뒤 배경: 귀퉁이에 걸친 큰 행성 두 개와 작은 점 별. 낮은 대비로, 내용보다 눈에 띄지 않게.
+const DOTS: [number, number, number][] = [
+  [8, 22, 5], [18, 70, 4], [30, 12, 3], [46, 88, 4], [62, 8, 5], [74, 60, 3], [88, 34, 4], [94, 78, 5], [54, 40, 3],
+]
+export function SkyBackdrop() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+      <div className="absolute -top-36 -right-28 h-[340px] w-[340px] rounded-full bg-[#ffe7a8] opacity-45" />
+      <div className="absolute -bottom-44 -left-36 h-[380px] w-[380px] rounded-full bg-[#dce7fb] opacity-70" />
+      <svg className="absolute -bottom-44 -left-36 opacity-70" width="380" height="380" viewBox="0 0 380 380">
+        <ellipse cx="190" cy="190" rx="240" ry="46" fill="none" stroke="#c4d5f6" strokeWidth="10" transform="rotate(-18 190 190)" />
+      </svg>
+      {DOTS.map(([x, y, r], i) => (
+        <span
+          key={i}
+          className="absolute rounded-full bg-[#e7dcc8]"
+          style={{ left: `${x}%`, top: `${y}%`, width: r * 2, height: r * 2 }}
+        />
+      ))}
+    </div>
+  )
+}
+
+// 로봇이 올라서 있는 작은 달
+export function MoonStage({ width = 180 }: { width?: number }) {
+  return (
+    <svg width={width} height={width * 0.22} viewBox="0 0 180 40" aria-hidden className="-mt-8">
+      <ellipse cx="90" cy="20" rx="88" ry="18" fill="#efe5d2" />
+      <ellipse cx="90" cy="16" rx="80" ry="12" fill="#f6efe2" />
+      <ellipse cx="52" cy="18" rx="10" ry="3.5" fill="#e4d7bf" />
+      <ellipse cx="120" cy="14" rx="7" ry="2.5" fill="#e4d7bf" />
+      <ellipse cx="96" cy="24" rx="5" ry="2" fill="#e4d7bf" />
+    </svg>
+  )
+}

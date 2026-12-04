@@ -37,15 +37,18 @@ export function ResultScreen({ nickname, records, onRestart, onHome, onReport }:
 
       <div className="grid grid-cols-[0.9fr_1.1fr] gap-10">
         {/* 왼쪽: 점수와 배지 */}
-        <section className="flex flex-col gap-8">
-          <div>
+        <section className="card flex flex-col items-center gap-6 px-8 pt-6 pb-7 text-center">
+          <div className="-mt-10 rounded-full bg-brand px-5 py-1.5 text-base font-extrabold text-white shadow-[0_3px_0_var(--color-brand-dark)]">
+            탐정 성적표
+          </div>
+          <div className="flex flex-col items-center">
             <div className="flex items-end gap-1" aria-label={`별 ${stars}개`}>
               {[0, 1, 2].map((i) => (
                 <Star
                   key={i}
                   size={i === 1 ? 60 : 46}
                   strokeWidth={1.5}
-                  className={`star-in ${i < stars ? 'fill-star text-star-dark' : 'fill-line text-line'}`}
+                  className={`star-in ${i < stars ? 'fill-star text-star-dark' : 'fill-[#efe7d8] text-[#e2d6c0]'}`}
                   style={{ animationDelay: `${300 + i * 250}ms` }}
                 />
               ))}
@@ -61,7 +64,7 @@ export function ResultScreen({ nickname, records, onRestart, onHome, onReport }:
 
           <div>
             <div className="mb-3 text-base font-bold text-sub">모은 배지</div>
-            <div className="flex gap-5">
+            <div className="flex justify-center gap-5">
               {(Object.keys(LIE_TYPES) as LieType[]).map((t) => {
                 const has = earned.has(t)
                 return (

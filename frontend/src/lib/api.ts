@@ -1,7 +1,7 @@
 import { displayReport, localReport } from './report'
 import { scoreAnswer } from './scoring'
 import { readSession, saveSession, type SavedSession } from './sessionHistory'
-import type { AnswerInput, AnswerResult, Round, SessionReport } from './types'
+import type { AnswerInput, AnswerResult, Level, Round, SessionReport } from './types'
 
 // 서버(FastAPI)가 있으면 서버를 쓰고, 없거나 실패하면 rounds.json + localStorage 로 대체한다.
 // 명세: "백엔드가 늦어지면 프론트가 rounds.json 을 정적 파일로 읽고, 답변 기록은 localStorage에 저장"
@@ -34,17 +34,19 @@ async function withFallback<T>(
 }
 
 // ---------- 로컬 구현 ----------
-let roundCache: Round[] | null = null
-async function loadRounds() {
-  roundCache ??= await (await fetch('/rounds.json')).json()
-  return roundCache!
+// 수준별로 다른 파일 (백엔드 data/rounds.json, data/rounds.low.json 과 같은 내용)
+const ROUND_FILES: Record<Level, string> = { high: '/rounds.json', low: '/rounds.low.json' }
+const roundCache: Partial<Record<Level, Round[]>> = {}
+async function loadRounds(level: Level) {
+  roundCache[level] ??= await (await fetch(ROUND_FILES[level])).json()
+  return roundCache[level]!
 }
 
 const pick = <T,>(arr: T[], n: number) => [...arr].sort(() => Math.random() - 0.5).slice(0, n)
 
 // 쉬움2 → 보통2 → 어려움1. 거짓말 없는 라운드 1개가 보통 슬롯 하나를 대신한다.
-async function localRounds(unit: string): Promise<Round[]> {
-  const all = (await loadRounds()).filter((r) => r.unit === unit)
+async function localRounds(unit: string, level: Level): Promise<Round[]> {
+  const all = (await loadRounds(level)).filter((r) => r.unit === unit)
   const lie = all.filter((r) => r.lie_index !== null)
   const noLie = all.filter((r) => r.lie_index === null)
   const easy = pick(lie.filter((r) => r.difficulty === 'easy'), 2)
@@ -61,19 +63,22 @@ function sessionFor(id: string): SavedSession {
 
 // ---------- 공개 API ----------
 export const api = {
-  getRounds: (sessionId: string, unit = 'solar', count = 5) => {
+  getRounds: (sessionId: string, unit = 'solar', count = 5, level: Level = 'high') => {
     const query = new URLSearchParams({ unit, count: String(count), session_id: sessionId })
+    if (level !== 'high') query.set('level', level)
     return withFallback(
       sessionFor(sessionId),
       () => http<Round[]>(`/api/rounds?${query}`),
-      () => localRounds(unit),
+      () => localRounds(unit, level),
     )
   },
 
-  createSession: async (nickname: string) => {
+  // level 은 저학년일 때만 보낸다. 수준을 모르는 예전 서버도 고학년 판은 그대로 받아 준다.
+  createSession: async (nickname: string, level: Level = 'high') => {
+    const body = level === 'high' ? { nickname } : { nickname, level }
     const created = await withFallback(
       undefined,
-      () => http<{ session_id: string }>('/api/sessions', { method: 'POST', body: JSON.stringify({ nickname }) }),
+      () => http<{ session_id: string }>('/api/sessions', { method: 'POST', body: JSON.stringify(body) }),
       () => ({ session_id: `local-${crypto.randomUUID()}` }),
     )
     saveSession({ ...created, nickname, created_at: Date.now(), answers: [] })

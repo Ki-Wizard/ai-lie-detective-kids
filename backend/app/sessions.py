@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Json, TypeAdapter
 
 from app.answers import AnswerInput, AnswerResult, Points, RecordedAnswer, grade_answer
-from app.models import PlayRound, Text
+from app.models import Level, PlayRound, Text
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -24,6 +24,7 @@ class StartSession(BaseModel, frozen=True, extra="forbid"):
     """A nickname starts a game without an account."""
 
     nickname: Text
+    level: Level = "high"
 
 
 class SessionCreated(BaseModel, frozen=True):

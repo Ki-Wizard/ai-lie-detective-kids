@@ -95,7 +95,8 @@ export function RevealScreen({ record, isLast, total, onNext }: { record: RoundR
               </div>
             )
           })}
-          <div className="mt-2 border-l-4 border-ink pl-5">
+          <div className="relative mt-4 ml-2 max-w-[560px] -rotate-1 rounded-md bg-white px-6 pt-6 pb-5 shadow-[0_3px_0_var(--color-line)]">
+            <span className="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rotate-2 rounded-sm bg-star/45" aria-hidden />
             <div className="text-sm font-bold text-sub">척척박사의 반성문</div>
             <p className="mt-1 text-xl leading-relaxed font-bold text-ink">{round.explanation}</p>
           </div>

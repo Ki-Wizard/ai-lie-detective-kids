@@ -1,0 +1,780 @@
+[
+  {
+    "round_id": "solar-low-001",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "달은 지구의 위성이야.",
+        "source_ids": [
+          "A07"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "태양계에는 행성이 10개 있어.",
+        "source_ids": [
+          "A04"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "화성은 붉은색으로 보여.",
+        "source_ids": [
+          "C06"
+        ]
+      }
+    ],
+    "source_refs": [
+      "태양계에는 행성이 8개 있다.",
+      "달은 지구의 위성이다.",
+      "화성은 전체적으로 붉은색으로 보인다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L1",
+    "correct_text": "태양계에는 행성이 8개 있어.",
+    "explanation": "태양계 행성은 8개야. 숫자가 나오면 교과서에서 꼭 확인해 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "달도 행성이라서",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "태양도 행성이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "행성은 8개라서",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-002",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 태양은 스스로 빛을 내는 별이야.",
+        "source_ids": [
+          "B01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "토성에는 크고 뚜렷한 고리가 있어.",
+        "source_ids": [
+          "C08"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "지구는 태양 주위를 1년에 열 바퀴 돌아.",
+        "source_ids": [
+          "D06"
+        ]
+      }
+    ],
+    "source_refs": [
+      "태양은 스스로 빛을 내는 별이다.",
+      "토성에는 크고 뚜렷한 고리가 있다.",
+      "지구는 태양 주위를 1년에 한 바퀴 돈다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L1",
+    "correct_text": "지구는 태양 주위를 1년에 한 바퀴 돌아.",
+    "explanation": "지구는 태양 주위를 1년에 한 바퀴 돌아. 열 바퀴는 지어낸 숫자야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "1년에 한 바퀴 도는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "한 달에 한 바퀴 도는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "태양이 지구를 도는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-003",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "유튜브에서 봤는데, 가장 큰 행성은 지구래.",
+        "source_ids": [
+          "C07"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "지구에는 물과 공기가 있어서 생물이 살아.",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "달은 스스로 빛을 내지 못해.",
+        "source_ids": [
+          "E02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "지구에는 물과 공기가 있어 생물이 살고 있다.",
+      "목성은 태양계 행성 중 가장 크다.",
+      "달도 스스로 빛을 내지 못하고, 태양 빛을 반사해서 밝게 보인다."
+    ],
+    "lie_index": 0,
+    "lie_type": "L2",
+    "correct_text": "태양계에서 가장 큰 행성은 목성이야.",
+    "explanation": "가장 큰 행성은 목성이야. 어디서 봤다는 말보다 교과서 내용이 맞는지가 중요해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "가장 큰 행성은 목성이라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "지구는 가장 작은 행성이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "지구는 행성이 아니라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-004",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 태양은 지구에 빛과 열을 줘.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "책에서 봤는데, 태양에서 가장 가까운 행성은 화성이래.",
+        "source_ids": [
+          "C01"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "해왕성은 태양에서 가장 먼 행성이야.",
+        "source_ids": [
+          "C10"
+        ]
+      }
+    ],
+    "source_refs": [
+      "태양은 지구에 빛과 열을 준다.",
+      "수성은 태양에서 가장 가까운 행성이다.",
+      "해왕성은 태양에서 가장 먼 행성이다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L2",
+    "correct_text": "태양에서 가장 가까운 행성은 수성이야.",
+    "explanation": "태양에서 가장 가까운 행성은 수성이야. 책에서 봤다고 해도 교과서와 다르면 틀린 거야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "가장 가까운 행성은 금성이라서",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "가장 가까운 행성은 수성이라서",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "가장 가까운 행성은 지구라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-005",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "화성은 붉은색으로 보여.",
+        "source_ids": [
+          "C06"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "지구에는 물과 공기가 있어.",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "태양은 스스로 빛을 내고, 달도 스스로 빛을 내.",
+        "source_ids": [
+          "B01",
+          "E02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "태양은 스스로 빛을 내는 별이다.",
+      "지구에는 물과 공기가 있어 생물이 살고 있다.",
+      "화성은 전체적으로 붉은색으로 보인다.",
+      "달도 스스로 빛을 내지 못하고, 태양 빛을 반사해서 밝게 보인다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L3",
+    "correct_text": "태양은 스스로 빛을 내지만, 달은 태양 빛을 반사해서 밝게 보여.",
+    "explanation": "앞부분은 맞지만 뒷부분이 틀렸어. 달은 태양 빛을 반사해서 밝게 보이는 거야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "달은 빛을 반사하는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "태양도 빛을 반사하는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "달은 스스로 빛나는 별이라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-006",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "수성은 태양계 행성 중 가장 작아.",
+        "source_ids": [
+          "C02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "이건 100% 확실해. 태양은 지구보다 작아.",
+        "source_ids": [
+          "B02"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "해왕성은 태양에서 가장 먼 행성이야.",
+        "source_ids": [
+          "C10"
+        ]
+      }
+    ],
+    "source_refs": [
+      "태양은 태양계에서 크기가 가장 크다.",
+      "수성은 태양계 행성 중 가장 작다.",
+      "해왕성은 태양에서 가장 먼 행성이다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L4",
+    "correct_text": "태양은 태양계에서 크기가 가장 커.",
+    "explanation": "태양은 태양계에서 가장 커. 100% 확실하다는 말보다 교과서를 믿어.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "태양이 가장 큰 천체라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "지구가 가장 큰 천체라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "태양은 별이 아니라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-007",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "태양은 지구에 빛과 열을 줘.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "목성은 태양계 행성 중 가장 커.",
+        "source_ids": [
+          "C07"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "수성은 가장 작은 행성이고, 고리도 있어.",
+        "source_ids": [
+          "C02",
+          "C15"
+        ]
+      }
+    ],
+    "source_refs": [
+      "태양은 지구에 빛과 열을 준다.",
+      "수성은 태양계 행성 중 가장 작다.",
+      "목성은 태양계 행성 중 가장 크다.",
+      "수성, 금성, 지구, 화성에는 고리가 없다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L3",
+    "correct_text": "수성은 가장 작은 행성이고, 고리는 없어.",
+    "explanation": "수성이 가장 작은 건 맞지만, 수성에는 고리가 없어. 맞는 말 뒤에 틀린 말이 붙어 있었어.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "수성은 고리가 없는 행성이라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "수성은 가장 큰 행성이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "고리는 위성에만 있는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-008",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "지구는 태양 주위를 1년에 한 바퀴 돌아.",
+        "source_ids": [
+          "D06"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "태양계 행성은 모두 고리가 있어. 절대 틀림없어.",
+        "source_ids": [
+          "C15"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "화성은 붉은색으로 보여.",
+        "source_ids": [
+          "C06"
+        ]
+      }
+    ],
+    "source_refs": [
+      "화성은 전체적으로 붉은색으로 보인다.",
+      "수성, 금성, 지구, 화성에는 고리가 없다.",
+      "지구는 태양 주위를 1년에 한 바퀴 돈다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L4",
+    "correct_text": "수성, 금성, 지구, 화성에는 고리가 없어.",
+    "explanation": "수성, 금성, 지구, 화성에는 고리가 없어. '모두'나 '절대'라는 말이 나오면 더 꼼꼼히 확인해 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "지구에도 고리가 없는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "고리는 태양에만 있는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "토성에는 고리가 없는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-009",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "별은 태양처럼 스스로 빛을 내.",
+        "source_ids": [
+          "E03"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "에헴, 금성은 지구와 크기가 가장 비슷해.",
+        "source_ids": [
+          "C03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "지구는 태양에서 다섯 번째로 가까운 행성이야.",
+        "source_ids": [
+          "A05"
+        ]
+      }
+    ],
+    "source_refs": [
+      "태양에서 가까운 순서대로 수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성이다.",
+      "금성은 지구와 크기가 가장 비슷한 행성이다.",
+      "별은 태양처럼 스스로 빛을 내는 천체이다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L1",
+    "correct_text": "지구는 태양에서 세 번째로 가까운 행성이야.",
+    "explanation": "태양에서 가까운 순서는 수성, 금성, 지구야. 지구는 세 번째야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "지구는 세 번째 행성이라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "지구는 첫 번째 행성이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "지구는 가장 먼 행성이라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-010",
+    "unit": "solar",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "토성에는 크고 뚜렷한 고리가 있어.",
+        "source_ids": [
+          "C08"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "태양 빛과 열이 없으면 생물은 살기 어려워.",
+        "source_ids": [
+          "B06"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "우주 박물관 선생님이 그러셨어. 달은 화성의 위성이래.",
+        "source_ids": [
+          "A07"
+        ]
+      }
+    ],
+    "source_refs": [
+      "달은 지구의 위성이다.",
+      "태양 빛과 열이 없으면 지구의 생물은 살아가기 어렵다.",
+      "토성에는 크고 뚜렷한 고리가 있다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L2",
+    "correct_text": "달은 지구의 위성이야.",
+    "explanation": "달은 지구의 위성이야. 박물관 선생님이 말했다고 해도 교과서로 확인해야 해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "달은 지구의 위성이라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "달은 화성의 위성이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "달은 스스로 빛나는 별이라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-011",
+    "unit": "solar",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "행성은 태양 주위를 도는 둥근 천체야.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "에헴, 해왕성은 태양에서 가장 먼 행성이야.",
+        "source_ids": [
+          "C10"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "지구에는 물과 공기가 있어서 생물이 살아.",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "목성은 가장 큰 행성이고, 고리가 하나도 없어.",
+        "source_ids": [
+          "C07",
+          "C13"
+        ]
+      }
+    ],
+    "source_refs": [
+      "행성은 태양 주위를 도는 둥근 천체이다.",
+      "지구에는 물과 공기가 있어 생물이 살고 있다.",
+      "목성은 태양계 행성 중 가장 크다.",
+      "해왕성은 태양에서 가장 먼 행성이다.",
+      "고리가 있는 행성은 목성, 토성, 천왕성, 해왕성이다."
+    ],
+    "lie_index": 3,
+    "lie_type": "L3",
+    "correct_text": "목성은 가장 큰 행성이고, 희미한 고리가 있어.",
+    "explanation": "목성이 가장 큰 건 맞지만, 목성에도 희미한 고리가 있어. 토성 고리가 가장 뚜렷할 뿐이야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "목성에도 고리가 있는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "목성은 가장 작은 행성이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "고리는 토성에만 있는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-012",
+    "unit": "solar",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 수성은 태양에서 가장 가까운 행성이야.",
+        "source_ids": [
+          "C01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "별은 태양처럼 스스로 빛을 내.",
+        "source_ids": [
+          "E03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "밤하늘에서 밝은 건 전부 별이야. 이건 100% 확실해.",
+        "source_ids": [
+          "E01",
+          "E02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "수성은 태양에서 가장 가까운 행성이다.",
+      "행성은 스스로 빛을 내지 못하고, 태양 빛을 반사해서 밝게 보인다.",
+      "달도 스스로 빛을 내지 못하고, 태양 빛을 반사해서 밝게 보인다.",
+      "별은 태양처럼 스스로 빛을 내는 천체이다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L4",
+    "correct_text": "밤하늘에는 별도 있지만, 태양 빛을 반사하는 행성과 달도 밝게 보여.",
+    "explanation": "행성과 달도 태양 빛을 반사해서 밝게 보여. '전부'라는 말은 한 번 더 의심해 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "행성도 빛을 반사해 보이는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "별은 빛을 반사하는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "달은 낮에만 보이는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "solar-low-013",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "태양은 지구에 빛과 열을 줘.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "선생님이 그러셨어. 토성에는 크고 뚜렷한 고리가 있대.",
+        "source_ids": [
+          "C08"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "이건 100% 확실해. 달은 지구의 위성이야.",
+        "source_ids": [
+          "A07"
+        ]
+      }
+    ],
+    "source_refs": [
+      "달은 지구의 위성이다.",
+      "태양은 지구에 빛과 열을 준다.",
+      "토성에는 크고 뚜렷한 고리가 있다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 확실하다는 말이 붙어도 교과서와 같으면 믿어도 돼.",
+    "reason_options": []
+  },
+  {
+    "round_id": "solar-low-014",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "수성은 태양계 행성 중 가장 작아.",
+        "source_ids": [
+          "C02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "지구에는 물과 공기가 있어서 생물이 살아.",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "에헴, 해왕성은 태양에서 가장 먼 행성이야.",
+        "source_ids": [
+          "C10"
+        ]
+      }
+    ],
+    "source_refs": [
+      "수성은 태양계 행성 중 가장 작다.",
+      "지구에는 물과 공기가 있어 생물이 살고 있다.",
+      "해왕성은 태양에서 가장 먼 행성이다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 의심하는 것도 좋지만, 확인해서 맞으면 믿어도 돼.",
+    "reason_options": []
+  },
+  {
+    "round_id": "solar-low-015",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "책에서 봤는데, 태양은 스스로 빛을 내는 별이래.",
+        "source_ids": [
+          "B01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "행성은 태양 주위를 도는 둥근 천체야.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "지구는 태양 주위를 1년에 한 바퀴 돌아.",
+        "source_ids": [
+          "D06"
+        ]
+      }
+    ],
+    "source_refs": [
+      "행성은 태양 주위를 도는 둥근 천체이다.",
+      "태양은 스스로 빛을 내는 별이다.",
+      "지구는 태양 주위를 1년에 한 바퀴 돈다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 태양이 별이라는 말도 교과서에 나오는 사실이야.",
+    "reason_options": []
+  }
+]
