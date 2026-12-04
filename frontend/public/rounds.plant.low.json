@@ -1,0 +1,436 @@
+[
+  {
+    "round_id": "plant-low-001",
+    "unit": "plant",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "강낭콩 씨가 싹 트면 뿌리가 먼저 나와.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "소나무는 겨울에도 잎이 푸르러.",
+        "source_ids": [
+          "D03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "강낭콩은 10년 동안 사는 식물이야.",
+        "source_ids": [
+          "B02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "강낭콩 씨가 싹 트면 뿌리가 먼저 나온다.",
+      "강낭콩은 한 해 동안 한살이를 거치는 한해살이 식물이다.",
+      "소나무는 겨울에도 잎이 푸르다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L1",
+    "correct_text": "강낭콩은 한 해 동안 한살이를 거치는 한해살이 식물이야.",
+    "explanation": "강낭콩은 한 해 동안 한살이를 마쳐. 10년은 그럴듯하게 지어낸 숫자야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "강낭콩은 한해살이라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "강낭콩은 백 년을 사는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "강낭콩은 나무인 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "plant-low-002",
+    "unit": "plant",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "TV에서 봤는데, 씨가 싹 트려면 물이 전혀 필요 없대.",
+        "source_ids": [
+          "A01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "꽃이 진 자리에 열매가 생겨.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "연꽃은 물에 사는 식물이야.",
+        "source_ids": [
+          "D01"
+        ]
+      }
+    ],
+    "source_refs": [
+      "씨가 싹 트려면 알맞은 양의 물과 알맞은 온도가 필요하다.",
+      "꽃이 진 자리에 열매가 생기고, 열매 속에 씨가 들어 있다.",
+      "연꽃과 부레옥잠은 물에 사는 식물이다."
+    ],
+    "lie_index": 0,
+    "lie_type": "L2",
+    "correct_text": "씨가 싹 트려면 알맞은 양의 물이 필요해.",
+    "explanation": "씨가 싹 트려면 물과 알맞은 온도가 필요해. TV에서 봤다는 말보다 교과서 내용이 중요해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "싹 트는 데 물이 필요한 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "싹 트는 데 흙만 필요한 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "씨는 물을 싫어하는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "plant-low-003",
+    "unit": "plant",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "뿌리는 땅속의 물을 흡수해.",
+        "source_ids": [
+          "C01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "이건 100% 확실해. 씨는 모두 크기와 모양이 똑같아.",
+        "source_ids": [
+          "A04"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "에헴, 사과나무는 여러 해 동안 살아.",
+        "source_ids": [
+          "B03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "씨의 크기와 모양은 식물마다 다르다.",
+      "사과나무와 감나무는 여러 해 동안 사는 여러해살이 식물이다.",
+      "뿌리는 땅속의 물을 흡수하고 식물을 지지한다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L4",
+    "correct_text": "씨의 크기와 모양은 식물마다 달라.",
+    "explanation": "씨의 크기와 모양은 식물마다 달라. 100% 확실하다는 말에 속지 마.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "씨 모양이 식물마다 다른 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "씨는 모두 동그란 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "씨는 모두 검은색이라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "plant-low-004",
+    "unit": "plant",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 소나무는 겨울에도 잎이 푸르러.",
+        "source_ids": [
+          "D03"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "잎은 햇빛을 받아 양분을 만들어.",
+        "source_ids": [
+          "C03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "꽃이 진 자리에 열매가 생기고, 열매 속엔 돌이 있어.",
+        "source_ids": [
+          "B04"
+        ]
+      }
+    ],
+    "source_refs": [
+      "꽃이 진 자리에 열매가 생기고, 열매 속에 씨가 들어 있다.",
+      "잎은 햇빛을 받아 양분을 만든다.",
+      "소나무는 겨울에도 잎이 푸르다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L3",
+    "correct_text": "꽃이 진 자리에 열매가 생기고, 열매 속에는 씨가 들어 있어.",
+    "explanation": "꽃이 진 자리에 열매가 생기는 건 맞아. 하지만 열매 속에는 돌이 아니라 씨가 들어 있어.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "열매 속에 씨가 있는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "열매 속에 물만 있는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "꽃이 열매 속에 있는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "plant-low-005",
+    "unit": "plant",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "부레옥잠은 물에 떠서 살아.",
+        "source_ids": [
+          "D02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "식물 박사님이 그러는데, 선인장 가시는 줄기가 변한 거래.",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "줄기는 물이 이동하는 통로야.",
+        "source_ids": [
+          "C02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "줄기는 물이 이동하는 통로이다.",
+      "선인장은 굵은 줄기에 물을 저장하고, 가시는 잎이 변한 것이다.",
+      "부레옥잠은 잎자루에 공기주머니가 있어 물에 떠서 산다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L2",
+    "correct_text": "선인장 가시는 잎이 변한 거야.",
+    "explanation": "선인장 가시는 잎이 변한 거고, 물은 굵은 줄기에 저장해. 박사님 말이라도 교과서로 확인해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "가시는 잎이 변한 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "가시는 뿌리가 변한 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "가시는 꽃이 변한 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "plant-low-006",
+    "unit": "plant",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "강낭콩은 한해살이 식물이야.",
+        "source_ids": [
+          "B02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "연꽃은 물에 사는 식물이야.",
+        "source_ids": [
+          "D01"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "뿌리는 물을 흡수하고, 햇빛을 받아 양분도 만들어.",
+        "source_ids": [
+          "C01",
+          "C03"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "감나무는 여러 해 동안 살아.",
+        "source_ids": [
+          "B03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "강낭콩은 한 해 동안 한살이를 거치는 한해살이 식물이다.",
+      "사과나무와 감나무는 여러 해 동안 사는 여러해살이 식물이다.",
+      "뿌리는 땅속의 물을 흡수하고 식물을 지지한다.",
+      "잎은 햇빛을 받아 양분을 만든다.",
+      "연꽃과 부레옥잠은 물에 사는 식물이다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L3",
+    "correct_text": "뿌리는 물을 흡수하고, 양분은 잎이 햇빛을 받아 만들어.",
+    "explanation": "뿌리가 물을 흡수하는 건 맞지만, 햇빛으로 양분을 만드는 곳은 잎이야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "양분은 잎에서 만드는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "양분은 꽃에서 만드는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "뿌리는 물을 안 먹는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "plant-low-007",
+    "unit": "plant",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "꽃이 진 자리에 열매가 생겨.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "씨가 싹 트려면 알맞은 온도가 필요해.",
+        "source_ids": [
+          "A01"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "선인장은 굵은 줄기에 물을 저장해.",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "모든 나무는 겨울에 잎이 다 떨어져. 절대 틀림없어.",
+        "source_ids": [
+          "D03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "씨가 싹 트려면 알맞은 양의 물과 알맞은 온도가 필요하다.",
+      "꽃이 진 자리에 열매가 생기고, 열매 속에 씨가 들어 있다.",
+      "선인장은 굵은 줄기에 물을 저장하고, 가시는 잎이 변한 것이다.",
+      "소나무는 겨울에도 잎이 푸르다."
+    ],
+    "lie_index": 3,
+    "lie_type": "L4",
+    "correct_text": "소나무처럼 겨울에도 잎이 푸른 나무가 있어.",
+    "explanation": "소나무는 겨울에도 잎이 푸르러. '모든'이나 '절대'라는 말이 나오면 다시 확인해 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "소나무는 겨울에도 푸른 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "소나무는 풀인 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "나무는 잎이 없는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "plant-low-008",
+    "unit": "plant",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "이건 100% 확실해. 연꽃은 물에 사는 식물이야.",
+        "source_ids": [
+          "D01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "강낭콩 씨가 싹 트면 뿌리가 먼저 나와.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "식물 박사님이 그러는데, 줄기는 물이 지나가는 길이래.",
+        "source_ids": [
+          "C02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "강낭콩 씨가 싹 트면 뿌리가 먼저 나온다.",
+      "줄기는 물이 이동하는 통로이다.",
+      "연꽃과 부레옥잠은 물에 사는 식물이다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 박사님이나 100% 확실하다는 말이 붙어도, 교과서와 같으면 믿어도 돼.",
+    "reason_options": []
+  }
+]

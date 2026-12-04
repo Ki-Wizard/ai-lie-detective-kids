@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api } from '../lib/api'
+import { unitName } from '../lib/units'
 import { LIE_TYPES, type LieType, type Report } from '../lib/types'
 
 // F-10 S6 부모 리포트: 유형별 정답률, 확인 후 판단한 비율 (P1). 여러 날 추이(F-11)는 P2.
@@ -18,7 +19,7 @@ const PARENT_TIP: Record<LieType | 'none', string> = {
 
 const pct = (v: number | null) => (v === null ? '-' : `${Math.round(v * 100)}%`)
 
-export function ReportScreen({ sessionId, onBack }: { sessionId: string; onBack: () => void }) {
+export function ReportScreen({ sessionId, unit, onBack }: { sessionId: string; unit: string; onBack: () => void }) {
   const [report, setReport] = useState<Report | null>(null)
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export function ReportScreen({ sessionId, onBack }: { sessionId: string; onBack:
         </button>
         <h1 className="text-2xl font-extrabold">{report.nickname}의 수사 기록</h1>
         <span className="ml-auto text-base font-bold text-sub">
-          {new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })}, 태양계 단원 {report.total_rounds}라운드
+          {new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })}, {unitName(unit)} 단원 {report.total_rounds}라운드
         </span>
       </header>
 

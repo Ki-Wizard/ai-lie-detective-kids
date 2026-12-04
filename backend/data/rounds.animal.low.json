@@ -1,0 +1,434 @@
+[
+  {
+    "round_id": "animal-low-001",
+    "unit": "animal",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "개미는 곤충이야.",
+        "source_ids": [
+          "A05"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "곤충은 다리가 10개야.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "물고기는 아가미로 숨을 쉬어.",
+        "source_ids": [
+          "B01"
+        ]
+      }
+    ],
+    "source_refs": [
+      "곤충은 다리가 세 쌍, 모두 6개이다.",
+      "개미, 벌, 나비, 잠자리는 곤충이다.",
+      "물고기는 아가미로 숨을 쉰다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L1",
+    "correct_text": "곤충은 다리가 6개야.",
+    "explanation": "곤충은 다리가 세 쌍, 모두 6개야. 숫자가 나오면 교과서에서 꼭 세어 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "곤충 다리는 6개라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "곤충 다리는 8개라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "곤충은 다리가 없는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-low-002",
+    "unit": "animal",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "동물 박사님이 그러는데, 펭귄은 하늘을 날 수 있대.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "오리는 발에 물갈퀴가 있어.",
+        "source_ids": [
+          "B07"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "토끼는 주로 풀을 먹어.",
+        "source_ids": [
+          "D01"
+        ]
+      }
+    ],
+    "source_refs": [
+      "펭귄은 날개가 있지만 날지 못한다.",
+      "오리는 발에 물갈퀴가 있어 헤엄을 잘 친다.",
+      "토끼와 소는 주로 풀을 먹는다."
+    ],
+    "lie_index": 0,
+    "lie_type": "L2",
+    "correct_text": "펭귄은 날개가 있지만 날지 못해.",
+    "explanation": "펭귄은 날개가 있어도 날지 못해. 박사님이 말했다는 것보다 내용이 맞는지가 중요해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "펭귄은 날지 못하는 새라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "펭귄은 날개가 없는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "펭귄은 물고기인 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-low-003",
+    "unit": "animal",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "개구리는 올챙이였을 때가 있어.",
+        "source_ids": [
+          "C04"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "고래는 새끼를 낳아 젖을 먹여.",
+        "source_ids": [
+          "B03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "이건 100% 확실해. 거미는 곤충이야.",
+        "source_ids": [
+          "A04"
+        ]
+      }
+    ],
+    "source_refs": [
+      "거미는 다리가 8개이므로 곤충이 아니다.",
+      "고래는 새끼를 낳아 젖을 먹여 키운다.",
+      "개구리는 알, 올챙이, 개구리의 순서로 자란다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L4",
+    "correct_text": "거미는 다리가 8개라서 곤충이 아니야.",
+    "explanation": "거미는 다리가 8개라서 곤충이 아니야. 100% 확실하다는 말에 속지 마.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "거미 다리는 8개라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "거미 다리는 6개라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "거미는 날개가 있는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-low-004",
+    "unit": "animal",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 오리는 헤엄을 잘 쳐.",
+        "source_ids": [
+          "B07"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "고래는 물속에 살고, 아가미로 숨을 쉬어.",
+        "source_ids": [
+          "B02"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "사자는 다른 동물을 잡아먹어.",
+        "source_ids": [
+          "D02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "고래는 물속에 살지만 폐로 숨을 쉰다.",
+      "오리는 발에 물갈퀴가 있어 헤엄을 잘 친다.",
+      "사자와 호랑이는 주로 다른 동물을 잡아먹는다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L3",
+    "correct_text": "고래는 물속에 살지만, 폐로 숨을 쉬어.",
+    "explanation": "고래가 물속에 사는 건 맞지만, 숨은 폐로 쉬어. 그래서 물 위로 올라와 숨을 쉬어.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "고래는 폐로 숨 쉬는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "고래는 물고기인 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "고래는 땅에 사는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-low-005",
+    "unit": "animal",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "나비는 곤충이야.",
+        "source_ids": [
+          "A05"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "북극곰은 털이 두꺼워서 추위를 잘 견뎌.",
+        "source_ids": [
+          "B06"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "배추흰나비 애벌레는 허물을 10번 벗어.",
+        "source_ids": [
+          "C02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "개미, 벌, 나비, 잠자리는 곤충이다.",
+      "북극곰은 두꺼운 털과 지방층이 있어 추운 곳에서 살 수 있다.",
+      "배추흰나비 애벌레는 허물을 4번 벗으며 자란다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L1",
+    "correct_text": "배추흰나비 애벌레는 허물을 4번 벗어.",
+    "explanation": "배추흰나비 애벌레는 허물을 4번 벗고 자라. 10번은 지어낸 숫자야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "허물을 4번 벗는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "허물을 안 벗는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "허물을 1번 벗는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-low-006",
+    "unit": "animal",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 토끼는 주로 풀을 먹어.",
+        "source_ids": [
+          "D01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "물고기는 아가미로 숨을 쉬어.",
+        "source_ids": [
+          "B01"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "박쥐는 날 수 있고, 알을 낳는 새야.",
+        "source_ids": [
+          "D03"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "개미는 곤충이야.",
+        "source_ids": [
+          "A05"
+        ]
+      }
+    ],
+    "source_refs": [
+      "개미, 벌, 나비, 잠자리는 곤충이다.",
+      "물고기는 아가미로 숨을 쉰다.",
+      "토끼와 소는 주로 풀을 먹는다.",
+      "박쥐는 날 수 있지만 새가 아니라 새끼를 낳는 동물이다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L3",
+    "correct_text": "박쥐는 날 수 있지만, 새끼를 낳는 동물이야.",
+    "explanation": "박쥐가 나는 건 맞지만 새가 아니야. 새끼를 낳아 키워. 앞부분이 맞으면 뒷부분도 믿기 쉬워.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "박쥐는 새끼를 낳는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "박쥐는 날지 못하는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "박쥐는 곤충인 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-low-007",
+    "unit": "animal",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "오리는 발에 물갈퀴가 있어.",
+        "source_ids": [
+          "B07"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "소는 주로 풀을 먹어.",
+        "source_ids": [
+          "D01"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "개구리는 알, 올챙이, 개구리 순서로 자라.",
+        "source_ids": [
+          "C04"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "동물은 모두 알을 낳아. 절대 틀림없어.",
+        "source_ids": [
+          "C07"
+        ]
+      }
+    ],
+    "source_refs": [
+      "오리는 발에 물갈퀴가 있어 헤엄을 잘 친다.",
+      "개구리는 알, 올챙이, 개구리의 순서로 자란다.",
+      "소, 개, 고양이처럼 새끼를 낳는 동물은 어미가 젖을 먹여 키운다.",
+      "토끼와 소는 주로 풀을 먹는다."
+    ],
+    "lie_index": 3,
+    "lie_type": "L4",
+    "correct_text": "소, 개, 고양이처럼 새끼를 낳는 동물도 있어.",
+    "explanation": "소, 개, 고양이는 새끼를 낳아 젖을 먹여 키워. '모두'라는 말이 나오면 한 번 더 의심해 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "개는 새끼를 낳는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "닭은 새끼를 낳는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "동물은 알을 안 낳는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-low-008",
+    "unit": "animal",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "동물 박사님이 그러는데, 펭귄은 날지 못한대.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "이건 100% 확실해. 개미는 곤충이야.",
+        "source_ids": [
+          "A05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "올챙이는 자라서 개구리가 돼.",
+        "source_ids": [
+          "C04"
+        ]
+      }
+    ],
+    "source_refs": [
+      "개미, 벌, 나비, 잠자리는 곤충이다.",
+      "펭귄은 날개가 있지만 날지 못한다.",
+      "개구리는 알, 올챙이, 개구리의 순서로 자란다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 박사님이나 확실하다는 말이 붙어도, 교과서와 같으면 믿어도 돼.",
+    "reason_options": []
+  }
+]

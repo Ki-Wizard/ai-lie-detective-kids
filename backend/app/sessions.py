@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Json, TypeAdapter
 
 from app.answers import AnswerInput, AnswerResult, Points, RecordedAnswer, grade_answer
-from app.models import Level, PlayRound, Text
+from app.models import Level, PlayRound, Text, Unit
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -25,6 +25,7 @@ class StartSession(BaseModel, frozen=True, extra="forbid"):
 
     nickname: Text
     level: Level = "high"
+    unit: Unit = "solar"
 
 
 class SessionCreated(BaseModel, frozen=True):

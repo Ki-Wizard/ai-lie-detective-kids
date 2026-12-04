@@ -8,6 +8,7 @@ import { Flash } from '../components/Flash'
 import { Robot, SpeechBubble } from '../components/Robot'
 import { needsReason } from '../lib/scoring'
 import { buildTextbookPage } from '../lib/textbook'
+import { unitName } from '../lib/units'
 import { isMuted, setMuted, speak, stopSpeaking } from '../lib/tts'
 import type { AnswerInput, Round } from '../lib/types'
 
@@ -46,7 +47,7 @@ export function RoundScreen({ round, index, count, score, confidence, onAnswer }
   const lieCardRef = useRef<HTMLDivElement>(null)
 
   const reasons = useMemo(() => [...round.reason_options].sort(() => Math.random() - 0.5), [round])
-  const textbook = useMemo(() => buildTextbookPage(round.source_refs), [round])
+  const textbook = useMemo(() => buildTextbookPage(round.source_refs, round.unit), [round])
   const lieSentence = round.sentences.find((s) => s.idx === round.lie_index)
 
   // 문장을 하나씩 등장시키며 읽어준다
@@ -322,13 +323,13 @@ export function RoundScreen({ round, index, count, score, confidence, onAnswer }
         <div className="fixed inset-0 z-10 flex justify-end bg-ink/30" onClick={() => setPanelOpen(false)}>
           <div className="rise flex h-full w-[460px] flex-col bg-[#fffdf8] shadow-[-6px_0_0_rgba(31,36,48,0.08)]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b border-line px-8 py-4 text-sm font-bold text-sub">
-              <span>과학 · 태양계와 별</span>
+              <span>과학 · {unitName(round.unit)}</span>
               <button className="flex h-10 w-10 items-center justify-center rounded-full text-sub hover:bg-bg" onClick={() => setPanelOpen(false)} aria-label="닫기">
                 <X size={22} />
               </button>
             </div>
             <div className="flex-1 overflow-auto px-8 pt-6">
-              <h2 className="text-[26px] font-extrabold">태양계와 별</h2>
+              <h2 className="text-[26px] font-extrabold">{unitName(round.unit)}</h2>
               <p className="mt-1 text-base text-sub">척척박사가 한 말이 여기 있는지 찾아봐. 상관없는 내용도 섞여 있어!</p>
               <div className="mt-5 flex flex-col gap-4 text-xl leading-[1.9]">
                 {textbook.map((t) => (

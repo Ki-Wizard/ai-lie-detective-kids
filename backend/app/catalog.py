@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Final, Self
 
 from pydantic import TypeAdapter
 
-from app.models import AuthoredRound, Difficulty, RoundDataError
+from app.models import AuthoredRound, Difficulty, RoundDataError, Unit
 from app.sources import check_sources, read_sources
 
 if TYPE_CHECKING:
@@ -31,13 +31,16 @@ class RoundCatalog:
     truths: tuple[AuthoredRound, ...]
 
     @classmethod
-    def load(cls, path: Path, *, reviewed: bool = False) -> Self:
+    def load(cls, path: Path, *, reviewed: bool = False, unit: Unit = "solar") -> Self:
         """Reject inconsistent or unplayable catalogs before serving requests."""
         rounds = ROUND_FILE.validate_json(path.read_bytes())
         if len({item.round_id for item in rounds}) != len(rounds):
             msg = f"{path.name}: round_id values must be unique"
             raise RoundDataError(msg)
-        facts = read_sources()
+        if any(item.unit != unit for item in rounds):
+            msg = f"{path.name}: every round must belong to unit {unit}"
+            raise RoundDataError(msg)
+        facts = read_sources(unit)
         for item in rounds:
             check_sources(item, facts)
 

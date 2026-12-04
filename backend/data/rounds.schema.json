@@ -39,7 +39,13 @@
           "type": "string"
         },
         "unit": {
-          "const": "solar",
+          "enum": [
+            "solar",
+            "animal",
+            "plant",
+            "water",
+            "body"
+          ],
           "title": "Unit",
           "type": "string"
         },
