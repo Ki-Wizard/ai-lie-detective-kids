@@ -88,6 +88,70 @@ def test_catalog_that_cannot_fill_five_slots_fails_before_serving(
         _ = create_app(path)
 
 
+@pytest.fixture
+def reviewed_bank(samples: list[AuthoredRound]) -> list[AuthoredRound]:
+    return [
+        item.model_copy(update={"round_id": f"{item.round_id}-{i}"})
+        for item in samples
+        for i in range(3)
+    ]
+
+
+def test_reviewed_catalog_keeps_the_five_round_draw(
+    tmp_path: Path, reviewed_bank: list[AuthoredRound]
+) -> None:
+    catalog = RoundCatalog.load(write_catalog(tmp_path, reviewed_bank), reviewed=True)
+    assert {level: len(group) for level, group in catalog.lies.items()} == {
+        "easy": 6,
+        "normal": 3,
+        "hard": 3,
+    }
+    assert len(catalog.truths) == 3
+    drawn = catalog.draw(Random(1))
+    assert [r.difficulty for r in drawn] == ["easy", "easy", "normal", "normal", "hard"]
+    assert sum(r.lie_index is None for r in drawn) == 1
+
+
+def test_full_catalog_rejects_former_five_four_three_split(
+    tmp_path: Path, reviewed_bank: list[AuthoredRound]
+) -> None:
+    i = next(i for i, item in enumerate(reviewed_bank) if item.difficulty == "easy")
+    reviewed_bank[i] = reviewed_bank[i].model_copy(update={"difficulty": "normal"})
+    with pytest.raises(RoundDataError, match=r"got.*'easy': 5, 'normal': 4"):
+        _ = create_app(write_catalog(tmp_path, reviewed_bank))
+
+
+def test_true_rounds_are_a_separate_quota(
+    tmp_path: Path, reviewed_bank: list[AuthoredRound]
+) -> None:
+    i = next(i for i, item in enumerate(reviewed_bank) if item.lie_index is None)
+    normal_lie = next(
+        item for item in reviewed_bank if item.difficulty == "normal" and item.lie_index is not None
+    )
+    reviewed_bank[i] = normal_lie.model_copy(update={"round_id": "extra-normal-lie"})
+    with pytest.raises(RoundDataError, match="2 all-true normal"):
+        _ = RoundCatalog.load(write_catalog(tmp_path, reviewed_bank))
+
+
+@pytest.mark.parametrize("size", [5, 14, 16])
+def test_reviewed_file_requires_exactly_fifteen(
+    tmp_path: Path, reviewed_bank: list[AuthoredRound], size: int
+) -> None:
+    extended = [*reviewed_bank, reviewed_bank[0].model_copy(update={"round_id": "extra"})]
+    with pytest.raises(RoundDataError, match="needs 15 rounds"):
+        _ = RoundCatalog.load(write_catalog(tmp_path, extended[:size]), reviewed=True)
+
+
+def test_api_requires_a_full_catalog_at_the_delivery_path(
+    tmp_path: Path, samples: list[AuthoredRound], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = write_catalog(tmp_path, samples)
+    monkeypatch.setattr("app.main.REVIEWED_FILE", path.resolve())
+
+    with pytest.raises(RoundDataError, match="needs 15 rounds"):
+        _ = create_app(path)
+
+
 @pytest.mark.parametrize(
     ("patch", "field"),
     [

@@ -19,6 +19,7 @@ from app.reports import SessionReport
 from app.sessions import SessionCreated, SessionState, SessionStore, StartSession
 
 SAMPLE_FILE: Final = Path(__file__).resolve().parents[1] / "data" / "rounds.sample.json"
+REVIEWED_FILE: Final = SAMPLE_FILE.with_name("rounds.json")
 DEFAULT_DB: Final = SAMPLE_FILE.with_name("sessions.sqlite3")
 SESSION_COOKIE: Final = "game_session"
 
@@ -33,7 +34,7 @@ class RoundQuery(BaseModel, frozen=True):
 
 def create_app(rounds_file: Path, session_db: Path = DEFAULT_DB) -> FastAPI:
     """Build the API with the selected catalog and persistent session store."""
-    catalog = RoundCatalog.load(rounds_file)
+    catalog = RoundCatalog.load(rounds_file, reviewed=rounds_file.resolve() == REVIEWED_FILE)
     sessions = SessionStore(session_db)
 
     @asynccontextmanager
