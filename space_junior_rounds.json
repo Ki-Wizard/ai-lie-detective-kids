@@ -1,0 +1,193 @@
+[
+  {
+    "round_id": "junior-001",
+    "unit": "space_junior",
+    "grade_band": "1-3",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 지구는 공처럼 둥글어.",
+        "source_ids": [
+          "A01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "지구의 달은 두 개야.",
+        "source_ids": [
+          "A04"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "우주에서 보면 지구에 하얀 구름이 보여.",
+        "source_ids": [
+          "A03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "지구는 공처럼 둥글다.",
+      "우주에서 본 지구에는 하얀 구름이 보인다.",
+      "지구의 달은 한 개다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L1",
+    "correct_text": "지구의 달은 한 개야.",
+    "explanation": "로봇이 아는 척했어. 사진을 보면 지구의 달은 한 개야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "달은 밤에만 보이는 별이라서",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "지구의 달은 하나라서",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "두 개는 너무 많은 숫자라서",
+        "correct": false
+      }
+    ],
+    "image_cards": [
+      {
+        "source_id": "A01",
+        "file": "images/space_junior/A01.jpg"
+      },
+      {
+        "source_id": "A03",
+        "file": "images/space_junior/A03.jpg"
+      },
+      {
+        "source_id": "A04",
+        "file": "images/space_junior/A04.jpg"
+      }
+    ]
+  },
+  {
+    "round_id": "junior-002",
+    "unit": "space_junior",
+    "grade_band": "1-3",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "이건 확실해. 지구는 땅보다 바다가 더 넓어.",
+        "source_ids": [
+          "A02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "우주비행사는 우주에 나갈 때 헬멧을 써.",
+        "source_ids": [
+          "C01"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "에헴, 사람은 달에 가 본 적이 있어.",
+        "source_ids": [
+          "B02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "지구 표면은 땅보다 바다가 더 넓다.",
+      "사람은 우주선을 타고 달에 가 본 적이 있다.",
+      "우주비행사는 우주에 나갈 때 우주복과 헬멧을 입는다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 놀라운 말도 사진으로 확인하면 믿을 수 있어.",
+    "reason_options": [],
+    "image_cards": [
+      {
+        "source_id": "A02",
+        "file": "images/space_junior/A02.jpg"
+      },
+      {
+        "source_id": "B02",
+        "file": "images/space_junior/B02.jpg"
+      },
+      {
+        "source_id": "C01",
+        "file": "images/space_junior/C01.jpg"
+      }
+    ]
+  },
+  {
+    "round_id": "junior-003",
+    "unit": "space_junior",
+    "grade_band": "1-3",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "로켓은 불꽃을 뿜으며 하늘로 올라가.",
+        "source_ids": [
+          "C02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "이건 확실해. 우주에서 보면 지구는 파랗게 보여.",
+        "source_ids": [
+          "A05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "달은 거울처럼 매끈매끈해. 절대 틀림없어.",
+        "source_ids": [
+          "B01"
+        ]
+      }
+    ],
+    "source_refs": [
+      "우주에서 본 지구는 파랗게 보인다.",
+      "달에는 움푹 파인 구덩이가 많다.",
+      "로켓은 불꽃을 뿜으며 하늘로 올라간다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L4",
+    "correct_text": "달에는 움푹 파인 구덩이가 아주 많아.",
+    "explanation": "절대라고 말해도 틀릴 수 있어. 사진을 보면 달에는 구덩이가 아주 많아.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "절대라는 말은 다 거짓이라서",
+        "correct": false
+      },
+      {
+        "id": "b",
+        "text": "달은 물로 덮인 곳이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "사진 속 달은 구덩이투성이라서",
+        "correct": true
+      }
+    ],
+    "image_cards": [
+      {
+        "source_id": "A05",
+        "file": "images/space_junior/A05.jpg"
+      },
+      {
+        "source_id": "B01",
+        "file": "images/space_junior/B01.jpg"
+      },
+      {
+        "source_id": "C02",
+        "file": "images/space_junior/C02.jpg"
+      }
+    ]
+  }
+]
