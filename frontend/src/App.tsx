@@ -1,0 +1,96 @@
+import { useState } from 'react'
+import { api } from './lib/api'
+import { unlockTts } from './lib/tts'
+import { unlockSfx } from './lib/sfx'
+import type { AnswerInput, AnswerResult, Round } from './lib/types'
+import { StartScreen } from './screens/StartScreen'
+import { RoundScreen } from './screens/RoundScreen'
+import { RevealScreen } from './screens/RevealScreen'
+import { ResultScreen } from './screens/ResultScreen'
+import { ReportScreen } from './screens/ReportScreen'
+import { UnitScreen } from './screens/UnitScreen'
+
+// URL 라우터 대신 상태 기반 화면 전환.
+// S3 → S4(정답 공개)를 건너뛸 수 있는 경로 자체가 없도록 하기 위함 (명세: S4는 절대 생략 불가).
+type Phase = 'start' | 'units' | 'loading' | 'round' | 'reveal' | 'result' | 'report'
+
+export interface RoundRecord {
+  round: Round
+  input: AnswerInput
+  result: AnswerResult
+}
+
+export default function App() {
+  const [phase, setPhase] = useState<Phase>('start')
+  const [nickname, setNickname] = useState('')
+  const [sessionId, setSessionId] = useState('')
+  const [rounds, setRounds] = useState<Round[]>([])
+  const [idx, setIdx] = useState(0)
+  const [records, setRecords] = useState<RoundRecord[]>([])
+  const [error, setError] = useState('')
+
+  function start(name: string) {
+    unlockTts() // 탭 이벤트 안에서 호출해야 iPad에서 TTS가 풀린다
+    unlockSfx()
+    setNickname(name)
+    setError('')
+    setPhase('units')
+  }
+
+  async function pickUnit(unit: string) {
+    unlockTts()
+    setPhase('loading')
+    try {
+      const { session_id } = await api.createSession(nickname)
+      const rs = await api.getRounds(session_id, unit, 5)
+      setSessionId(session_id)
+      setRounds(rs)
+      setIdx(0)
+      setRecords([])
+      setPhase('round')
+    } catch (e) {
+      console.error(e)
+      setError('라운드를 불러오지 못했어요. 다시 눌러 주세요.')
+      setPhase('start')
+    }
+  }
+
+  async function answer(input: AnswerInput) {
+    const round = rounds[idx]
+    const result = await api.submitAnswer(sessionId, round, input)
+    setRecords((rs) => rs.some((r) => r.round.round_id === round.round_id) ? rs : [...rs, { round, input, result }])
+    setPhase('reveal')
+  }
+
+  function next() {
+    if (idx + 1 >= rounds.length) setPhase('result')
+    else {
+      setIdx(idx + 1)
+      setPhase('round')
+    }
+  }
+
+  const total = records.reduce((t, r) => t + r.result.round_score, 0)
+
+  return (
+    <div className="relative h-full">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1280px] flex-col p-6">
+        {phase === 'start' && <StartScreen onStart={start} error={error} />}
+        {phase === 'units' && <UnitScreen nickname={nickname} onPick={pickUnit} />}
+        {phase === 'loading' && (
+          <div className="m-auto text-xl font-semibold text-sub">척척박사가 준비하고 있어요...</div>
+        )}
+        {phase === 'round' && (
+          <RoundScreen key={rounds[idx].round_id} round={rounds[idx]} index={idx} count={rounds.length} score={total} onAnswer={answer} />
+        )}
+        {phase === 'reveal' && (
+          <RevealScreen record={records[records.length - 1]} isLast={idx + 1 >= rounds.length} total={total} onNext={next} />
+        )}
+        {phase === 'result' && (
+          <ResultScreen nickname={nickname} records={records} onRestart={() => setPhase('units')} onReport={() => setPhase('report')} />
+        )}
+        {phase === 'report' && <ReportScreen sessionId={sessionId} onBack={() => setPhase('result')} />}
+      </div>
+    </div>
+  )
+}

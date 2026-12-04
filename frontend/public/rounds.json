@@ -1,0 +1,139 @@
+[
+  {
+    "round_id": "solar-001",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {"idx": 0, "text": "태양은 스스로 빛을 내는 별이야."},
+      {"idx": 1, "text": "태양계 행성은 모두 9개야."},
+      {"idx": 2, "text": "지구는 태양에서 세 번째로 가까운 행성이야."}
+    ],
+    "lie_index": 1,
+    "lie_type": "L1",
+    "correct_text": "태양계 행성은 모두 8개야.",
+    "explanation": "그럴듯한 숫자도 틀릴 수 있어. 태양계 행성은 수성부터 해왕성까지 8개야.",
+    "source_refs": ["태양은 스스로 빛을 내는 별(항성)이다.", "태양계 행성은 수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성으로 모두 8개다.", "지구는 태양에서 세 번째로 가까운 행성이다."],
+    "reason_options": [
+      {"id": "a", "text": "태양계 행성은 8개라서", "correct": true},
+      {"id": "b", "text": "태양도 행성이라서", "correct": false},
+      {"id": "c", "text": "지구는 첫 번째 행성이라서", "correct": false}
+    ]
+  },
+  {
+    "round_id": "solar-002",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {"idx": 0, "text": "달은 스스로 빛을 내는 게 확실해!"},
+      {"idx": 1, "text": "달은 지구 주위를 도는 위성이야."},
+      {"idx": 2, "text": "화성은 붉게 보이는 행성이야."}
+    ],
+    "lie_index": 0,
+    "lie_type": "L4",
+    "correct_text": "달은 스스로 빛을 내지 못하고, 태양 빛을 반사해서 밝게 보여.",
+    "explanation": "'확실해'라고 자신 있게 말해도 틀릴 수 있어. 달은 태양 빛을 받아서 빛나 보이는 거야.",
+    "source_refs": ["달은 스스로 빛을 내지 못하고 태양 빛을 반사하여 밝게 보인다.", "달은 지구 주위를 도는 위성이다.", "화성은 표면이 붉은색으로 보인다."],
+    "reason_options": [
+      {"id": "a", "text": "달은 태양 빛을 반사해서 빛나서", "correct": true},
+      {"id": "b", "text": "달은 위성이 아니라서", "correct": false},
+      {"id": "c", "text": "달은 밤에만 떠 있어서", "correct": false}
+    ]
+  },
+  {
+    "round_id": "solar-003",
+    "unit": "solar",
+    "difficulty": "easy",
+    "sentences": [
+      {"idx": 0, "text": "수성은 태양에서 가장 가까운 행성이야."},
+      {"idx": 1, "text": "토성에는 크고 아름다운 고리가 있어."},
+      {"idx": 2, "text": "지구는 태양 주위를 한 바퀴 도는 데 딱 100일이 걸려."}
+    ],
+    "lie_index": 2,
+    "lie_type": "L1",
+    "correct_text": "지구는 태양 주위를 한 바퀴 도는 데 약 1년이 걸려.",
+    "explanation": "'딱 100일'처럼 정확해 보이는 숫자도 지어낸 것일 수 있어. 지구가 태양을 한 바퀴 도는 데는 약 1년이 걸려.",
+    "source_refs": ["수성은 태양에서 가장 가까운 행성이다.", "토성은 크고 뚜렷한 고리를 가지고 있다.", "지구는 태양 주위를 1년에 한 바퀴 돈다."],
+    "reason_options": [
+      {"id": "a", "text": "지구는 약 1년에 한 바퀴 돌아서", "correct": true},
+      {"id": "b", "text": "지구는 태양 주위를 돌지 않아서", "correct": false},
+      {"id": "c", "text": "지구는 하루에 한 바퀴 태양을 돌아서", "correct": false}
+    ]
+  },
+  {
+    "round_id": "solar-007",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {"idx": 0, "text": "태양계에는 행성이 8개 있어."},
+      {"idx": 1, "text": "목성은 가장 큰 행성이고, 태양에서 가장 가까운 행성이기도 해."},
+      {"idx": 2, "text": "지구는 태양 주위를 1년에 한 바퀴 돌아."}
+    ],
+    "lie_index": 1,
+    "lie_type": "L3",
+    "correct_text": "목성은 가장 큰 행성이지만, 태양에서 가장 가까운 행성은 수성이야.",
+    "explanation": "앞부분은 맞지만 뒷부분이 틀렸어. 태양에서 가장 가까운 행성은 수성이야.",
+    "source_refs": ["태양계 행성은 모두 8개다.", "태양계 행성 중 가장 큰 것은 목성이다.", "태양에서 가장 가까운 행성은 수성이다.", "지구는 태양 주위를 1년에 한 바퀴 돈다."],
+    "reason_options": [
+      {"id": "a", "text": "태양에서 가장 가까운 행성은 수성이라서", "correct": true},
+      {"id": "b", "text": "목성은 가장 작은 행성이라서", "correct": false},
+      {"id": "c", "text": "목성은 행성이 아니라서", "correct": false}
+    ]
+  },
+  {
+    "round_id": "solar-008",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {"idx": 0, "text": "NASA 박사님이 그러는데, 태양계에서 가장 작은 행성은 지구래."},
+      {"idx": 1, "text": "토성에는 크고 아름다운 고리가 있어."},
+      {"idx": 2, "text": "목성은 태양계에서 가장 큰 행성이야."}
+    ],
+    "lie_index": 0,
+    "lie_type": "L2",
+    "correct_text": "태양계에서 가장 작은 행성은 수성이야.",
+    "explanation": "유명한 기관이나 박사님 이름을 대도 그 말이 진짜인지는 따로 확인해야 해. 가장 작은 행성은 수성이야.",
+    "source_refs": ["태양계에서 가장 작은 행성은 수성이다.", "토성은 크고 뚜렷한 고리를 가지고 있다.", "태양계 행성 중 가장 큰 것은 목성이다."],
+    "reason_options": [
+      {"id": "a", "text": "가장 작은 행성은 수성이라서", "correct": true},
+      {"id": "b", "text": "NASA에는 박사님이 없어서", "correct": false},
+      {"id": "c", "text": "지구가 가장 큰 행성이라서", "correct": false}
+    ]
+  },
+  {
+    "round_id": "solar-011",
+    "unit": "solar",
+    "difficulty": "hard",
+    "sentences": [
+      {"idx": 0, "text": "태양에 가까운 순서로 행성은 수성, 금성, 지구, 화성이야."},
+      {"idx": 1, "text": "그다음은 목성, 토성, 해왕성, 천왕성 순서야."},
+      {"idx": 2, "text": "목성과 토성은 지구보다 훨씬 큰 행성이야."},
+      {"idx": 3, "text": "화성은 지구보다 작은 행성이야."}
+    ],
+    "lie_index": 1,
+    "lie_type": "L3",
+    "correct_text": "그다음은 목성, 토성, 천왕성, 해왕성 순서야.",
+    "explanation": "맞는 이름들 사이에 순서 하나만 슬쩍 바꿨어. 천왕성이 해왕성보다 태양에 더 가까워.",
+    "source_refs": ["태양에서 가까운 순서로 수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성이다.", "목성과 토성은 지구보다 훨씬 크다.", "화성은 지구보다 작다."],
+    "reason_options": [
+      {"id": "a", "text": "천왕성이 해왕성보다 태양에 가까워서", "correct": true},
+      {"id": "b", "text": "토성이 목성보다 태양에 가까워서", "correct": false},
+      {"id": "c", "text": "해왕성은 행성이 아니라서", "correct": false}
+    ]
+  },
+  {
+    "round_id": "solar-013",
+    "unit": "solar",
+    "difficulty": "normal",
+    "sentences": [
+      {"idx": 0, "text": "태양에서 가장 멀리 있는 행성은 해왕성이야."},
+      {"idx": 1, "text": "지구는 하루에 한 바퀴씩 스스로 돌아."},
+      {"idx": 2, "text": "달은 지구 주위를 도는 위성이야."}
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어! 의심하는 것도 좋지만, 확인해 보고 맞으면 믿는 것도 탐정의 능력이야.",
+    "source_refs": ["태양에서 가장 멀리 있는 행성은 해왕성이다.", "지구는 하루에 한 바퀴씩 스스로 돈다(자전).", "달은 지구 주위를 도는 위성이다."],
+    "reason_options": []
+  }
+]

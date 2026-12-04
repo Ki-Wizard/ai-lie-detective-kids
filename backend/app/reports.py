@@ -31,9 +31,12 @@ class TypeResult(BaseModel, frozen=True):
 class SessionReport(BaseModel, frozen=True):
     """Aggregate only accepted answers against the rounds originally assigned."""
 
+    nickname: str
     total_rounds: int
     answered_rounds: int
+    correct_rounds: int
     source_checked_rounds: int
+    source_checked_correct_rounds: int
     by_type: dict[LieType, TypeResult]
 
     @computed_field
@@ -52,9 +55,16 @@ class SessionReport(BaseModel, frozen=True):
                 attempts[item.lie_type] += 1
                 correct[item.lie_type] += int(answer.grade.verdict_correct)
         return cls(
+            nickname=state.nickname,
             total_rounds=len(state.rounds),
             answered_rounds=len(state.answers),
+            correct_rounds=sum(answer.grade.verdict_correct for answer in state.answers),
             source_checked_rounds=sum(answer.submission.checked_source for answer in state.answers),
+            source_checked_correct_rounds=sum(
+                answer.grade.verdict_correct
+                for answer in state.answers
+                if answer.submission.checked_source
+            ),
             by_type={
                 kind: TypeResult(attempts=attempts[kind], correct=correct[kind])
                 for kind in LIE_TYPES

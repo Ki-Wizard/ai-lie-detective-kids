@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* 디자인 토큰: 따뜻한 종이색 바탕 + 잉크색 글씨. 강조색은 파랑 하나, 빨강/초록은 정답·오답에만, 노랑은 별·점수에만.
+   그라데이션, 보라색, 반짝이 장식, 유리 효과는 쓰지 않는다. */
+@theme {
+  --font-sans: "NanumSquareRound", "Pretendard Variable", Pretendard, system-ui, sans-serif;
+
+  --color-bg: #fbf7f0;
+  --color-ink: #1f2430;
+  --color-sub: #6f6a61;
+  --color-mute: #b9b2a6;
+  --color-line: #ebe4d7;
+
+  --color-brand: #2f6bed;
+  --color-brand-dark: #1f4fc0;
+  --color-brand-soft: #e7eefc;
+
+  --color-lie: #f04452;
+  --color-lie-dark: #c9303d;
+  --color-lie-soft: #ffeef0;
+  --color-truth: #03b26c;
+  --color-truth-soft: #e3f8ee;
+  --color-star: #ffc43d;
+  --color-star-dark: #e6a100;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  overflow: hidden;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+/* 버튼: 아래쪽 4px 두께로 살짝 눌리는 느낌만 */
+.btn {
+  --b: var(--color-brand);
+  --bd: var(--color-brand-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--b);
+  color: white;
+  font-weight: 800;
+  font-size: 1.25rem;
+  min-height: 3.75rem;
+  border-radius: 1.25rem;
+  padding: 0.9rem 1.75rem;
+  box-shadow: 0 5px 0 var(--bd);
+  transition: transform 80ms, box-shadow 80ms, opacity 150ms, background 150ms;
+  cursor: pointer;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--bd);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btn-lie { --b: var(--color-lie); --bd: var(--color-lie-dark); }
+.btn-line {
+  --b: white;
+  --bd: var(--color-line);
+  color: var(--color-ink);
+  border: 2px solid var(--color-line);
+}
+.btn-line.is-on {
+  --bd: var(--color-brand);
+  border-color: var(--color-brand);
+  background: var(--color-brand-soft);
+  color: var(--color-brand-dark);
+}
+.btn-soft { --b: var(--color-brand-soft); --bd: #c9e2ff; color: var(--color-brand-dark); }
+
+.card {
+  background: white;
+  border: 2px solid var(--color-line);
+  border-radius: 1.5rem;
+}
+.btn-star { --b: var(--color-star); --bd: var(--color-star-dark); color: var(--color-ink); }
+
+
+/* 정답 축하 꽃가루 */
+.confetti { position: fixed; top: -20px; width: 10px; height: 14px; border-radius: 3px; z-index: 40; pointer-events: none; animation: confetti-fall linear forwards; }
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0.8; }
+}
+
+/* 점수 +N 튀어오르기 */
+@keyframes score-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.score-pop { animation: score-pop 500ms cubic-bezier(0.3, 0.7, 0.3, 1.5) both; }
+
+/* 결과 별점 */
+@keyframes star-in {
+  0% { transform: scale(0) rotate(-90deg); opacity: 0; }
+  70% { transform: scale(1.25) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.star-in { animation: star-in 600ms cubic-bezier(0.3, 0.7, 0.3, 1.4) both; }
+
+/* 현재 라운드 행성 */
+@keyframes planet-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 #2f6bed55; }
+  50% { box-shadow: 0 0 0 8px #2f6bed00; }
+}
+.planet-pulse { animation: planet-pulse 1.6s ease-out infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.bob { animation: bob 3.2s ease-in-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.shake { animation: shake 260ms ease-in-out 2; }
+
+/* 잠깐! / 증거 제출! */
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(1.6); }
+  30% { opacity: 1; transform: scale(0.96); }
+  40% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.stamp { animation: stamp 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes dim {
+  0%, 100% { opacity: 0; }
+  20%, 80% { opacity: 1; }
+}
+.dim { animation: dim 900ms ease both; }
+
+@keyframes target-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 #f0445240; }
+  50% { box-shadow: 0 0 0 10px #f0445200; }
+}
+.target-pulse { animation: target-pulse 1.6s ease-out infinite; }
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.wave > span { display: inline-block; width: 3px; height: 14px; border-radius: 2px; background: currentColor; animation: wave 700ms ease-in-out infinite; }
+.wave > span:nth-child(2) { animation-delay: 120ms; }
+.wave > span:nth-child(3) { animation-delay: 240ms; }
+
+/* ---------- 로봇 움직임 ---------- */
+.robot-tilt, .robot-antenna, .robot-blink, .robot-look, .robot-jump, .robot-hop, .robot-nod, .bob,
+.robot-ear-l, .robot-ear-r, .robot-shadow {
+  transform-box: fill-box;
+}
+.robot-tilt { transform-origin: 50% 100%; animation: robot-tilt 5s ease-in-out infinite; }
+@keyframes robot-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-4deg); }
+  60% { transform: rotate(3deg); }
+}
+.robot-antenna { transform-origin: 50% 100%; animation: robot-antenna 2.2s ease-in-out infinite; }
+@keyframes robot-antenna {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+.robot-blink { transform-origin: 50% 50%; animation: robot-blink 4.2s infinite; }
+@keyframes robot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+.robot-look { animation: robot-look 7s ease-in-out infinite; }
+@keyframes robot-look {
+  0%, 20%, 100% { transform: translateX(0); }
+  30%, 45% { transform: translateX(-6px); }
+  55%, 70% { transform: translateX(6px); }
+}
+.robot-ping { animation: robot-ping 0.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes robot-ping {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+}
+.robot-nod { transform-origin: 50% 100%; animation: robot-nod 0.55s ease-in-out infinite; }
+@keyframes robot-nod {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(-2deg); }
+}
+.robot-jump { transform-origin: 50% 100%; animation: robot-jump 0.7s cubic-bezier(0.3, 0.7, 0.4, 1.4) both, robot-tremble 0.12s linear 0.7s 6; }
+@keyframes robot-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(0) scale(1.08, 0.9); }
+  50% { transform: translateY(-22px) scale(0.95, 1.06); }
+  80% { transform: translateY(0) scale(1.05, 0.95); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes robot-tremble {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+.robot-hop { transform-origin: 50% 100%; animation: robot-hop 0.9s ease-in-out infinite; }
+@keyframes robot-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.06, 0.94); }
+  45% { transform: translateY(-12px) scale(0.97, 1.03); }
+}
+.robot-ear-l { transform-origin: 100% 50%; animation: robot-ear 2.2s ease-in-out infinite; }
+.robot-ear-r { transform-origin: 0% 50%; animation: robot-ear 2.2s ease-in-out infinite reverse; }
+@keyframes robot-ear {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.8); }
+}
+.robot-shadow { transform-origin: 50% 50%; }
+.bob-shadow { animation: shadow-bob 3.2s ease-in-out infinite; }
+.robot-hop-shadow { animation: shadow-hop 0.9s ease-in-out infinite; }
+@keyframes shadow-bob { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.88); opacity: 0.7; } }
+@keyframes shadow-hop { 0%, 100% { transform: scaleX(1); } 45% { transform: scaleX(0.7); opacity: 0.5; } }
+
+/* ---------- 배지 메달 ---------- */
+.medal-ring { background: var(--color-brand); }
+.medal-earned { animation: medal-pop 700ms cubic-bezier(0.3, 0.7, 0.3, 1.5) both; }
+@keyframes medal-pop {
+  0% { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* 시작 화면 궤도 */
+.orbit-spin { animation: orbit 40s linear infinite; }
+.orbit-spin-slow { animation: orbit 70s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
