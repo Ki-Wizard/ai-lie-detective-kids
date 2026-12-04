@@ -4,7 +4,11 @@ AI인재양성부트캠프 × 멋쟁이사자처럼대학 HACKATHON 2026 프로�
 
 초등 3~6학년 어린이가 ‘척척박사 로봇’의 설명을 듣고 교과서에서 근거를 찾아 사실을 판별하는 게임입니다. 목표는 아이가 AI의 말을 믿기 전에 스스로 확인하는 습관을 기르는 것입니다.
 
-태양계 15문항 중 5문항을 뽑아 로그인 없이 플레이할 수 있습니다. 서버 연결 시 FastAPI가 답변을 채점하고 SQLite에 저장합니다. 오프라인에서는 브라우저에 점수와 리포트를 기록합니다. [태양계 데모 플레이](https://scnu-ai-lie-detective.thrivingcargo64.chatgpt.site/)
+공개 게임에서는 태양계 15문항 중 5문항을 골라 로그인 없이 플레이합니다. FastAPI가 답변을 채점해 SQLite에 저장하고 부모 리포트를 계산합니다. 도중에 API 연결이 끊기면 그 판의 남은 답변은 브라우저에 저장합니다. [태양계 데모 플레이](https://scnu-ai-lie-detective.thrivingcargo64.chatgpt.site/)
+
+게임 화면과 오프라인용 `rounds.json`은 공유 사이트에서 제공합니다. 온라인으로 플레이할 때는 게임이 별도 주소의 FastAPI를 직접 호출합니다. 다음 링크를 열면 서버가 고른 5문항을 JSON으로 볼 수 있습니다. [공개 라운드 API](https://fastapi-production-51ba0362.up.railway.app/api/rounds)
+
+한 판의 저장 여부는 브라우저 개발자 도구의 네트워크 탭에서 확인할 수 있습니다. 태양계를 선택하면 `POST /api/sessions`가 `session_id`를 반환하고, 각 답변은 같은 세션의 `/answers`로 전송됩니다. 다섯 답변이 모두 `200`을 받으면 브라우저를 닫은 뒤에도 `https://fastapi-production-51ba0362.up.railway.app/api/sessions/{session_id}/report`에서 `answered_rounds`가 `5`인 것을 확인할 수 있습니다.
 
 ## 첫 데모 · 초등 5학년 태양계
 
