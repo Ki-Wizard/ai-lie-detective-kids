@@ -18,6 +18,9 @@ if TYPE_CHECKING:
 SLOTS: Final[tuple[tuple[Difficulty, int], ...]] = (("easy", 2), ("normal", 2), ("hard", 1))
 SESSION_SIZE: Final = sum(count for _, count in SLOTS)
 ROUND_FILE: Final = TypeAdapter(tuple[AuthoredRound, ...])
+REVIEWED_LIES: Final[Mapping[Difficulty, int]] = {"easy": 6, "normal": 3, "hard": 3}
+REVIEWED_TRUTHS: Final = 3
+REVIEWED_SIZE: Final = sum(REVIEWED_LIES.values()) + REVIEWED_TRUTHS
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,7 +31,7 @@ class RoundCatalog:
     truths: tuple[AuthoredRound, ...]
 
     @classmethod
-    def load(cls, path: Path) -> Self:
+    def load(cls, path: Path, *, reviewed: bool = False) -> Self:
         """Reject inconsistent or unplayable catalogs before serving requests."""
         rounds = ROUND_FILE.validate_json(path.read_bytes())
         if len({item.round_id for item in rounds}) != len(rounds):
@@ -45,6 +48,15 @@ class RoundCatalog:
             for level, _ in SLOTS
         }
         truths = tuple(item for item in rounds if item.lie_index is None)
+        if reviewed or len(rounds) == REVIEWED_SIZE:
+            actual = {level: len(group) for level, group in lies.items()}
+            if actual != REVIEWED_LIES or len(truths) != REVIEWED_TRUTHS:
+                msg = (
+                    f"{path.name}: reviewed catalog needs {REVIEWED_SIZE} rounds. "
+                    f"Expected lie counts {REVIEWED_LIES} and {REVIEWED_TRUTHS} all-true normal, "
+                    f"got {actual} and {len(truths)} all-true normal"
+                )
+                raise RoundDataError(msg)
         if not truths or any(
             len(lies[level]) < count - int(level == "normal") for level, count in SLOTS
         ):
