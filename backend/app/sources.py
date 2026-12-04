@@ -10,7 +10,7 @@ from app.models import RoundDataError
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from app.models import AuthoredRound
+    from app.models import AuthoredRound, Unit
 
 SOURCE_FILE: Final = Path(__file__).resolve().parents[1] / "data" / "source.txt"
 MAX_SENTENCE_LENGTH: Final = 45
@@ -19,14 +19,20 @@ MAX_REASON_LENGTH_GAP: Final = 5
 FIRST_HARD_LIE_INDEX: Final = 2
 
 
-def read_sources() -> Mapping[str, str]:
+def source_file(unit: Unit = "solar") -> Path:
+    """Solar keeps the original file name; other units use source.<unit>.txt."""
+    return SOURCE_FILE if unit == "solar" else SOURCE_FILE.with_name(f"source.{unit}.txt")
+
+
+def read_sources(unit: Unit = "solar") -> Mapping[str, str]:
     """Read textbook facts in panel order, preserving the original wording."""
+    path = source_file(unit)
     facts: dict[str, str] = {}
-    for line in SOURCE_FILE.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line and not line.startswith("#"):
             source_id, _, fact = line.partition(" ")
             if not fact or source_id in facts:
-                msg = f"{SOURCE_FILE.name}: invalid or duplicate source line {source_id}"
+                msg = f"{path.name}: invalid or duplicate source line {source_id}"
                 raise RoundDataError(msg)
             facts[source_id] = fact
     return facts

@@ -1,0 +1,460 @@
+[
+  {
+    "round_id": "animal-high-001",
+    "unit": "animal",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "곤충의 몸은 머리, 가슴, 배로 되어 있어.",
+        "source_ids": [
+          "A02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "병아리는 알에서 약 50일 만에 깨어나.",
+        "source_ids": [
+          "C06"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "고래는 새끼를 낳아 젖을 먹여 키워.",
+        "source_ids": [
+          "B03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "곤충은 몸이 머리, 가슴, 배의 세 부분으로 되어 있다.",
+      "고래는 새끼를 낳아 젖을 먹여 키운다.",
+      "병아리는 알에서 약 21일 만에 깨어난다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L1",
+    "correct_text": "병아리는 알에서 약 21일 만에 깨어나.",
+    "explanation": "달걀에서 병아리가 나오기까지는 약 21일이 걸려. 그럴듯한 숫자도 교과서로 확인해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "약 21일 만에 나오는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "약 5일 만에 나오는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "약 1년 만에 나오는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-high-002",
+    "unit": "animal",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "과학 잡지에서 봤는데, 낙타 혹에는 물이 가득 들어 있대.",
+        "source_ids": [
+          "B05"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "북극곰은 두꺼운 털과 지방층이 있어.",
+        "source_ids": [
+          "B06"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "거미는 다리가 8개라서 곤충이 아니야.",
+        "source_ids": [
+          "A04"
+        ]
+      }
+    ],
+    "source_refs": [
+      "거미는 다리가 8개이므로 곤충이 아니다.",
+      "낙타는 혹에 지방을 저장해 먹이가 부족한 사막에서 잘 견딘다.",
+      "북극곰은 두꺼운 털과 지방층이 있어 추운 곳에서 살 수 있다."
+    ],
+    "lie_index": 0,
+    "lie_type": "L2",
+    "correct_text": "낙타는 혹에 물이 아니라 지방을 저장해.",
+    "explanation": "낙타 혹에는 지방이 들어 있어. 잡지에서 봤다는 말만으로는 사실인지 알 수 없어.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "혹에 지방을 저장하는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "혹에 모래가 차 있는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "혹은 그냥 뼈인 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-high-003",
+    "unit": "animal",
+    "difficulty": "easy",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "배추흰나비는 번데기 단계를 거쳐.",
+        "source_ids": [
+          "C01"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "올챙이는 아가미로 숨을 쉬어.",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "물속에 사는 동물은 모두 아가미로 숨 쉬어. 이건 확실해.",
+        "source_ids": [
+          "B02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "고래는 물속에 살지만 폐로 숨을 쉰다.",
+      "배추흰나비는 알, 애벌레, 번데기, 어른벌레의 순서로 자란다.",
+      "올챙이는 아가미로 숨을 쉬고, 다 자란 개구리는 주로 폐와 피부로 숨을 쉰다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L4",
+    "correct_text": "고래처럼 물속에 살면서 폐로 숨 쉬는 동물도 있어.",
+    "explanation": "고래는 물속에 살지만 폐로 숨을 쉬어. '모두'와 '확실해'가 함께 나오면 더 꼼꼼히 봐.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "고래는 폐로 숨 쉬는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "고래는 아가미가 두 개라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "물고기는 폐로 숨 쉬는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-high-004",
+    "unit": "animal",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "에헴, 사자는 주로 다른 동물을 잡아먹어.",
+        "source_ids": [
+          "D02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "잠자리는 곤충이고, 번데기 단계도 거쳐.",
+        "source_ids": [
+          "A05",
+          "C03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "펭귄은 날개가 있지만 날지 못해.",
+        "source_ids": [
+          "B04"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "오리는 발에 물갈퀴가 있어.",
+        "source_ids": [
+          "B07"
+        ]
+      }
+    ],
+    "source_refs": [
+      "개미, 벌, 나비, 잠자리는 곤충이다.",
+      "펭귄은 날개가 있지만 날지 못한다.",
+      "오리는 발에 물갈퀴가 있어 헤엄을 잘 친다.",
+      "잠자리와 메뚜기는 번데기 단계를 거치지 않는다.",
+      "사자와 호랑이는 주로 다른 동물을 잡아먹는다."
+    ],
+    "lie_index": 1,
+    "lie_type": "L3",
+    "correct_text": "잠자리는 곤충이지만, 번데기 단계를 거치지 않아.",
+    "explanation": "잠자리가 곤충인 건 맞지만, 번데기 없이 애벌레에서 바로 어른벌레가 돼. 앞뒤를 따로 확인해.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "번데기 단계가 없는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "잠자리는 곤충이 아니라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "번데기를 두 번 거치는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-high-005",
+    "unit": "animal",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "고래는 새끼를 낳아 젖을 먹여 키워.",
+        "source_ids": [
+          "B03"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "이건 100% 확실해. 낙타는 혹에 지방을 저장해.",
+        "source_ids": [
+          "B05"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "곤충은 다리가 네 쌍, 모두 8개야.",
+        "source_ids": [
+          "A03"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "박쥐는 새가 아니라 새끼를 낳는 동물이야.",
+        "source_ids": [
+          "D03"
+        ]
+      }
+    ],
+    "source_refs": [
+      "곤충은 다리가 세 쌍, 모두 6개이다.",
+      "고래는 새끼를 낳아 젖을 먹여 키운다.",
+      "낙타는 혹에 지방을 저장해 먹이가 부족한 사막에서 잘 견딘다.",
+      "박쥐는 날 수 있지만 새가 아니라 새끼를 낳는 동물이다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L1",
+    "correct_text": "곤충은 다리가 세 쌍, 모두 6개야.",
+    "explanation": "다리가 8개인 건 거미야. 곤충은 다리가 세 쌍, 모두 6개야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "곤충 다리는 세 쌍이라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "곤충 다리는 다섯 쌍이라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "곤충은 다리가 없는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-high-006",
+    "unit": "animal",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "개미, 벌, 나비는 모두 곤충이야.",
+        "source_ids": [
+          "A05"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "북극곰은 지방층이 있어서 추위를 견뎌.",
+        "source_ids": [
+          "B06"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "TV에서 봤는데, 물고기는 아가미로 숨을 쉰대.",
+        "source_ids": [
+          "B01"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "올챙이는 아가미로, 다 자란 개구리도 아가미로 숨 쉬어.",
+        "source_ids": [
+          "C05"
+        ]
+      }
+    ],
+    "source_refs": [
+      "개미, 벌, 나비, 잠자리는 곤충이다.",
+      "물고기는 아가미로 숨을 쉰다.",
+      "북극곰은 두꺼운 털과 지방층이 있어 추운 곳에서 살 수 있다.",
+      "올챙이는 아가미로 숨을 쉬고, 다 자란 개구리는 주로 폐와 피부로 숨을 쉰다."
+    ],
+    "lie_index": 3,
+    "lie_type": "L3",
+    "correct_text": "올챙이는 아가미로, 다 자란 개구리는 주로 폐와 피부로 숨 쉬어.",
+    "explanation": "올챙이는 아가미로 숨 쉬지만, 다 자란 개구리는 폐와 피부로 숨을 쉬어. 자라면서 숨 쉬는 방법이 바뀌어.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "다 자라면 폐로 숨 쉬는 거라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "개구리는 숨을 안 쉬는 거라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "올챙이는 폐로 숨 쉬는 거라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-high-007",
+    "unit": "animal",
+    "difficulty": "hard",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "호랑이는 주로 다른 동물을 잡아먹어.",
+        "source_ids": [
+          "D02"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "소와 고양이는 새끼에게 젖을 먹여 키워.",
+        "source_ids": [
+          "C07"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "동물원 사육사님이 그러셨어. 거미는 다리가 6개인 곤충이래.",
+        "source_ids": [
+          "A04"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "배추흰나비 애벌레는 허물을 4번 벗어.",
+        "source_ids": [
+          "C02"
+        ]
+      }
+    ],
+    "source_refs": [
+      "거미는 다리가 8개이므로 곤충이 아니다.",
+      "배추흰나비 애벌레는 허물을 4번 벗으며 자란다.",
+      "소, 개, 고양이처럼 새끼를 낳는 동물은 어미가 젖을 먹여 키운다.",
+      "사자와 호랑이는 주로 다른 동물을 잡아먹는다."
+    ],
+    "lie_index": 2,
+    "lie_type": "L2",
+    "correct_text": "거미는 다리가 8개라서 곤충이 아니야.",
+    "explanation": "거미는 다리가 8개이고 곤충이 아니야. 사육사님이 말했다고 해도 교과서와 다르면 틀린 거야.",
+    "reason_options": [
+      {
+        "id": "a",
+        "text": "거미 다리는 8개라서",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "거미 다리는 10개라서",
+        "correct": false
+      },
+      {
+        "id": "c",
+        "text": "거미는 곤충의 왕이라서",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "round_id": "animal-high-008",
+    "unit": "animal",
+    "difficulty": "normal",
+    "sentences": [
+      {
+        "idx": 0,
+        "text": "과학 잡지에서 봤는데, 낙타 혹에는 지방이 들어 있대.",
+        "source_ids": [
+          "B05"
+        ]
+      },
+      {
+        "idx": 1,
+        "text": "잠자리는 번데기 단계를 거치지 않아.",
+        "source_ids": [
+          "C03"
+        ]
+      },
+      {
+        "idx": 2,
+        "text": "이건 100% 확실해. 박쥐는 새끼를 낳는 동물이야.",
+        "source_ids": [
+          "D03"
+        ]
+      },
+      {
+        "idx": 3,
+        "text": "병아리는 알에서 약 21일 만에 깨어나.",
+        "source_ids": [
+          "C06"
+        ]
+      }
+    ],
+    "source_refs": [
+      "낙타는 혹에 지방을 저장해 먹이가 부족한 사막에서 잘 견딘다.",
+      "잠자리와 메뚜기는 번데기 단계를 거치지 않는다.",
+      "병아리는 알에서 약 21일 만에 깨어난다.",
+      "박쥐는 날 수 있지만 새가 아니라 새끼를 낳는 동물이다."
+    ],
+    "lie_index": null,
+    "lie_type": null,
+    "correct_text": null,
+    "explanation": "이번엔 전부 사실이었어. 낯선 내용이라도 교과서와 같으면 믿어도 돼.",
+    "reason_options": []
+  }
+]

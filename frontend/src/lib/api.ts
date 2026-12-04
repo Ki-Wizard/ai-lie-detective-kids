@@ -34,19 +34,22 @@ async function withFallback<T>(
 }
 
 // ---------- 로컬 구현 ----------
-// 수준별로 다른 파일 (백엔드 data/rounds.json, data/rounds.low.json 과 같은 내용)
-const ROUND_FILES: Record<Level, string> = { high: '/rounds.json', low: '/rounds.low.json' }
-const roundCache: Partial<Record<Level, Round[]>> = {}
-async function loadRounds(level: Level) {
-  roundCache[level] ??= await (await fetch(ROUND_FILES[level])).json()
-  return roundCache[level]!
+// 단원·수준별 파일 (백엔드 data/ 의 같은 이름 파일과 같은 내용).
+// 태양계는 처음 만든 이름(rounds.json, rounds.low.json)을 그대로 쓴다.
+const roundFile = (unit: string, level: Level) =>
+  unit === 'solar' ? (level === 'high' ? '/rounds.json' : '/rounds.low.json') : `/rounds.${unit}.${level}.json`
+const roundCache: Record<string, Round[]> = {}
+async function loadRounds(unit: string, level: Level) {
+  const file = roundFile(unit, level)
+  roundCache[file] ??= await (await fetch(file)).json()
+  return roundCache[file]
 }
 
 const pick = <T,>(arr: T[], n: number) => [...arr].sort(() => Math.random() - 0.5).slice(0, n)
 
 // 쉬움2 → 보통2 → 어려움1. 거짓말 없는 라운드 1개가 보통 슬롯 하나를 대신한다.
 async function localRounds(unit: string, level: Level): Promise<Round[]> {
-  const all = (await loadRounds(level)).filter((r) => r.unit === unit)
+  const all = (await loadRounds(unit, level)).filter((r) => r.unit === unit)
   const lie = all.filter((r) => r.lie_index !== null)
   const noLie = all.filter((r) => r.lie_index === null)
   const easy = pick(lie.filter((r) => r.difficulty === 'easy'), 2)
@@ -73,9 +76,9 @@ export const api = {
     )
   },
 
-  // level 은 저학년일 때만 보낸다. 수준을 모르는 예전 서버도 고학년 판은 그대로 받아 준다.
-  createSession: async (nickname: string, level: Level = 'high') => {
-    const body = level === 'high' ? { nickname } : { nickname, level }
+  // level, unit 은 기본값(고학년, 태양계)이 아닐 때만 보낸다. 예전 서버도 기본 판은 그대로 받아 준다.
+  createSession: async (nickname: string, level: Level = 'high', unit = 'solar') => {
+    const body = { nickname, ...(level === 'high' ? {} : { level }), ...(unit === 'solar' ? {} : { unit }) }
     const created = await withFallback(
       undefined,
       () => http<{ session_id: string }>('/api/sessions', { method: 'POST', body: JSON.stringify(body) }),

@@ -30,6 +30,7 @@ export default function App() {
   const [sessionId, setSessionId] = useState('')
   const [rounds, setRounds] = useState<Round[]>([])
   const [idx, setIdx] = useState(0)
+  const [unit, setUnit] = useState('solar')
   const [records, setRecords] = useState<RoundRecord[]>([])
   const [error, setError] = useState('')
   const [level, setLevel] = useState<Level | null>(() => (localStorage.getItem(LEVEL_KEY) as Level | null) ?? null)
@@ -47,9 +48,10 @@ export default function App() {
     setPhase('loading')
     try {
       const lv = level ?? 'high'
-      const { session_id } = await api.createSession(nickname, lv)
+      const { session_id } = await api.createSession(nickname, lv, unit)
       const rs = await api.getRounds(session_id, unit, 5, lv)
       setSessionId(session_id)
+      setUnit(unit)
       setRounds(rs)
       setIdx(0)
       setRecords([])
@@ -98,7 +100,7 @@ export default function App() {
         {phase === 'result' && (
           <ResultScreen nickname={nickname} records={records} onRestart={() => setPhase('units')} onHome={() => setPhase('start')} onReport={() => setPhase('report')} />
         )}
-        {phase === 'report' && <ReportScreen sessionId={sessionId} onBack={() => setPhase('result')} />}
+        {phase === 'report' && <ReportScreen sessionId={sessionId} unit={unit} onBack={() => setPhase('result')} />}
       </div>
     </div>
   )
